@@ -46,3 +46,10 @@
 @media(max-width:1040px){.taxInputs{gap:10px}.tool select{font-size:15px;padding:11px 7px}.resultBox{padding:20px}.actionLine{gap:7px 12px}}
 @media(max-width:800px){.toolGrid{grid-template-columns:minmax(0,1fr)}.tool select{font-size:16px}.lineBar button{min-height:42px}}
 @media(max-width:510px){.taxInputs{gap:11px;grid-template-columns:1fr}.tool .resultBox{padding:16px}.declaration{padding:15px}.tool .numberline{margin-top:16px}.actionLine .rowLink{width:100%;text-align:center;border:1px solid #52768a;border-radius:9px}.actionLine{gap:10px}.res{gap:12px 19px}.tool select{min-height:47px}.tool .btn{padding:14px 11px}.toolLead{font-size:15px}}
+.buyerQuestions,.packageCheck{margin-top:32px;border-top:1px solid #bdb9ac}
+.buyerQuestions details,.packageCheck{padding:18px 0;border-bottom:1px solid #bdb9ac}
+.buyerQuestions summary,.packageCheck summary{font-size:clamp(17px,1.65vw,22px);line-height:1.35;color:var(--ink)}
+.buyerQuestions p,.buyerQuestions li,.packageCheck p{max-width:850px;margin-top:12px;color:var(--muted);line-height:1.55;font-size:16px}
+.buyerQuestions ol{padding-left:24px}.buyerQuestions strong,.buyerQuestions a,.packageCheck a{color:var(--ink)}
+.buyerQuestions a,.packageCheck a{font-weight:650;text-underline-offset:3px}
+.buyerQuestions a:hover,.packageCheck a:hover{color:var(--red)}
