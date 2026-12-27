@@ -24,7 +24,7 @@ const event=k=>{if(live&&typeof window.ym==='function')window.ym(113824831,'reac
 const form=id('reqForm'),msg=id('task');
 if(!form)return;
 const contactText=()=>{
- const lines=['Александр, хочу обсудить закупку из Китая под ключ.',msg.value.trim()];
+ const lines=['Александр, здравствуйте!',msg.value.trim()];
  if(id('customer').value.trim())lines.push('Имя — '+id('customer').value.trim());
  if(id('contact').value.trim())lines.push('Связаться со мной — '+id('contact').value.trim());
  return lines.join('\n');
