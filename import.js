@@ -3,6 +3,15 @@
 const id=k=>document.getElementById(k);
 const live=location.hostname==='loboykoa.github.io';
 if(live){
+  // В открытой ленте t.me/s разделители меток иногда экранируются дважды.
+  const query=location.search;
+  if (/(?:^\?|&)utm_source=telegram(?:&|$)/.test(query)) {
+    const fixed=query.replace(/&amp;(?=utm_(?:medium|campaign|content|term)=)/g,'&');
+    if (fixed!==query) {
+      try { history.replaceState(history.state,'',fixed+location.hash); }
+      catch { /* Запрет на изменение адреса не мешает работе справочника. */ }
+    }
+  }
   // Сохраняется счётчик действующего сайта. Содержимое полей расчёта и заявки исключено из записи.
   window.METRIKA_ID=113824831;
   window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};

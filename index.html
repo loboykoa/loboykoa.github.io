@@ -1,47 +1,76 @@
 <!DOCTYPE html><html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Импорт из Китая под ключ — Александр Лобойко | Аутсорсинг ВЭД</title><meta name="description" content="Александр Лобойко. Ведение закупки в Китае от проверки фабрики до получения товара с документами. Бесплатный поиск кода ТН ВЭД и расчёт ввозной пошлины.">
-<meta name="theme-color" content="#faf7ee"><link rel="icon" type="image/svg+xml" href="img/mark.svg"><link rel="stylesheet" href="import.css">
+<meta name="theme-color" content="#faf7ee"><link rel="icon" type="image/svg+xml" href="img/mark.svg"><link rel="stylesheet" href="import.css?v=2712a">
 <link rel="canonical" href="https://loboykoa.github.io/">
 <meta property="og:title" content="Импорт из Китая под ключ — Александр Лобойко | Аутсорсинг ВЭД"><meta property="og:description" content="Александр Лобойко. Ведение закупки в Китае от проверки фабрики до получения товара с документами. Бесплатный поиск кода ТН ВЭД и расчёт ввозной пошлины."><meta property="og:image" content="https://loboykoa.github.io/img/alexander.png">
-<script src="tnved/book.js" defer></script><script src="tnved/calc.js" defer></script>
+<script src="tnved/book.js" defer></script><script src="tnved/payments.js?v=2712a" defer></script><script src="tnved/calc.js?v=2712a" defer></script>
 <meta property="og:url" content="https://loboykoa.github.io/"><meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://loboykoa.github.io/#person","name":"Александр Лобойко","url":"https://loboykoa.github.io/","image":"https://loboykoa.github.io/img/alexander.png","sameAs":["https://t.me/kitai_po_vzroslomu","https://t.me/loboyko_china"]},{"@type":"WebPage","url":"https://loboykoa.github.io/","headline":"Импорт из Китая под ключ — Александр Лобойко | Аутсорсинг ВЭД","inLanguage":"ru","dateModified":"2026-12-27","author":{"@id":"https://loboykoa.github.io/#person"}},{"@type":"Service","name":"Аутсорсинг ВЭД — поставки из Китая под ключ","provider":{"@id":"https://loboykoa.github.io/#person"},"url":"https://loboykoa.github.io/","areaServed":"Россия"}]}</script>
-<script src="import.js" defer></script>
+<script src="import.js?v=2712a" defer></script>
 </head>
 <body id="top" data-root="" data-preset="">
 <header class="wrap head"><a class="brand" href="index.html"><img alt="" width="46" height="46" src="img/mark.svg"><span>Китай по-взрослому<small>Александр Лобойко</small></span></a>
-<nav aria-label="Разделы"><a href="index.html#service">Как я работаю</a><a href="tnved/index.html">Калькулятор пошлины</a><a href="index.html#author">Обо мне</a></nav>
+<nav aria-label="Разделы"><a href="index.html#service">Как я работаю</a><a href="tnved/index.html">Калькулятор</a><a href="index.html#author">Обо мне</a></nav>
 <a class="btn dark" href="https://t.me/loboyko_china" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 11l19-8c1-.4 2 .1 1.6 2l-3.3 15c-.3 1.4-1.3 1.6-2.4.8l-5.6-4.3-3 2.9-.7-5 10.5-8-12.8 6.9L2 12.4q-1.8-.6 0-1.4Z"/></svg>В Telegram</a></header>
 <main>
 <section class="wrap hero"><div class="heroCopy" id="value"><div class="eyebrow">Аутсорсинг ВЭД для бизнеса</div>
 <h1>Импорт из Китая<br><em>под ключ</em></h1>
 <p class="lede">Проверю фабрику, организую закупку и&nbsp;ввоз товара с&nbsp;документами. До&nbsp;оплаты покажу, во&nbsp;сколько обойдётся единица на&nbsp;вашем складе.</p>
-<div class="action"><a class="btn" href="#request">Обсудить поставку <span class="arrow">↗</span></a><a href="#calculator" class="textLink">Узнать пошлину <span class="arrow">↓</span></a></div></div>
+<div class="action"><a class="btn" href="#request">Обсудить поставку <span class="arrow">↗</span></a><a href="#calculator" class="textLink">Рассчитать платежи <span class="arrow">↓</span></a></div></div>
 <figure class="ship"><img alt="Контейнеровоз у причала на фоне башен Шанхая" src="img/shanghai.svg" width="790" height="560" style="height:auto"><figcaption>Шанхай &nbsp; 上海 &nbsp; · &nbsp; Китай</figcaption></figure></section>
 
 <section class="tool" id="calculator"><div class="wrap">
 <div class="eyebrow">Справочник ЕАЭС · ввоз в Россию</div>
-<h2>Пошлина по коду ТН&nbsp;ВЭД</h2>
-<p class="toolLead">Найдите товар по названию или коду. Укажите таможенную стоимость всей партии в рублях.</p>
+<h2>Пошлина, НДС и таможенный сбор</h2>
+<p class="toolLead">Для коммерческого ввоза в Россию из-за пределов ЕАЭС. Найдите товар по коду ТН ВЭД или названию и введите его таможенную стоимость в рублях.</p>
 <div class="toolGrid">
 <form id="duty" class="ym-hide-content" autocomplete="off">
-<label for="q">Код ТН ВЭД или название товара</label>
+<div class="lineBar" id="lines" aria-label="Позиции декларации" hidden></div>
+<label for="q" id="pickLabel">Код ТН ВЭД или название товара</label>
 <div class="searchBar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" width="22" height="22" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input class="ym-disable-keys" id="q" type="search" maxlength="90" role="combobox" aria-autocomplete="list" aria-controls="matches" aria-expanded="false" placeholder="Коробки или 4819100000"></div>
 <div class="suggest" id="matches" role="listbox" aria-label="Найденные товары" hidden></div>
 <div class="examples"><span>Примеры</span><button type="button" data-code="4819100000">Гофрокоробки</button><button type="button" data-code="8507600000">Аккумуляторы</button><button type="button" data-code="3923100000">Пластиковые ящики</button></div>
 <div class="numberline"><div><label for="price">Таможенная стоимость, ₽</label><input class="ym-disable-keys" inputmode="decimal" id="price" placeholder="500 000" maxlength="20"></div><div><label for="qty">Количество, шт.</label><input class="ym-disable-keys" inputmode="numeric" id="qty" placeholder="По желанию" maxlength="12"></div></div>
-<button class="btn" type="submit">Рассчитать пошлину <span class="arrow">→</span></button>
+<div class="taxInputs">
+<div><label for="vat">Ввозной НДС</label><select id="vat" class="ym-disable-keys" aria-describedby="taxHelp">
+<option value="22">22% · стандартный</option><option value="10">10% · есть основание</option><option value="free">Есть освобождение</option><option value="check">Ставка неизвестна</option></select></div>
+<div><label for="excise">Акциз</label><select id="excise" class="ym-disable-keys"><option value="no">Без акциза</option><option value="yes">Указать сумму</option><option value="check">Нужно проверить</option></select></div>
+</div>
+<div id="exciseBox" class="moneyExtra" hidden><label for="exciseAmount">Акциз на всю позицию, ₽</label><input type="text" id="exciseAmount" inputmode="decimal" maxlength="20" class="ym-disable-keys" placeholder="Уже рассчитанная сумма"></div>
+<p class="contextHelp" id="taxHelp">Ставку НДС и наличие акциза проверьте по документам на товар. Код сам по себе не подтверждает льготу.</p>
+<div class="feeOption"><label for="feeMode">Сбор за таможенные операции</label><select class="ym-disable-keys" id="feeMode"><option value="normal">Обычная декларация без льгот</option><option value="check">Освобождение или особый порядок</option></select></div>
+<p class="contextHelp" id="feeHelp">Для экспресс-грузов и отправлений до 200 € включительно проверьте условия отдельно.</p>
+<div class="actionLine"><button class="btn" type="submit">Рассчитать платежи <span class="arrow">→</span></button><button class="rowLink" type="button" id="addLine">+ Ещё товар</button></div>
+<p class="contextHelp">Добавьте все товары одной декларации. Сбор посчитаем один раз.</p>
 </form>
 <div class="resultBox ym-hide-content" aria-live="polite" id="answer"><div class="code" id="cid">Справочник</div><h3 id="rtitle">Выберите товар в списке</h3><div id="rinfo" class="muted"></div>
-<div class="res"><div><span>Базовая ставка</span><strong id="rate">—</strong></div><div><span>Ввозная пошлина</span><strong class="amount" id="total">—</strong></div></div>
-<div><p id="math" class="infoText"></p><p class="infoText" id="unit"></p><p class="tip" id="warn"></p><p class="muted" id="rateFlag"></p></div>
+<div class="res"><div><span>Ставка пошлины</span><strong id="rate">—</strong></div><div><span id="dutyLabel">Пошлина на товар</span><strong class="amount" id="total">—</strong></div></div>
+<div class="calcNotes"><p id="math" class="infoText"></p><p class="infoText" id="unit"></p></div>
+<div class="vatPair"><span id="vatLabel">Ввозной НДС</span><strong id="vatResult">—</strong></div>
+<p id="vatFormula" class="infoText"></p>
+<div class="declaration" id="decl">
+<div class="declHead" id="declHead">Одна декларация</div>
+<div class="moneyRow" id="declValueRow" hidden><span>Таможенная стоимость</span><strong id="declValue">—</strong></div>
+<div class="moneyRow" id="allDutyRow" hidden><span>Пошлины по всем товарам</span><strong id="allDuty">—</strong></div>
+<div class="moneyRow" id="allTaxRow" hidden><span>Акцизы</span><strong id="allTax">—</strong></div>
+<div class="moneyRow" id="allVatRow" hidden><span>НДС по всем товарам</span><strong id="allVat">—</strong></div>
+<div class="moneyRow"><span>Таможенный сбор</span><strong id="feeResult">—</strong></div>
+<p class="contextHelp" id="feeFormula"></p>
+<div class="moneyRow grand"><span>Итого платежей</span><strong id="grandTotal">—</strong></div>
+<p id="perItem"></p>
+<p class="contextHelp" id="totalHint">Укажите стоимость товара, чтобы увидеть расчёт.</p>
+</div>
+<div class="calcNotes"><p class="tip" id="warn"></p><p class="muted" id="rateFlag"></p></div>
 <div class="baseLinks" id="sources" hidden><a target="_blank" rel="noopener noreferrer" id="doc">Тариф ЕЭК</a><a target="_blank" rel="noopener noreferrer" id="noteDoc" href="https://eec.eaeunion.org/comission/department/catr/ett/ru.2022/Примечания%20к%20ЕТТ_01.11.2026.pdf#page=4">Сноска</a><a target="_blank" rel="noopener noreferrer" href="https://docs.eaeunion.org/documents/429/8021/" hidden id="measure">Проверить меру для подшипников</a><a id="morecode" hidden>Подробнее о товаре</a></div></div>
 </div>
-<div class="toolNote"><p class="muted">Справочно на 27.12.2026. Только базовая ввозная пошлина. НДС, сборы, акциз, льготы и специальные меры не учтены. Проверьте код, страну происхождения и изготовителя. Обычно важна ставка на день регистрации декларации таможней. Исключения предусмотрены в <a href="https://www.consultant.ru/document/cons_doc_LAW_215315/c5614a3a0768731beb2cf96c759c35f6482b31bc/" target="_blank" rel="noopener noreferrer">ТК ЕАЭС, ст. 53</a>.</p>
+<div class="toolNote"><p class="muted">Справочно на 27.12.2026. Расчёт для обычного выпуска для внутреннего потребления по базовой ставке пошлины. Льготные тарифы, специальные и антидемпинговые пошлины, технологический, утилизационный и экологический сборы не включены. Проверьте код, страну происхождения и изготовителя. Обычно важна ставка на день регистрации декларации таможней. Исключения предусмотрены в <a href="https://www.consultant.ru/document/cons_doc_LAW_215315/c5614a3a0768731beb2cf96c759c35f6482b31bc/" target="_blank" rel="noopener noreferrer">ТК ЕАЭС, ст. 53</a>.</p>
 <a href="#request" class="noteLink" id="transfer">Обсудить закупку этого товара ↘</a></div>
 <details><summary>Источники и ограничения расчёта</summary><p class="infoText">Срез на 27 декабря 2026 года. База содержит 13 295 кодов из <a href="https://www.nalog.gov.ru/rn77/program//5961290/" target="_blank" rel="noopener">справочника ФНС</a> с датой актуальности 21 декабря. Учтены периоды действия записей. В 11 019 случаях из таблиц <a href="https://eec.eaeunion.org/comission/department/catr/ett/" target="_blank" rel="noopener">Единого таможенного тарифа ЕАЭС</a> автоматически извлечена однозначная процентная ставка. Данные не обновляются в реальном времени. В остальных случаях нужна проверка документов. Заголовок позиции служит подсказкой, окончательный код зависит от характеристик товара.</p>
-<p class="infoText">Пример расчёта для ставки 5% и таможенной стоимости 500 000 ₽ — 25 000 ₽. Цена по инвойсу и таможенная стоимость могут различаться. Итог на единицу округлён до копеек. Этот расчёт справочный и не является ценой услуги.</p></details>
+<p class="infoText"><b>Ввозной НДС.</b> К таможенной стоимости позиции прибавляем ввозную пошлину и акциз к уплате. Умножаем сумму на выбранную ставку. Таможенный сбор в базу НДС не добавляем. По умолчанию применяем 22% без акциза. 10% или освобождение выбирайте только при подтверждённом основании. Акциз самостоятельно не определяем. См. НК РФ, <a href="https://www.consultant.ru/document/cons_doc_LAW_28165/89772e2c0ed2c4c82e26fdcfa069356922d887ee/" target="_blank" rel="noopener">ст. 160</a>, <a href="https://www.consultant.ru/document/cons_doc_LAW_28165/35cc6698564adc4507baa31c9cfdbb4f2516d068/" target="_blank" rel="noopener">164</a>, <a href="https://www.consultant.ru/document/cons_doc_LAW_28165/cb7eee5d002075f6e672a265a20635101aa434d0/" target="_blank" rel="noopener">150</a> и <a href="https://www.consultant.ru/document/cons_doc_LAW_28165/c4dda76950086823809763473e10fa70d9707463/" target="_blank" rel="noopener">181</a>.</p>
+<p class="infoText"><b>Сбор за таможенные операции.</b> Выбираем ставку по общей таможенной стоимости всех введённых позиций. Для обычного ввоза при наличии кода из перечня радиоэлектроники применяем 73 860 ₽ за декларацию вместо шкалы. Проверьте <a href="https://www.consultant.ru/document/cons_doc_LAW_491874/92d969e26a4326c5d02fa79b8f9cf4994ee5633b/" target="_blank" rel="noopener">пп. 1 и 4 постановления № 1637</a>, <a href="https://www.alta.ru/tamdoc/24ps1637/" target="_blank" rel="noopener">приложение № 1</a> и <a href="https://www.consultant.ru/document/cons_doc_LAW_304093/72251709ea27c65a6b9e7915485e9a965ad00495/" target="_blank" rel="noopener">ст. 47 закона № 289-ФЗ</a>. Для неполных и периодических деклараций, специальных случаев, ввоза для личного пользования и интернет-заказов физлиц действуют другие условия.</p>
+<p class="infoText"><b>Небольшие отправления.</b> При стоимости до 200 € включительно может не возникать обязанности по уплате. Важны отправитель, получатель, перевозочный документ, состав расходов и курс на день регистрации декларации. На дату справочника 200 € соответствуют 17 519,26 ₽. До этой суммы показываем только справочную арифметику пошлины. Даже при большей сумме проверьте, какие расходы исключают при сравнении с порогом. См. <a href="https://www.consultant.ru/document/cons_doc_LAW_215315/d7745deb218390fa54e0bde009d8d8deea85b608/" target="_blank" rel="noopener">ст. 136 ТК ЕАЭС</a> и <a href="https://www.cbr.ru/currency_base/daily/?UniDbQuery.Posted=True&amp;UniDbQuery.To=27.12.2026" target="_blank" rel="noopener">курс Банка России</a>.</p>
+<p class="infoText"><b>Пример для пустых гофрокоробок.</b> При таможенной стоимости 500 000 ₽ и ставке 5% пошлина составит 25 000 ₽. Без акциза НДС по ставке 22% от 525 000 ₽ составит 115 500 ₽. Сбор за одну обычную декларацию с этим товаром — 4 924 ₽. Сумма трёх платежей — 145 424 ₽. Стоимость товара, услуги, возможный вычет НДС и расходы после выпуска сюда не входят.</p></details>
 <nav class="guides" aria-label="Разборы товаров"><span>Разборы товаров</span><a href="tnved/4819100000/index.html">Гофрокоробки</a><a href="tnved/3923100000/index.html">Пластиковые ящики</a><a href="tnved/8507600000/index.html">Аккумуляторы</a><a href="tnved/index.html">Весь справочник ↗</a></nav>
 <noscript>Для поиска включите JavaScript. Ссылка на действующий тариф ЕЭК указана выше.</noscript>
 </div></section>

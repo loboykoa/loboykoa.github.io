@@ -5,3 +5,44 @@
 @media(max-width:800px){.wrap{width:90%}.head nav{display:none}.head{padding:16px 0}.head .btn{padding:11px 13px}.brand img{width:40px}.brand span{font-size:17px}.brand small{font-size:11px}.hero{display:flex;flex-direction:column;align-items:stretch;padding:24px 0 26px}.heroCopy{padding:8px 0 0}.hero h1{font-size:clamp(40px,9.3vw,66px);letter-spacing:-.06em;line-height:1.03;margin:16px 0}.hero .lede{max-width:600px;width:100%}.action{margin-top:24px}.hero .action{gap:12px 22px}.ship{width:100%;margin:0 auto;max-width:570px}.ship figcaption{font-size:10px}.toolGrid,.request{grid-template-columns:1fr;gap:22px}.toolNote{display:block}.toolNote a{display:inline-block;margin-top:12px}.tool{padding:38px 0}.steps{grid-template-columns:1fr;gap:25px}.steps article{padding-top:16px}.steps .num{float:left;width:51px;font-size:26px}.steps h3{margin-left:52px;font-size:23px}.steps p{margin-left:52px;font-size:16px}.about{grid-template-columns:1fr;gap:24px}.about>img{max-width:290px;aspect-ratio:1.2}.section{padding:45px 0}.request{margin-bottom:35px}.tool .resultBox{padding:22px}.homeFoot{justify-content:flex-start}.numberline{grid-template-columns:1.5fr 1fr}.mini{padding:22px 0}}
 @media(max-width:510px){.head .btn.dark{font-size:13px;gap:6px;padding:10px}.head .btn svg{display:none}.brand{gap:8px}.brand span{font-size:16px}.brand img{width:36px}.brand small{font-size:11px}.hero .action{gap:12px 18px}.hero .action .btn{font-size:15px;gap:8px}.hero .textLink{font-size:14px}.hero h1{font-size:10.35vw}.hero .lede{font-size:16px}.eyebrow{font-size:10px;letter-spacing:1.2px}.tool label,.field{font-size:13px;letter-spacing:0}.numberline{grid-template-columns:1.35fr 1fr;gap:8px}.numberline input{padding:13px 8px}.numberline>div{display:flex;flex-direction:column;justify-content:space-between}.resultBox h3{font-size:20px}.tool .btn,.request .btn{width:100%}.toolLead{font-size:16px}.suggest button{display:block}.request{padding:22px}.toolGrid{gap:18px}.request .btn{padding:14px 10px}.ship{margin-top:6px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .tool .toolNote a{white-space:normal}.tool h1,.tool h2{text-wrap:balance}.request h2{margin-top:16px}.request .altContact{display:flex;flex-wrap:wrap;gap:15px 24px;font-weight:650;font-size:16px}.request details{margin:8px 0;font-size:15px}.request details label{margin-top:10px}.request input{font-size:16px}.request .choice{display:flex;gap:10px;margin-top:16px;font-size:14px;align-items:flex-start}.choice input{width:18px;height:18px;flex:0 0 18px;padding:0;margin:2px 0 0;accent-color:#183647}.copyText{background:none;text-decoration:underline;text-underline-offset:3px;font-size:14px;padding:14px}.copyText:hover{color:#a51d0d}.callBack{border-top:1px solid var(--line);padding:52px 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:28px}.callBack h2{font-size:clamp(28px,3vw,42px);margin:12px 0}.callBack p{max-width:640px;color:var(--muted)}#yaForm{grid-column:1/-1}#yaForm iframe{display:block;width:100%;min-height:650px;border:0;border-radius:14px;background:white}.legal{width:100%;font-size:12px}.guides{display:flex;flex-wrap:wrap;line-height:1.5;gap:8px 22px;margin-top:18px;font-size:15px}.guides a{color:#c4e0e7}.guides a:hover{color:white}.request .fine:last-child:empty{margin:0}.request .fine[aria-live]{font-weight:600;color:#162d3a}.tool .resultBox,.toolGrid form,.request form,.toolGrid>*{min-width:0}.resultBox p,.resultBox h3,.suggest button{overflow-wrap:anywhere}.tool .resultBox h3{line-height:1.2}.request .eyebrow{color:#a13021}@media(max-width:800px){.callBack{display:block;padding:32px 0}.callBack .btn{margin:20px 0}.copyText{width:100%}.guides{gap:8px 14px}.tool .noteLink{white-space:normal}}@media(max-width:359px){.head{gap:6px}.brand img{width:28px}.brand span{font-size:14px}.head .btn.dark{font-size:12px;padding:10px 7px}.numberline{grid-template-columns:1fr}.tool .resultBox{padding:16px}}
+
+/* Import payments */
+.toolGrid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#duty{min-width:0;scroll-margin-top:18px}
+.toolLead{max-width:800px}
+.tool .numberline{margin-top:22px}
+.numberline>div,.taxInputs>div{min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.taxInputs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 0}
+.moneyExtra{margin-top:14px}
+.tool select{color:var(--ink);background:#fff;font:inherit;font-size:16px;min-height:51px;padding:12px 11px;border:1px solid #b9c4c5;border-radius:9px;width:100%;min-width:0;cursor:pointer}
+.tool select:focus-visible{outline:3px solid #e78825;outline-offset:3px}
+.contextHelp{font-size:14px;line-height:1.45;color:#bfd1db;margin-top:8px}
+.feeOption{margin-top:21px;padding-top:19px;border-top:1px solid #35576a}
+.feeOption select{color:#fdfaf4;background:#183d51;border-color:#668494}
+.actionLine,.lineBar{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;margin-top:17px}
+.actionLine .btn{margin:0}
+.rowLink,.lineBar button{color:#fff5dd;font-weight:600;text-decoration:none;background:transparent;font-size:15px;padding:12px 5px}
+.rowLink:hover,.lineBar button:hover{color:#ff9c7e}
+.lineBar{margin:0 0 19px;gap:7px}
+.lineBar button{border:1px solid #587484;border-radius:8px;padding:8px 12px;font-size:14px}
+.lineBar button[aria-pressed=true]{background:#f7efde;color:var(--ink);border-color:#f7efde}
+.lineBar .removeLine{color:#ffae96;border-color:transparent;font-size:13px}
+.resultBox{gap:11px;overflow-wrap:anywhere;scroll-margin-top:16px}
+.resultBox p:empty,.calcNotes:not(:has(p:not(:empty))){display:none}
+.resultBox p{margin:0;line-height:1.45}
+.resultBox .infoText{font-size:14px;color:#d1e1e8}
+.resultBox .code,.resultBox .moneyRow,.res strong,.vatPair{font-variant-numeric:tabular-nums}
+.vatPair,.moneyRow{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:3px 12px;font-size:16px}
+.vatPair strong{font-size:21px;color:#fff5df}
+.declaration{margin:6px 0;padding:18px;border-radius:12px;background:#0f2e40}
+.declHead{font-size:13px;line-height:1.4;letter-spacing:.04em;color:#bad1de;font-weight:650;margin:0 0 10px}
+.moneyRow{margin-top:5px}
+.declaration .contextHelp{font-size:13px;margin-top:5px}
+.grand{padding-top:10px;margin-top:13px;border-top:1px solid #416174;font-weight:600;color:#ffdda5}
+.grand strong{font-size:clamp(24px,2.1vw,32px);letter-spacing:-.035em;line-height:1.25}
+#perItem{margin-top:5px;font-size:15px;color:#fff3db}
+#totalHint.caution{color:#ffce9d;font-size:15px}
+.tool details .infoText{max-width:960px;line-height:1.6;margin:15px 0}
+@media(max-width:1040px){.taxInputs{gap:10px}.tool select{font-size:15px;padding:11px 7px}.resultBox{padding:20px}.actionLine{gap:7px 12px}}
+@media(max-width:800px){.toolGrid{grid-template-columns:minmax(0,1fr)}.tool select{font-size:16px}.lineBar button{min-height:42px}}
+@media(max-width:510px){.taxInputs{gap:11px;grid-template-columns:1fr}.tool .resultBox{padding:16px}.declaration{padding:15px}.tool .numberline{margin-top:16px}.actionLine .rowLink{width:100%;text-align:center;border:1px solid #52768a;border-radius:9px}.actionLine{gap:10px}.res{gap:12px 19px}.tool select{min-height:47px}.tool .btn{padding:14px 11px}.toolLead{font-size:15px}}

@@ -3,11 +3,11 @@
 const $=s=>document.getElementById(s);
 const search=$('q'), list=$('matches'), money=$('price'), qty=$('qty'), form=$('duty');
 const book=window.BOOK, root=document.body.dataset.root||'';
-const fmt=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n), rub=n=>fmt(n)+' ₽';
+const numberFormat=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}),fmt=n=>numberFormat.format(n);
 const codeText=s=>s.slice(0,4)+' '+s.slice(4,6)+' '+s.slice(6,9)+' '+s.slice(9);
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[ё]/g,'е').replace(/[-–—/\\.,()+]/g,' ').replace(/\s+/g,' ').trim();
 const specials={
- '4819100000':['Коробки из гофрокартона','Проверьте, есть ли между слоями волнистый слой. Сравните с кодом 4819 20 000 0 для складных коробок из негофрированного картона.','гофрокоробки гофрокартон картонная упаковка'],
+ '4819100000':['Коробки из гофрокартона','Этот пример для пустых гофрокоробок, которые ввозят как товар. Обычную разовую упаковку, как правило, классифицируют вместе с содержимым. Не вводите сюда стоимость содержимого. Запасные коробки укажите отдельно. Для многооборотной тары проверьте условия.','гофрокоробки гофрокартон картонная упаковка'],
  '4819200000':['Складные коробки из негофрированного картона','Для проверки нужны материал, фото развёртки и способ складывания коробки.','картонная упаковка'],
  '3923100000':['Пластмассовые коробки и ящики для упаковки','Уточните назначение. Упаковочная тара и бытовой органайзер могут классифицироваться по-разному.','пластиковые коробки тара ящики пластик'],
  '3923301090':['Прочие пластиковые флаконы и бутылки до 2 л включительно','Нужны материал и объём. Для преформ и ёмкостей более двух литров предусмотрены другие позиции.','пластиковые бутылки тара флаконы пластик'],
@@ -21,17 +21,18 @@ const rowMap=new Map(records.map(d=>[d.r[0],d.r]));
 const title=r=>specials[r[0]]?.[0]||r[1]||'Товарная позиция';
 function clearList(){list.replaceChildren();list.hidden=true;search.setAttribute('aria-expanded','false');search.removeAttribute('aria-activedescendant');picked=-1;options=[]}
 function reset(){current=null;$('cid').textContent='Предварительный расчёт';$('rtitle').textContent='Выберите товар в списке';$('rinfo').textContent='Для точной классификации проверьте материал, назначение и комплектность. Десятизначный код можно ввести с пробелами.';$('rate').textContent='—';$('total').textContent='—';$('unit').textContent='';$('warn').textContent='';$('sources').hidden=true;$('math').textContent='';$('rateFlag').textContent='';$('morecode').hidden=true;$('doc').removeAttribute('href')}
-function fill(r){
+function fill(r,restoring=false){
  reset();clearList();current=r;
+ if(!restoring)onProduct(r[0]);
  let [code,desc,rate,page,foot]=r, pref=code.slice(0,2),parent=book.parents[code.slice(0,4)];
  search.value=codeText(code);$('cid').textContent='ТН ВЭД  ·  '+codeText(code);
  $('rtitle').textContent=title(r);
- $('rinfo').textContent=(parent||book.groups[pref][1])+(specials[code]?' · '+desc:'');
+ $('rinfo').textContent=specials[code]?desc:(parent||book.groups[pref][1]);
  $('rate').textContent=rate==null?'Уточнить':fmt(rate)+' %';$('sources').hidden=false;
  $('doc').href=book.groups[pref][0]+(page?'#page='+page:'');$('doc').textContent='ЕЭК · группа '+pref+(page?', стр. '+page:'');
  $('noteDoc').hidden=!foot;$('noteDoc').textContent=foot?'Сноска '+foot+'С':'';
  $('measure').hidden=!code.startsWith('8482');
- $('warn').textContent=rate==null?'Для этого кода ставка требует проверки по первоисточнику. Возможны специальные условия, сноска или расчёт по весу либо количеству. Автоматическую сумму не показываю.':specials[code]?.[1]||(code.startsWith('8482')?'Проверьте антидемпинговые меры и изготовителя. Они могут изменить сумму.':'Сопоставьте описание с полным текстом позиции и проверьте особые меры для страны происхождения.');
+ $('warn').textContent=rate==null?'Для этого кода ставка требует проверки по первоисточнику. Возможны специальные условия, сноска или расчёт по весу либо количеству. Автоматический расчёт пошлины и НДС недоступен.':specials[code]?.[1]||(code.startsWith('8482')?'Проверьте антидемпинговые меры и изготовителя. Они могут изменить сумму.':'Сопоставьте описание с полным текстом позиции и проверьте особые меры для страны происхождения.');
  if(code.startsWith('854470000'))$('warn').textContent='Коды обновились в справочнике ФНС. Сверьте дату действия и редакцию ЕТТ по решению № 150 от 24.11.2026. Расчёт отключён.';
  if(['4819100000','3923100000','8507600000'].includes(code)){$('morecode').hidden=false;$('morecode').href=root+'tnved/'+code+'/index.html'}
  if(foot)$('rateFlag').textContent='Временная нулевая ставка по сноске '+foot+'С закончилась 30.09.2022.';
@@ -42,20 +43,131 @@ function parse(value, integer=false){
  if(!(integer?/^[0-9]{1,9}$/:/^[0-9]{1,12}(?:\.[0-9]{1,2})?$/).test(cleaned)||Number(cleaned)<=0)return null;
  return Number(cleaned)
 }
+const P=window.ImportPayments;
+if(!P){$('warn').textContent='Не загрузился модуль платежей. Обновите страницу.';search.disabled=true;return}
+const moneyText=k=>k==null?'—':fmt(k/100n)+(k%100n?','+String(k%100n).padStart(2,'0'):'')+' ₽';
+const each=(k,n)=>k>0n&&k*2n<BigInt(n)?'менее 0,01 ₽':moneyText(P.divide(k,BigInt(n)));
+const blank=()=>({code:'',q:'',money:'',qty:'',vat:'22',excise:'no',amount:''});
+const lines=[blank()];
+let active=0;
+function remember(){
+ const d=lines[active];
+ Object.assign(d,{code:current?.[0]||'',q:search.value,money:money.value,qty:qty.value,vat:$('vat').value,excise:$('excise').value,amount:$('exciseAmount').value});
+}
+function item(d){
+ return P.item({code:d.code,value:P.cents(d.money),rate:rowMap.get(d.code)?.[2],vat:d.vat,excise:d.excise,amount:d.amount})
+}
+function itemTabs(){
+ const bar=$('lines');bar.hidden=lines.length===1;
+ if(bar.hidden){bar.replaceChildren();return}
+ if(bar.querySelectorAll('button').length!==lines.length+1){
+   bar.replaceChildren();
+   lines.forEach((d,i)=>{
+     const b=document.createElement('button');b.type='button';b.textContent='Товар '+(i+1);
+     b.onclick=()=>{if(active!==i){remember();restore(i)}};
+     bar.append(b)
+   });
+   const del=document.createElement('button');del.type='button';del.className='removeLine';del.textContent='Убрать товар';
+   del.onclick=()=>{if(lines.length>1){lines.splice(active,1);restore(Math.min(active,lines.length-1))}};
+   bar.append(del)
+ }
+ const controls=bar.querySelectorAll('button');
+ lines.forEach((d,i)=>{
+   controls[i].setAttribute('aria-pressed',String(active===i));
+   controls[i].title=d.code?codeText(d.code):'Выберите товар'
+ });
+ controls[lines.length].setAttribute('aria-label','Удалить товар '+(active+1)+' из расчёта')
+}
+function restore(i){
+ active=i;const d=lines[i];
+ search.value=d.q;money.value=d.money;qty.value=d.qty;
+ $('vat').value=d.vat;$('excise').value=d.excise;$('exciseAmount').value=d.amount;
+ if(d.code)fill(rowMap.get(d.code),true);
+ else {reset();clearList();if(d.q)find();compute()}
+ search.focus({preventScroll:true});
+ if(innerWidth<801)form.scrollIntoView({block:'start'})
+}
+function onProduct(code){
+ const old=lines[active].lastCode;
+ if(old!==code){
+   if(old)$('vat').value='22';
+   if(old||$('excise').value==='no'){
+     $('excise').value=P.exciseCheck(code)?'check':'no';$('exciseAmount').value='';
+   }
+   lines[active].lastCode=code;
+ }
+}
+$('addLine').addEventListener('click',()=>{
+ compute(true);
+ const row=item(lines[active]);
+ if(!row){
+   $('totalHint').textContent='Сначала выберите текущий товар и укажите его таможенную стоимость.';
+   (current?money:search).focus();return
+ }
+ lines.push(blank());restore(lines.length-1)
+});
+['vat','excise','feeMode'].forEach(k=>$(k).addEventListener('change',()=>compute()));
+$('exciseAmount').addEventListener('input',()=>compute());
+function renderDeclaration(rows){
+ const d=P.declaration(rows,$('feeMode').value), multi=rows.length>1;
+ $('declHead').textContent=multi?'Декларация · позиций '+rows.length:'Одна декларация';
+ $('declValueRow').hidden=$('allDutyRow').hidden=$('allVatRow').hidden=!multi;
+ $('allTaxRow').hidden=!lines.some(r=>r.excise==='yes');
+ $('declValue').textContent=moneyText(d?.value);
+ $('allDuty').textContent=moneyText(d?.small?null:d?.duty);
+ $('allTax').textContent=moneyText(d?.tax);
+ $('allVat').textContent=moneyText(d?.small?null:d?.nds);
+ $('feeResult').textContent=moneyText(d?.fee);
+ $('grandTotal').textContent=moneyText(d?.total);
+ $('feeFormula').textContent='';$('perItem').textContent='';
+ const hint=$('totalHint');hint.classList.toggle('caution',false);
+ const stop=msg=>{hint.textContent=msg;hint.classList.add('caution')};
+ $('dutyLabel').textContent=d?.small?'По ставке · справочно':'Пошлина на товар';
+ if(!d){
+   const i=rows.findIndex(r=>!r);
+   hint.textContent=multi?'Заполните код и стоимость товара '+(i+1)+', чтобы увидеть общий сбор и сумму.':'Выберите товар и укажите его таможенную стоимость.';
+   return d
+ }
+ if(d.small){
+   stop('Проверьте порог 200 € по перевозочному документу. Здесь показана только арифметика по ставке. НДС, сбор и итог требуют проверки.');return d
+ }
+ if(d.fee!==null){
+   $('feeFormula').textContent=d.radioCode?'В декларации есть код '+codeText(d.radioCode)+' из перечня радиоэлектроники. Применён один особый сбор.':'По шкале от стоимости '+moneyText(d.value)+' за всю декларацию.';
+ }
+ const i=rows.findIndex(r=>r.nds===null);
+ if(i>=0){
+   const x=rows[i],prefix=multi?'Товар '+(i+1)+'. ':'';
+   stop(prefix+(x.duty===null?'Уточните пошлину по тарифу ЕЭК. Без неё нельзя надёжно посчитать НДС и итог.':x.tax===null?'Уточните, есть ли акциз. Если он есть, укажите сумму в рублях.':'Нужно подтвердить ставку ввозного НДС. Итог пока не рассчитан.'));return d
+ }
+ if(d.fee===null){stop('Размер сбора требует отдельной проверки. Итог без сбора не показываем.');return d}
+ const n=parse(qty.value,true);
+ if(n&&!multi)$('perItem').textContent='На единицу с НДС и сбором ≈ '+each(d.total,n);
+ hint.textContent='Предварительно, до вычета НДС. Товар, услуги и дополнительные меры не включены.';
+ return d
+}
 function compute(show=false){
+ remember();itemTabs();
+ const rows=lines.map(item),r=rows[active],d=renderDeclaration(rows);
+ $('exciseBox').hidden=$('excise').value!=='yes';
+ $('taxHelp').textContent=$('vat').value==='10'?'10% применяйте только при подтверждённом праве на эту ставку. Сверьте код, назначение и необходимые документы.':$('vat').value==='free'?'Освобождение от ввозного НДС нужно подтвердить. Само по себе применение УСН такого права не даёт.':'Ставку НДС и наличие акциза проверьте по документам на товар. Код сам по себе не подтверждает льготу.';
+ $('vatLabel').textContent='Ввозной НДС'+(['22','10'].includes($('vat').value)?' · '+$('vat').value+'%':'');
  $('total').textContent='—';$('unit').textContent='';$('math').textContent='';
+ $('vatResult').textContent='—';$('vatFormula').textContent='';
  if(!current){if(show)$('math').textContent='Сначала выберите действующий код из справочника.';return}
- const rate=current[2],val=parse(money.value),units=parse(qty.value,true);
- if(rate==null){$('total').textContent='По таблице';return}
- if(!val){if(show||money.value.trim())$('math').textContent='Введите положительную таможенную стоимость в рублях, до двух знаков после запятой.';return}
- const kopecks=BigInt(Math.round(val*100)),basisPoints=BigInt(Math.round(rate*100));
- const sum=Number((kopecks*basisPoints+5000n)/10000n)/100;
- $('math').textContent=rub(val)+' × '+fmt(rate)+' % = '+rub(sum);
- $('total').textContent=rub(sum);
- if(qty.value.trim())$('unit').textContent=units?'Пошлина на единицу ≈ '+rub(sum/units):'Количество должно быть целым числом больше нуля.';
+ if(current[2]==null){$('total').textContent='По таблице';return}
+ if(!r){if(show||money.value.trim())$('math').textContent='Введите положительную стоимость в рублях, до двух знаков после запятой.';return}
+ const units=parse(qty.value,true);
+ $('math').textContent=moneyText(r.value)+' × '+fmt(current[2])+' % = '+moneyText(r.duty);
+ $('total').textContent=moneyText(r.duty);
+ if(qty.value.trim())$('unit').textContent=units?'Пошлина на единицу ≈ '+each(r.duty,units):'Количество должно быть целым числом больше нуля.';
+ if(d?.small||!d)return;
+ if(r.nds!==null){
+   $('vatResult').textContent=moneyText(r.nds);
+   $('vatFormula').textContent=r.vat==='free'?'Вы выбрали освобождение от НДС.':'База '+moneyText(r.base)+' × '+r.vat+'% · стоимость + пошлина'+(r.tax?' + акциз':'');
+ }
 }
 function find(){
- reset();clearList();const input=normalize(search.value);if(!input)return;
+ reset();clearList();compute();const input=normalize(search.value);if(!input)return;
  let raw=search.value.trim(),num=/^[\s0-9.\-]+$/.test(raw), digits=raw.replace(/\D/g,'');
  if(num&&digits.length===10&&rowMap.has(digits)){fill(rowMap.get(digits));return}
  const keys=input.split(' ').filter(Boolean).map(k=>k.length>=6?k.replace(/(ые|ие|ая|ое|ов|ам|ки|ка|ый|и|ы|а|я|у|ь)$/,''):k);
@@ -83,6 +195,9 @@ if(preset&&rowMap.has(preset))fill(rowMap.get(preset));else if(query){reset();se
 const task=$('task'),transfer=$('transfer');
 function prefill(){
  if(!current||!task||task.value.trim())return;
+ if(lines.length>1){
+   task.value=lines.map((r,i)=>'Товар '+(i+1)+' — '+(r.code?title(rowMap.get(r.code)).slice(0,90)+', код '+codeText(r.code):'уточнить')+(parse(r.qty,true)?', '+r.qty.trim()+' шт.':'')).join('\n')+'\nГород и срок получения — ';return
+ }
  const name=title(current).slice(0,220);
  task.value='Товар — '+name+'. Предварительный код ТН ВЭД '+codeText(current[0])+'. '+(parse(qty.value,true)?'Количество — '+qty.value.trim()+' шт. ':'')+'Город и срок получения — ';
 }
