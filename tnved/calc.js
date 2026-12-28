@@ -5,7 +5,19 @@ const search=$('q'), list=$('matches'), money=$('price'), qty=$('qty'), form=$('
 const book=window.BOOK, root=document.body.dataset.root||'';
 const directoryIndex=location.protocol==='file:'?'index.html':'';
 const task=$('task'),transfer=$('transfer');
-function syncRequestLink(){
+const boxUnits=document.createElement('p');
+boxUnits.className='contextHelp';
+boxUnits.id='boxUnits';
+boxUnits.hidden=true;
+boxUnits.textContent='Считайте пустые коробки поштучно. Одна связка из 24 коробок или две по 12 — укажите 24 и таможенную стоимость всех 24 коробок вместе.';
+qty.closest('.numberline').after(boxUnits);
+function syncProductDetails(){
+ const boxes=current?.[0]==='4819100000';
+ boxUnits.hidden=!boxes;
+ for(const field of [qty,money]){
+  if(boxes)field.setAttribute('aria-describedby',boxUnits.id);
+  else field.removeAttribute('aria-describedby');
+ }
  if(!transfer||task)return;
  // В адрес попадает только текущий код справочника, в том числе при открытии в новой вкладке.
  const param=current?'?code='+current[0]:'';
@@ -28,9 +40,9 @@ const records=book?book.rows.map(r=>({r:r, own:normalize(r[1]+' '+(specials[r[0]
 const rowMap=new Map(records.map(d=>[d.r[0],d.r]));
 const title=r=>specials[r[0]]?.[0]||r[1]||'Товарная позиция';
 function clearList(){list.replaceChildren();list.hidden=true;search.setAttribute('aria-expanded','false');search.removeAttribute('aria-activedescendant');picked=-1;options=[]}
-function reset(){current=null;syncRequestLink();$('cid').textContent='Предварительный расчёт';$('rtitle').textContent='Выберите товар в списке';$('rinfo').textContent='Для точной классификации проверьте материал, назначение и комплектность. Десятизначный код можно ввести с пробелами.';$('rate').textContent='—';$('total').textContent='—';$('unit').textContent='';$('warn').textContent='';$('sources').hidden=true;$('math').textContent='';$('rateFlag').textContent='';$('morecode').hidden=true;$('doc').removeAttribute('href')}
+function reset(){current=null;syncProductDetails();$('cid').textContent='Предварительный расчёт';$('rtitle').textContent='Выберите товар в списке';$('rinfo').textContent='Для точной классификации проверьте материал, назначение и комплектность. Десятизначный код можно ввести с пробелами.';$('rate').textContent='—';$('total').textContent='—';$('unit').textContent='';$('warn').textContent='';$('sources').hidden=true;$('math').textContent='';$('rateFlag').textContent='';$('morecode').hidden=true;$('doc').removeAttribute('href')}
 function fill(r,restoring=false){
- reset();clearList();current=r;syncRequestLink();
+ reset();clearList();current=r;syncProductDetails();
  if(!restoring)onProduct(r[0]);
  let [code,desc,rate,page,foot]=r, pref=code.slice(0,2),parent=book.parents[code.slice(0,4)];
  search.value=codeText(code);$('cid').textContent='ТН ВЭД  ·  '+codeText(code);
