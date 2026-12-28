@@ -1,6 +1,7 @@
 'use strict';
 (()=>{
 const $=s=>document.getElementById(s);
+$('bookWait')?.remove();
 const search=$('q'), list=$('matches'), money=$('price'), qty=$('qty'), form=$('duty');
 const book=window.BOOK, root=document.body.dataset.root||'';
 const directoryIndex=location.protocol==='file:'?'index.html':'';
@@ -338,7 +339,8 @@ form.addEventListener('submit',event=>{
  if(innerWidth<801)$('answer').scrollIntoView({block:'nearest'});
 });
 const query=new URLSearchParams(location.search).get('code'),preset=query||document.body.dataset.preset;
-if(preset&&rowMap.has(preset))fill(rowMap.get(preset));else if(query){reset();search.value=query.slice(0,52);find()}else reset();
+// Ввод и ручная очистка во время загрузки важнее исходной карточки.
+if(search.value||search.dataset.typed){find()}else if(preset&&rowMap.has(preset))fill(rowMap.get(preset));else if(query){reset();search.value=query.slice(0,52);find()}else reset();
 
 function prefill(){
  if(!task)return;
