@@ -62,15 +62,21 @@ function syncProductDetails(){
   if(boxes)field.setAttribute('aria-describedby',boxUnits.id);
   else field.removeAttribute('aria-describedby');
  }
+ syncTransfer();
+}
+function syncTransfer(){
  if(!transfer||task)return;
  // В адрес попадает только текущий код справочника, в том числе при открытии в новой вкладке.
  const param=current?'?code='+current[0]:'';
  transfer.href=root+directoryIndex+param+'#request';
- transferHint.hidden=lines.length<2;
+ const single=lines.length===1;
+ transferHint.hidden=single&&(!current||!parse(qty.value,true));
  if(transferHint.hidden){
   transfer.removeAttribute('aria-describedby');
  }else{
-  transferHint.textContent=current
+  transferHint.textContent=single
+   ?'В форму перейдут название и код товара. Укажите количество заново.'
+   :current
    ?'В форме будут название и код товара '+(active+1)+'. Добавьте остальные товары и укажите количество каждого.'
    :'Код не выбран. В заявке перечислите все товары и укажите количество по каждой позиции.';
   transfer.setAttribute('aria-describedby',transferHint.id);
@@ -133,6 +139,34 @@ const each=(k,n)=>k>0n&&k*2n<BigInt(n)?'менее 0,01 ₽':moneyText(P.divide(
 const blank=()=>({code:'',q:'',money:'',qty:'',vat:'22',excise:'no',amount:''});
 const lines=[blank()];
 let active=0;
+// Сравниваем только состав заявки в текущей вкладке. Ручное описание остаётся у читателя.
+let draftItems=null;
+const changedOrder=document.createElement('p');
+if(task){
+ changedOrder.id='changedOrder';
+ changedOrder.className='requestHint';
+ changedOrder.setAttribute('role','status');
+ changedOrder.hidden=true;
+ task.before(changedOrder);
+ task.addEventListener('input',()=>{
+  if(!task.value.trim())draftItems=null;
+  else if(draftItems===null)draftItems=itemKey();
+  checkDraft();
+ });
+}
+function itemKey(){
+ return JSON.stringify(lines.map(d=>[d.code||normalize(d.q),parse(d.qty,true)]));
+}
+function checkDraft(){
+ if(!task)return;
+ const changed=draftItems!==null&&!!task.value.trim()&&itemKey()!==draftItems;
+ if(changed===!changedOrder.hidden)return;
+ const ids=(task.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!==changedOrder.id);
+ changedOrder.hidden=!changed;
+ changedOrder.textContent=changed?'Расчёт изменился. Текст заявки сохранён. Сверьте товар, код и количество перед копированием.':'';
+ if(changed)ids.unshift(changedOrder.id);
+ task.setAttribute('aria-describedby',ids.join(' '));
+}
 function remember(){
  const d=lines[active];
  Object.assign(d,{code:current?.[0]||'',q:search.value,money:money.value,qty:qty.value,vat:$('vat').value,excise:$('excise').value,amount:$('exciseAmount').value});
@@ -229,7 +263,7 @@ function renderDeclaration(rows){
  return d
 }
 function compute(show=false){
- remember();itemTabs();
+ remember();itemTabs();checkDraft();
  const rows=lines.map(item),r=rows[active],d=renderDeclaration(rows);
  $('exciseBox').hidden=$('excise').value!=='yes';
  $('taxHelp').textContent=$('vat').value==='10'?'10% применяйте только при подтверждённом праве на эту ставку. Сверьте код, назначение и необходимые документы.':$('vat').value==='free'?'Освобождение от ввозного НДС нужно подтвердить. Само по себе применение УСН такого права не даёт.':'Ставку НДС и наличие акциза проверьте по документам на товар. Код сам по себе не подтверждает льготу.';
@@ -295,7 +329,8 @@ search.addEventListener('input',find);search.addEventListener('keydown',e=>{
  if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();picked=(picked+(e.key==='ArrowDown'?1:-1)+options.length)%options.length;list.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('chosen',i===picked);b.setAttribute('aria-selected',i===picked?'true':'false')});search.setAttribute('aria-activedescendant','choice'+picked);$('choice'+picked).scrollIntoView({block:'nearest'})}
 });
 document.querySelectorAll('[data-code]').forEach(b=>b.addEventListener('click',()=>{let r=rowMap.get(b.dataset.code);if(r){fill(r);money.focus({preventScroll:true})}}));
-[money,qty].forEach(el=>el.addEventListener('input',()=>compute()));
+money.addEventListener('input',()=>compute());
+qty.addEventListener('input',()=>{syncTransfer();compute()});
 form.addEventListener('submit',event=>{
  event.preventDefault();
  if(!current){requestPick();return}
@@ -306,7 +341,11 @@ const query=new URLSearchParams(location.search).get('code'),preset=query||docum
 if(preset&&rowMap.has(preset))fill(rowMap.get(preset));else if(query){reset();search.value=query.slice(0,52);find()}else reset();
 
 function prefill(){
- if(!current||!task||task.value.trim())return;
+ if(!task)return;
+ if(task.value.trim()){checkDraft();return}
+ if(!current)return;
+ draftItems=itemKey();
+ checkDraft();
  if(lines.length>1){
    task.value=lines.map((r,i)=>'Товар '+(i+1)+' — '+(r.code?title(rowMap.get(r.code)).slice(0,90)+', код '+codeText(r.code):'уточнить')+(parse(r.qty,true)?', '+r.qty.trim()+' шт.':'')).join('\n')+'\nГород и срок получения — ';return
  }
