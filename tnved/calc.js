@@ -4,6 +4,13 @@ const $=s=>document.getElementById(s);
 const search=$('q'), list=$('matches'), money=$('price'), qty=$('qty'), form=$('duty');
 const book=window.BOOK, root=document.body.dataset.root||'';
 const directoryIndex=location.protocol==='file:'?'index.html':'';
+const task=$('task'),transfer=$('transfer');
+function syncRequestLink(){
+ if(!transfer||task)return;
+ // В адрес попадает только текущий код справочника, в том числе при открытии в новой вкладке.
+ const param=current?'?code='+current[0]:'';
+ transfer.href=root+directoryIndex+param+'#request';
+}
 const numberFormat=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}),fmt=n=>numberFormat.format(n);
 const codeText=s=>s.slice(0,4)+' '+s.slice(4,6)+' '+s.slice(6,9)+' '+s.slice(9);
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[ё]/g,'е').replace(/[-–—/\\.,()+]/g,' ').replace(/\s+/g,' ').trim();
@@ -21,9 +28,9 @@ const records=book?book.rows.map(r=>({r:r, own:normalize(r[1]+' '+(specials[r[0]
 const rowMap=new Map(records.map(d=>[d.r[0],d.r]));
 const title=r=>specials[r[0]]?.[0]||r[1]||'Товарная позиция';
 function clearList(){list.replaceChildren();list.hidden=true;search.setAttribute('aria-expanded','false');search.removeAttribute('aria-activedescendant');picked=-1;options=[]}
-function reset(){current=null;$('cid').textContent='Предварительный расчёт';$('rtitle').textContent='Выберите товар в списке';$('rinfo').textContent='Для точной классификации проверьте материал, назначение и комплектность. Десятизначный код можно ввести с пробелами.';$('rate').textContent='—';$('total').textContent='—';$('unit').textContent='';$('warn').textContent='';$('sources').hidden=true;$('math').textContent='';$('rateFlag').textContent='';$('morecode').hidden=true;$('doc').removeAttribute('href')}
+function reset(){current=null;syncRequestLink();$('cid').textContent='Предварительный расчёт';$('rtitle').textContent='Выберите товар в списке';$('rinfo').textContent='Для точной классификации проверьте материал, назначение и комплектность. Десятизначный код можно ввести с пробелами.';$('rate').textContent='—';$('total').textContent='—';$('unit').textContent='';$('warn').textContent='';$('sources').hidden=true;$('math').textContent='';$('rateFlag').textContent='';$('morecode').hidden=true;$('doc').removeAttribute('href')}
 function fill(r,restoring=false){
- reset();clearList();current=r;
+ reset();clearList();current=r;syncRequestLink();
  if(!restoring)onProduct(r[0]);
  let [code,desc,rate,page,foot]=r, pref=code.slice(0,2),parent=book.parents[code.slice(0,4)];
  search.value=codeText(code);$('cid').textContent='ТН ВЭД  ·  '+codeText(code);
@@ -197,7 +204,7 @@ document.querySelectorAll('[data-code]').forEach(b=>b.addEventListener('click',(
 form.addEventListener('submit',event=>{event.preventDefault();if(!current&&options.length===1)fill(options[0]);compute(true);if(innerWidth<801)$('answer').scrollIntoView({block:'nearest'})});
 const query=new URLSearchParams(location.search).get('code'),preset=query||document.body.dataset.preset;
 if(preset&&rowMap.has(preset))fill(rowMap.get(preset));else if(query){reset();search.value=query.slice(0,52);find()}else reset();
-const task=$('task'),transfer=$('transfer');
+
 function prefill(){
  if(!current||!task||task.value.trim())return;
  if(lines.length>1){
@@ -206,10 +213,8 @@ function prefill(){
  const name=title(current).slice(0,220);
  task.value='Товар — '+name+'. Предварительный код ТН ВЭД '+codeText(current[0])+'. '+(parse(qty.value,true)?'Количество — '+qty.value.trim()+' шт. ':'')+'Город и срок получения — ';
 }
-if(transfer)transfer.addEventListener('click',()=>{
- if(task){prefill();task.focus({preventScroll:true})}
- else if(current){transfer.href=root+directoryIndex+'?code='+current[0]+'#request'}
- else transfer.href=root+directoryIndex+'#request'
+if(transfer&&task)transfer.addEventListener('click',()=>{
+ prefill();task.focus({preventScroll:true});
 });
 if(task&&current&&location.hash==='#request')prefill();
 })();

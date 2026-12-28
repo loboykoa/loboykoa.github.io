@@ -21,10 +21,10 @@ const showComparison=()=>{
 showComparison();
 window.addEventListener('hashchange',showComparison);
 if(live){
-  // В открытой ленте t.me/s разделители меток иногда экранируются дважды.
+  // В открытой ленте t.me/s разделители меток иногда экранируются несколько раз.
   const query=location.search;
   if (/(?:^\?|&)utm_source=telegram(?:&|$)/.test(query)) {
-    const fixed=query.replace(/&amp;(?=utm_(?:medium|campaign|content|term)=)/g,'&');
+    const fixed=query.replace(/&(?:amp;)+(?=utm_(?:medium|campaign|content|term)=)/g,'&');
     if (fixed!==query) {
       try { history.replaceState(history.state,'',fixed+location.hash); }
       catch { /* Запрет на изменение адреса не мешает работе справочника. */ }
