@@ -1,13 +1,13 @@
 <!DOCTYPE html><html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Импорт из Китая под ключ — Александр Лобойко | Аутсорсинг ВЭД</title><meta name="description" content="Александр Лобойко. Ведение закупки в Китае от проверки фабрики до получения товара с документами. Бесплатный поиск кода ТН ВЭД и расчёт ввозной пошлины.">
-<meta name="theme-color" content="#faf7ee"><link rel="icon" type="image/svg+xml" href="img/mark.svg"><link rel="stylesheet" href="import.css?v=2712b">
+<meta name="theme-color" content="#faf7ee"><link rel="icon" type="image/svg+xml" href="img/mark.svg"><link rel="stylesheet" href="import.css?v=2812a">
 <link rel="canonical" href="https://loboykoa.github.io/">
 <meta property="og:title" content="Импорт из Китая под ключ — Александр Лобойко | Аутсорсинг ВЭД"><meta property="og:description" content="Александр Лобойко. Ведение закупки в Китае от проверки фабрики до получения товара с документами. Бесплатный поиск кода ТН ВЭД и расчёт ввозной пошлины."><meta property="og:image" content="https://loboykoa.github.io/img/alexander.png">
 <script src="tnved/book.js" defer></script><script src="tnved/payments.js?v=2712a" defer></script><script src="tnved/calc.js?v=2712a" defer></script>
 <meta property="og:url" content="https://loboykoa.github.io/"><meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://loboykoa.github.io/#person","name":"Александр Лобойко","url":"https://loboykoa.github.io/","image":"https://loboykoa.github.io/img/alexander.png","sameAs":["https://t.me/kitai_po_vzroslomu","https://t.me/loboyko_china"]},{"@type":"WebPage","url":"https://loboykoa.github.io/","headline":"Импорт из Китая под ключ — Александр Лобойко | Аутсорсинг ВЭД","inLanguage":"ru","dateModified":"2026-12-27","author":{"@id":"https://loboykoa.github.io/#person"}},{"@type":"Service","name":"Аутсорсинг ВЭД — поставки из Китая под ключ","provider":{"@id":"https://loboykoa.github.io/#person"},"url":"https://loboykoa.github.io/","areaServed":"Россия"}]}</script>
-<script src="import.js?v=2712c" defer></script>
+<script src="import.js?v=2812a" defer></script>
 </head>
 <body id="top" data-root="" data-preset="">
 <header class="wrap head"><a class="brand" href="index.html"><img alt="" width="46" height="46" src="img/mark.svg"><span>Китай по-взрослому<small>Александр Лобойко</small></span></a>
@@ -92,19 +92,20 @@
 </div></section>
 <section class="wrap section about" id="author"><img src="img/alexander.png" loading="lazy" alt="Александр Лобойко на фоне контейнерного порта"><div id="about"><div class="eyebrow">Автор канала «Китай по-взрослому»</div><h2>Александр Лобойко</h2><p>Три года я вёл магазин на Ozon с товарами из Китая. Сам искал поставщиков, занимался закупкой, таможенным оформлением и доставкой. В своём оптовом бизнесе поставлял товар в Москву и 15 регионов.</p><p>Поэтому ещё до аванса я считаю, сколько обойдётся одна единица на складе. В канале показываю, как сравнивать предложения фабрик и проверять документы.</p><a class="textLink" href="https://t.me/kitai_po_vzroslomu" target="_blank" rel="noopener">Читать канал <span>↗</span></a></div></section>
 <section id="request" class="request wrap"><div id="contacts"><div class="eyebrow">Закупка под ключ</div><h2>Обсудим вашу поставку?</h2>
-<p>Расскажите, какой товар нужен, сколько единиц планируете купить и куда привезти. Если фабрика уже выбрана, добавьте ссылку на товар.</p>
-<p>Я уточню, что проверить у поставщика и какие данные нужны для расчёта до вашего склада.</p>
+<p>Если хотите передать закупку целиком, укажите товар, количество, город и желаемую дату получения. Если фабрика уже выбрана, добавьте ссылку на товар.</p>
+<p>Я уточню, что проверить у фабрики до оплаты и какие данные нужны для расчёта всей поставки до вашего склада.</p>
 <p class="altContact"><a href="https://t.me/loboyko_china" target="_blank" rel="noopener noreferrer">@loboyko_china ↗</a><a href="#phone" class="nophone-link">Заказать звонок ↓</a></p></div>
 <form id="reqForm" class="ym-hide-content" autocomplete="off">
-<label class="field" for="task">Товар, объём, город и срок</label>
-<textarea required id="task" class="ym-disable-keys" rows="4" maxlength="800" placeholder="Что хотите поручить? Например, закупить в Китае 3 000 коробок с логотипом и передать в Казани с документами к началу апреля."></textarea>
-<details><summary>Добавить имя и контакт для ответа</summary>
-<label class="field" for="customer">Как к вам обращаться</label><input id="customer" type="text" maxlength="60" class="ym-disable-keys" autocomplete="name">
-<label class="field" for="contact">Телефон или имя в Telegram</label><input id="contact" maxlength="60" type="text" class="ym-disable-keys" placeholder="+7 … или @username"></details>
+<label class="field requestLabel" for="task">Что вы хотите поручить Александру?</label>
+<p class="requestHint" id="taskHint">Например, «Согласуйте с фабрикой образец, закупите 3 000 коробок с логотипом и привезите их с документами в Казань к 1 апреля».</p>
+<textarea required id="task" class="ym-disable-keys" aria-describedby="taskHint taskHelp" rows="4" maxlength="800" placeholder="Товар, количество, город, срок и что нужно сделать"></textarea>
 <label class="choice"><input type="checkbox" required id="consent"><span>Согласен на обработку персональных данных по <a href="https://loboykoa.github.io/policy.html" target="_blank" rel="noopener">политике конфиденциальности</a></span></label>
-<p class="fine">Откроется черновик сообщения в Telegram. Чтобы я его получил, нажмите «Отправить» в чате. Не указывайте реквизиты или паспортные данные.</p>
-<button type="submit" class="btn" id="discuss">Открыть Telegram ↗</button>
-<button type="button" id="copyBtn" class="copyText">Скопировать текст</button><p id="reqErr" class="fine" aria-live="polite"></p>
+<p class="fine" id="taskHelp">Не указывайте личные данные и реквизиты. Скопируйте описание, откройте чат, вставьте текст и проверьте его перед отправкой.</p>
+<div class="requestActions">
+<button type="submit" class="btn" id="copyBtn">1. Скопировать текст</button>
+<a href="https://t.me/loboyko_china" class="btn dark" id="discuss" target="_blank" rel="noopener noreferrer">2. Открыть Telegram ↗</a>
+</div>
+<p id="reqErr" class="fine" role="status" aria-live="polite"></p>
 </form></section>
 <section id="phone" class="wrap callBack">
 <div><div class="eyebrow">Без Telegram</div><h2>Оставьте номер для звонка</h2><p>В Яндекс Форме укажите, какой товар планируете закупать и когда удобнее обсудить поставку.</p></div>

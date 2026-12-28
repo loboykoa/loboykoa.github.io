@@ -53,3 +53,9 @@
 .buyerQuestions ol{padding-left:24px}.buyerQuestions strong,.buyerQuestions a,.packageCheck a{color:var(--ink)}
 .buyerQuestions a,.packageCheck a{font-weight:650;text-underline-offset:3px}
 .buyerQuestions a:hover,.packageCheck a:hover{color:var(--red)}
+.request .requestLabel{font-size:19px;letter-spacing:0;line-height:1.3}
+.request .requestHint{font-size:15px;line-height:1.45;margin:0 0 14px;color:var(--muted)}
+.requestActions{display:flex;flex-wrap:wrap;gap:10px}
+.request .requestActions .btn{flex:1 1 185px;padding:14px 8px;font-size:15px;text-align:center}
+.requestActions .btn:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.request #reqErr:not(:empty){font-size:15px;font-weight:600;line-height:1.4;color:var(--deep)}

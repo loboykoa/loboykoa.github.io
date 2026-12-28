@@ -23,27 +23,25 @@ if(live){
 const event=k=>{if(live&&typeof window.ym==='function')window.ym(113824831,'reachGoal',k)};
 const form=id('reqForm'),msg=id('task');
 if(!form)return;
-const contactText=()=>{
- const lines=['Александр, здравствуйте!',msg.value.trim()];
- if(id('customer').value.trim())lines.push('Имя — '+id('customer').value.trim());
- if(id('contact').value.trim())lines.push('Связаться со мной — '+id('contact').value.trim());
- return lines.join('\n');
-};
-form.addEventListener('submit',e=>{
+const status=id('reqErr');
+const clearStatus=()=>{status.textContent=''};
+form.addEventListener('input',clearStatus);
+id('transfer')?.addEventListener('click',clearStatus);
+form.addEventListener('submit',async e=>{
  e.preventDefault();
  if(!form.reportValidity())return;
- if(!msg.value.trim()){msg.focus();id('reqErr').textContent='Укажите товар и объём партии.';return}
- const url='https://t.me/loboyko_china?text='+encodeURIComponent(contactText());
- window.open(url,'_blank','noopener,noreferrer');
- event('request');
- id('reqErr').textContent='Для отправки подтвердите сообщение в Telegram. Если чат не открылся, скопируйте текст и напишите @loboyko_china.';
+ const description=msg.value.trim();
+ if(!description){msg.focus();status.textContent='Укажите товар и опишите задачу.';return}
+ try{
+   await navigator.clipboard.writeText('Александр, здравствуйте!\n'+description);
+   if(msg.value.trim()===description)status.textContent='Текст скопирован. Откройте Telegram и вставьте его в чат с @loboyko_china.';
+ }catch{
+   msg.focus();msg.select();
+   status.textContent='Скопируйте выделенный текст вручную и вставьте его в чат с @loboyko_china.';
+ }
 });
-id('copyBtn').addEventListener('click',async()=>{
- if(!msg.value.trim()){msg.focus();id('reqErr').textContent='Напишите, какой товар нужен.';return}
- const text=contactText();
- try{await navigator.clipboard.writeText(text);id('reqErr').textContent='Текст скопирован. Вставьте его в чат с @loboyko_china.'}
- catch{msg.focus();msg.select();id('reqErr').textContent='Скопируйте выделенное описание и отправьте его в чат с @loboyko_china.'}
-});
+// Событие фиксирует нажатие на ссылку, получение сообщения проверяется в переписке.
+id('discuss').addEventListener('click',()=>event('request'));
 const phoneLink=id('phoneLink'),box=id('yaForm');
 function embed(){
  if(!box.hidden)return;
