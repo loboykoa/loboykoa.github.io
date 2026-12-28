@@ -39,6 +39,12 @@ modelContact.href=task?'#request':root+directoryIndex+'#request';
 modelContact.textContent='Описать закупку без кода';
 modelHelp.append('По одной модели код определить нельзя. Попробуйте название и назначение товара без артикула. ',modelContact);
 list.before(modelHelp);
+const chooseHelp=document.createElement('p');
+chooseHelp.id='chooseHelp';
+chooseHelp.className='contextHelp';
+chooseHelp.hidden=true;
+chooseHelp.setAttribute('role','status');
+list.before(chooseHelp);
 function showModelHelp(show){
  modelHelp.hidden=!show;
  const ids=(search.getAttribute('aria-describedby')||'').split(/\s+/).filter(v=>v&&v!==modelHelp.id);
@@ -48,6 +54,8 @@ function showModelHelp(show){
 }
 function syncProductDetails(){
  showModelHelp(false);
+ chooseHelp.hidden=true;
+ chooseHelp.textContent='';
  const boxes=current?.[0]==='4819100000';
  boxUnits.hidden=!boxes;
  for(const field of [qty,money]){
@@ -80,8 +88,10 @@ const specials={
  '8482109008':['Подшипники шариковые, прочие','Для ряда подшипников из Китая действует отдельная антидемпинговая мера. Проверьте вид подшипника и производителя. Показан только базовый тариф.','подшипники качения шариковые'],
  '8517130000':['Смартфоны','Сверьте функции устройства и комплектацию поставки. Нулевая пошлина не отменяет остальные проверки и платежи.','смартфон телефоны мобильные']
 };
+// Синонимы помогают найти описание. Решение по составу и назначению остаётся за пользователем.
+const aliases={'8206000000':'набор ручных инструментов набор инструментов','8507500000':'никель металлгидридный аккумулятор'};
 let current=null, options=[], picked=-1;
-const records=book?book.rows.map(r=>({r:r, own:normalize(r[1]+' '+(specials[r[0]]?.[0]||'')+' '+((specials[r[0]]||[])[2]||'')),main:normalize(book.parents[r[0].slice(0,4)]||''),group:normalize(book.groups[r[0].slice(0,2)][1])})):[];
+const records=book?book.rows.map(r=>({r:r, own:normalize(r[1]+' '+(aliases[r[0]]||'')+' '+(specials[r[0]]?.[0]||'')+' '+((specials[r[0]]||[])[2]||'')),main:normalize(book.parents[r[0].slice(0,4)]||''),group:normalize(book.groups[r[0].slice(0,2)][1])})):[];
 const rowMap=new Map(records.map(d=>[d.r[0],d.r]));
 const title=r=>specials[r[0]]?.[0]||r[1]||'Товарная позиция';
 function clearList(){list.replaceChildren();list.hidden=true;search.setAttribute('aria-expanded','false');search.removeAttribute('aria-activedescendant');picked=-1;options=[]}
@@ -239,8 +249,17 @@ function compute(show=false){
    $('vatFormula').textContent=r.vat==='free'?'Вы выбрали освобождение от НДС.':'База '+moneyText(r.base)+' × '+r.vat+'% · стоимость + пошлина'+(r.tax?' + акциз':'');
  }
 }
+function searchTerms(value){
+ // Химические обозначения ищем целиком. Короткие фрагменты li и ion встречаются и в названиях животных.
+ let terms=normalize(value.replace(/[‐‑−]/g,'-'));
+ if(/\b(?:li ?ion|ni ?mh)\b/.test(terms)){
+  terms=terms.replace(/\bli ?ion\b/g,'литий ионный').replace(/\bni ?mh\b/g,'гидридно никелевые')
+    .replace(/(?:^| )(?:aaa?|ааа?)(?= |$)/g,' ').replace(/\s+/g,' ').trim();
+ }
+ return terms;
+}
 function find(){
- reset();clearList();compute();const input=normalize(search.value);if(!input)return;
+ reset();clearList();compute();const input=searchTerms(search.value);if(!input)return;
  let raw=search.value.trim(),num=/^[\s0-9.\-]+$/.test(raw), digits=raw.replace(/\D/g,'');
  if(num&&digits.length===10&&rowMap.has(digits)){fill(rowMap.get(digits));return}
  if(digits&&/\p{L}/u.test(raw))showModelHelp(true);
@@ -251,28 +270,35 @@ function find(){
  if(num&&digits.length>0&&digits.length<10)found=records.filter(d=>d.r[0].startsWith(digits))
  else if(!num&&input.length>=2)found=records.filter(d=>keys.every(k=>d.own.includes(k)||d.main.includes(k)||d.group.includes(k))).sort((a,b)=>{const value=d=>keys.reduce((p,k)=>p+(d.own.includes(k)?12:d.main.includes(k)?3:0),0)+(specials[d.r[0]]?1:0);return value(b)-value(a)});
  if(!num&&input.length<2)return;
+ if(input==='набор ручных инструментов')found=found.filter(d=>keys.every(k=>d.own.includes(k)));
  options=found.slice(0,18).map(d=>d.r);list.hidden=false;search.setAttribute('aria-expanded','true');
  if(!options.length){const p=document.createElement('p');p.textContent=num?'Такого кода в срезе нет. Проверьте цифры или введите первые четыре.':'Ничего не найдено. Попробуйте материал, назначение или код.';list.append(p);return}
  options.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.id='choice'+i;b.setAttribute('role','option');const c=document.createElement('b'),n=document.createElement('span'),sub=document.createElement('small');c.textContent=codeText(r[0]);n.textContent=title(r);sub.textContent=(book.parents[r[0].slice(0,4)]||book.groups[r[0].slice(0,2)][1]).slice(0,110);n.append(sub);b.append(c,n);b.onclick=()=>fill(r);list.append(b)});
  if(found.length>options.length){const p=document.createElement('p');p.textContent='Показаны первые '+options.length+' из '+found.length+'. Уточните запрос.';list.append(p)}
 }
 if(!book){reset();$('warn').textContent='Не удалось загрузить справочник. Откройте страницу из полной папки сайта.';search.disabled=true;return}
+function requestPick(){
+ if(list.hidden&&search.value.trim())find();
+ const note=/(^| )набор(ы|а|ов)?( |$)/.test(normalize(search.value))
+  ?'Код не выбран. Сверьте состав набора и упаковку для продажи с описанием позиции. Если подходящего варианта нет, уточните запрос.'
+  :options.length?'Сверьте описание и выберите товар из списка. Если он не подходит, уточните запрос.':'Уточните название товара или введите полный десятизначный код.';
+ $('math').textContent=note;
+ chooseHelp.hidden=!modelHelp.hidden;
+ if(!chooseHelp.hidden)chooseHelp.textContent=note;
+ search.focus({preventScroll:true});
+ search.scrollIntoView({block:'center'});
+}
 search.addEventListener('input',find);search.addEventListener('keydown',e=>{
  if(e.key==='Escape')clearList();
  if(!options.length)return;
- if(e.key==='Enter'){e.preventDefault();if(picked>=0||(options.length===1&&modelHelp.hidden))fill(options[Math.max(picked,0)]);else $('math').textContent='Выберите подходящий вариант из списка.'}
+ if(e.key==='Enter'){e.preventDefault();if(picked>=0)fill(options[picked]);else requestPick()}
  if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();picked=(picked+(e.key==='ArrowDown'?1:-1)+options.length)%options.length;list.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('chosen',i===picked);b.setAttribute('aria-selected',i===picked?'true':'false')});search.setAttribute('aria-activedescendant','choice'+picked);$('choice'+picked).scrollIntoView({block:'nearest'})}
 });
 document.querySelectorAll('[data-code]').forEach(b=>b.addEventListener('click',()=>{let r=rowMap.get(b.dataset.code);if(r){fill(r);money.focus({preventScroll:true})}}));
 [money,qty].forEach(el=>el.addEventListener('input',()=>compute()));
 form.addEventListener('submit',event=>{
  event.preventDefault();
- if(!current&&!modelHelp.hidden){
-  $('math').textContent='Уточните название товара или выберите подходящий вариант из списка.';
-  search.focus();
-  return;
- }
- if(!current&&options.length===1)fill(options[0]);
+ if(!current){requestPick();return}
  compute(true);
  if(innerWidth<801)$('answer').scrollIntoView({block:'nearest'});
 });
