@@ -63,7 +63,7 @@ function syncProductDetails(){
   transfer.removeAttribute('aria-describedby');
  }else{
   transferHint.textContent=current
-   ?'В заявку перейдёт только код товара '+(active+1)+'. Допишите остальные товары и количество по каждой позиции.'
+   ?'В форме будут название и код товара '+(active+1)+'. Добавьте остальные товары и укажите количество каждого.'
    :'Код не выбран. В заявке перечислите все товары и укажите количество по каждой позиции.';
   transfer.setAttribute('aria-describedby',transferHint.id);
  }
