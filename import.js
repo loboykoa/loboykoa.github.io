@@ -2,6 +2,24 @@
 (()=>{
 const id=k=>document.getElementById(k);
 const live=location.hostname==='loboykoa.github.io';
+if(location.protocol==='file:'){
+  // При открытии локальной копии браузеру нужен файл внутри каталога.
+  for(const link of document.querySelectorAll('a[href]')){
+    const url=new URL(link.href);
+    if(url.protocol==='file:' && url.pathname.endsWith('/') && !link.getAttribute('href').startsWith('#')){
+      url.pathname+='index.html';
+      link.href=url.href;
+    }
+  }
+}
+const showComparison=()=>{
+  if(location.hash==='#compare'){
+    const panel=document.querySelector('#compare details');
+    if(panel)panel.open=true;
+  }
+};
+showComparison();
+window.addEventListener('hashchange',showComparison);
 if(live){
   // В открытой ленте t.me/s разделители меток иногда экранируются дважды.
   const query=location.search;

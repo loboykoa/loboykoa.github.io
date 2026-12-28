@@ -3,6 +3,7 @@
 const $=s=>document.getElementById(s);
 const search=$('q'), list=$('matches'), money=$('price'), qty=$('qty'), form=$('duty');
 const book=window.BOOK, root=document.body.dataset.root||'';
+const directoryIndex=location.protocol==='file:'?'index.html':'';
 const numberFormat=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}),fmt=n=>numberFormat.format(n);
 const codeText=s=>s.slice(0,4)+' '+s.slice(4,6)+' '+s.slice(6,9)+' '+s.slice(9);
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[ё]/g,'е').replace(/[-–—/\\.,()+]/g,' ').replace(/\s+/g,' ').trim();
@@ -34,7 +35,11 @@ function fill(r,restoring=false){
  $('measure').hidden=!code.startsWith('8482');
  $('warn').textContent=rate==null?'Для этого кода ставка требует проверки по первоисточнику. Возможны специальные условия, сноска или расчёт по весу либо количеству. Автоматический расчёт пошлины и НДС недоступен.':specials[code]?.[1]||(code.startsWith('8482')?'Проверьте антидемпинговые меры и изготовителя. Они могут изменить сумму.':'Сопоставьте описание с полным текстом позиции и проверьте особые меры для страны происхождения.');
  if(code.startsWith('854470000'))$('warn').textContent='Коды обновились в справочнике ФНС. Сверьте дату действия и редакцию ЕТТ по решению № 150 от 24.11.2026. Расчёт отключён.';
- if(['4819100000','3923100000','8507600000'].includes(code)){$('morecode').hidden=false;$('morecode').href=root+'tnved/'+code+'/index.html'}
+ const wheel=$('wheelMeasure');
+ if(wheel)wheel.hidden=code!=='8708705009'&&code!=='8708705001';
+ if(code==='8708705009')$('warn').textContent='Для литых алюминиевых колёсных дисков из КНР возможна отдельная антидемпинговая пошлина. Уточните изготовителя, диаметр колеса и центрального отверстия, допустимую нагрузку. В расчёт эта пошлина не входит.';
+ if(code==='8708705001')$('warn').textContent='Проверьте условия применения кода для промышленной сборки. Для литых алюминиевых дисков из КНР по этому коду решение № 128 предусматривает мониторинг поставок. Сверьте действующие меры на дату ввоза.';
+ if(['4819100000','3923100000','8507600000'].includes(code)){$('morecode').hidden=false;$('morecode').href=root+'tnved/'+code+'/'+directoryIndex}
  if(foot)$('rateFlag').textContent='Временная нулевая ставка по сноске '+foot+'С закончилась 30.09.2022.';
  compute()
 }
@@ -203,8 +208,8 @@ function prefill(){
 }
 if(transfer)transfer.addEventListener('click',()=>{
  if(task){prefill();task.focus({preventScroll:true})}
- else if(current){transfer.href=root+'index.html?code='+current[0]+'#request'}
- else transfer.href=root+'index.html#request'
+ else if(current){transfer.href=root+directoryIndex+'?code='+current[0]+'#request'}
+ else transfer.href=root+directoryIndex+'#request'
 });
 if(task&&current&&location.hash==='#request')prefill();
 })();
