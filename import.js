@@ -41,22 +41,32 @@ if(live){
 const event=k=>{if(live&&typeof window.ym==='function')window.ym(113824831,'reachGoal',k)};
 const form=id('reqForm'),msg=id('task');
 if(!form)return;
-const status=id('reqErr');
-const clearStatus=()=>{status.textContent=''};
-form.addEventListener('input',clearStatus);
-id('transfer')?.addEventListener('click',clearStatus);
+const status=id('reqErr'),copyBtn=id('copyBtn');
+const initialLabel=copyBtn.textContent;
+// Помним только факт копирования. Не читаем буфер и не храним старую заявку.
+let hasCopy=false;
+function markEdited(){
+ if(!hasCopy){status.textContent='';return}
+ copyBtn.textContent='1. Скопировать заново';
+ status.textContent='Вы изменили заявку. Скопируйте её заново и замените прежний текст в Telegram.';
+}
+msg.addEventListener('input',markEdited);
 form.addEventListener('submit',async e=>{
  e.preventDefault();
  if(!form.reportValidity())return;
  const description=msg.value.trim();
  if(!description){msg.focus();status.textContent='Укажите товар и опишите задачу.';return}
+ copyBtn.disabled=true;
  try{
    await navigator.clipboard.writeText('Александр, здравствуйте!\n'+description);
-   if(msg.value.trim()===description)status.textContent='Текст скопирован. Откройте Telegram и вставьте его в чат с @loboyko_china.';
+   hasCopy=true;
+   if(msg.value.trim()!==description){markEdited();return}
+   copyBtn.textContent=initialLabel;
+   status.textContent='Текст скопирован. Откройте Telegram и вставьте его в чат с @loboyko_china.';
  }catch{
    msg.focus();msg.select();
    status.textContent='Скопируйте выделенный текст вручную и вставьте его в чат с @loboyko_china.';
- }
+ }finally{copyBtn.disabled=false}
 });
 // Событие фиксирует нажатие на ссылку, получение сообщения проверяется в переписке.
 id('discuss').addEventListener('click',()=>event('request'));
