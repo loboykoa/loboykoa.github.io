@@ -49,6 +49,11 @@
 .buyerQuestions,.packageCheck{margin-top:32px;border-top:1px solid #bdb9ac}
 .buyerQuestions details,.packageCheck{padding:18px 0;border-bottom:1px solid #bdb9ac}
 .buyerQuestions summary,.packageCheck summary{font-size:clamp(17px,1.65vw,22px);line-height:1.35;color:var(--ink)}
+#box-check{scroll-margin-top:4em}
+.transferGroup{min-width:0}
+.transferGroup #transferHint{margin:0 0 8px;max-width:29em}
+@media(min-width:801px){.transferGroup{flex-shrink:0}.transferGroup #transferHint{max-width:clamp(200px,25vw,355px)}}
+@media(max-width:800px){.transferGroup #transferHint{margin:12px 0 0}}
 .buyerQuestions p,.buyerQuestions li,.packageCheck p{max-width:850px;margin-top:12px;color:var(--muted);line-height:1.55;font-size:16px}
 .buyerQuestions ol{padding-left:24px}.buyerQuestions strong,.buyerQuestions a,.packageCheck a{color:var(--ink)}
 .buyerQuestions a,.packageCheck a{font-weight:650;text-underline-offset:3px}

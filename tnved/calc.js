@@ -5,6 +5,17 @@ const search=$('q'), list=$('matches'), money=$('price'), qty=$('qty'), form=$('
 const book=window.BOOK, root=document.body.dataset.root||'';
 const directoryIndex=location.protocol==='file:'?'index.html':'';
 const task=$('task'),transfer=$('transfer');
+// Встроенная форма получает строки напрямую. Из справочника в адрес уходит только один код.
+const transferHint=document.createElement('p');
+if(transfer&&!task){
+ const group=document.createElement('div');
+ group.className='transferGroup';
+ transferHint.id='transferHint';
+ transferHint.className='contextHelp';
+ transferHint.hidden=true;
+ transfer.before(group);
+ group.append(transferHint,transfer);
+}
 const boxUnits=document.createElement('p');
 boxUnits.className='contextHelp';
 boxUnits.id='boxUnits';
@@ -47,6 +58,15 @@ function syncProductDetails(){
  // В адрес попадает только текущий код справочника, в том числе при открытии в новой вкладке.
  const param=current?'?code='+current[0]:'';
  transfer.href=root+directoryIndex+param+'#request';
+ transferHint.hidden=lines.length<2;
+ if(transferHint.hidden){
+  transfer.removeAttribute('aria-describedby');
+ }else{
+  transferHint.textContent=current
+   ?'В заявку перейдёт только код товара '+(active+1)+'. Допишите остальные товары и количество по каждой позиции.'
+   :'Код не выбран. В заявке перечислите все товары и укажите количество по каждой позиции.';
+  transfer.setAttribute('aria-describedby',transferHint.id);
+ }
 }
 const numberFormat=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}),fmt=n=>numberFormat.format(n);
 const codeText=s=>s.slice(0,4)+' '+s.slice(4,6)+' '+s.slice(6,9)+' '+s.slice(9);
