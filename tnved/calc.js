@@ -11,6 +11,15 @@ boxUnits.id='boxUnits';
 boxUnits.hidden=true;
 boxUnits.textContent='Считайте пустые коробки поштучно. Одна связка из 24 коробок или две по 12 — укажите 24 и таможенную стоимость всех 24 коробок вместе.';
 qty.closest('.numberline').after(boxUnits);
+const cardLink=$('morecode'),compact=matchMedia('(max-width:800px)');
+function positionCardLink(){
+ const focused=document.activeElement===cardLink;
+ if(compact.matches)list.after(cardLink);
+ else $('sources').append(cardLink);
+ if(focused)cardLink.focus({preventScroll:true});
+}
+positionCardLink();
+compact.addEventListener('change',positionCardLink);
 function syncProductDetails(){
  const boxes=current?.[0]==='4819100000';
  boxUnits.hidden=!boxes;
@@ -40,7 +49,7 @@ const records=book?book.rows.map(r=>({r:r, own:normalize(r[1]+' '+(specials[r[0]
 const rowMap=new Map(records.map(d=>[d.r[0],d.r]));
 const title=r=>specials[r[0]]?.[0]||r[1]||'Товарная позиция';
 function clearList(){list.replaceChildren();list.hidden=true;search.setAttribute('aria-expanded','false');search.removeAttribute('aria-activedescendant');picked=-1;options=[]}
-function reset(){current=null;syncProductDetails();$('cid').textContent='Предварительный расчёт';$('rtitle').textContent='Выберите товар в списке';$('rinfo').textContent='Для точной классификации проверьте материал, назначение и комплектность. Десятизначный код можно ввести с пробелами.';$('rate').textContent='—';$('total').textContent='—';$('unit').textContent='';$('warn').textContent='';$('sources').hidden=true;$('math').textContent='';$('rateFlag').textContent='';$('morecode').hidden=true;$('doc').removeAttribute('href')}
+function reset(){current=null;syncProductDetails();$('cid').textContent='Предварительный расчёт';$('rtitle').textContent='Выберите товар в списке';$('rinfo').textContent='Для точной классификации проверьте материал, назначение и комплектность. Десятизначный код можно ввести с пробелами.';$('rate').textContent='—';$('total').textContent='—';$('unit').textContent='';$('warn').textContent='';$('sources').hidden=true;$('math').textContent='';$('rateFlag').textContent='';cardLink.hidden=true;cardLink.removeAttribute('href');$('doc').removeAttribute('href')}
 function fill(r,restoring=false){
  reset();clearList();current=r;syncProductDetails();
  if(!restoring)onProduct(r[0]);
@@ -58,7 +67,11 @@ function fill(r,restoring=false){
  if(wheel)wheel.hidden=code!=='8708705009'&&code!=='8708705001';
  if(code==='8708705009')$('warn').textContent='Для литых алюминиевых колёсных дисков из КНР возможна отдельная антидемпинговая пошлина. Уточните изготовителя, диаметр колеса и центрального отверстия, допустимую нагрузку. В расчёт эта пошлина не входит.';
  if(code==='8708705001')$('warn').textContent='Проверьте условия применения кода для промышленной сборки. Для литых алюминиевых дисков из КНР по этому коду решение № 128 предусматривает мониторинг поставок. Сверьте действующие меры на дату ввоза.';
- if(['4819100000','3923100000','8507600000'].includes(code)){$('morecode').hidden=false;$('morecode').href=root+'tnved/'+code+'/'+directoryIndex}
+ if(code!==document.body.dataset.preset&&['4819100000','3923100000','8507600000'].includes(code)){
+  cardLink.textContent='Открыть карточку '+codeText(code);
+  cardLink.href=root+'tnved/'+code+'/'+directoryIndex;
+  cardLink.hidden=false;
+ }
  if(foot)$('rateFlag').textContent='Временная нулевая ставка по сноске '+foot+'С закончилась 30.09.2022.';
  compute()
 }
