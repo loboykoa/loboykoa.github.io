@@ -20,7 +20,23 @@ function positionCardLink(){
 }
 positionCardLink();
 compact.addEventListener('change',positionCardLink);
+const modelHelp=document.createElement('p'),modelContact=document.createElement('a');
+modelHelp.id='modelHelp';
+modelHelp.className='contextHelp';
+modelHelp.hidden=true;
+modelContact.href=task?'#request':root+directoryIndex+'#request';
+modelContact.textContent='Описать закупку без кода';
+modelHelp.append('По одной модели код определить нельзя. Попробуйте название и назначение товара без артикула. ',modelContact);
+list.before(modelHelp);
+function showModelHelp(show){
+ modelHelp.hidden=!show;
+ const ids=(search.getAttribute('aria-describedby')||'').split(/\s+/).filter(v=>v&&v!==modelHelp.id);
+ if(show)ids.push(modelHelp.id);
+ if(ids.length)search.setAttribute('aria-describedby',ids.join(' '));
+ else search.removeAttribute('aria-describedby');
+}
 function syncProductDetails(){
+ showModelHelp(false);
  const boxes=current?.[0]==='4819100000';
  boxUnits.hidden=!boxes;
  for(const field of [qty,money]){
@@ -207,6 +223,9 @@ function find(){
  reset();clearList();compute();const input=normalize(search.value);if(!input)return;
  let raw=search.value.trim(),num=/^[\s0-9.\-]+$/.test(raw), digits=raw.replace(/\D/g,'');
  if(num&&digits.length===10&&rowMap.has(digits)){fill(rowMap.get(digits));return}
+ if(digits&&/\p{L}/u.test(raw))showModelHelp(true);
+ // A short model identifier must not match unrelated fragments of two different descriptions.
+ if(/^\p{L}{1,3}[-–—]\d[\p{L}\d-]*$/u.test(raw))return;
  const keys=input.split(' ').filter(Boolean).map(k=>k.length>=6?k.replace(/(ые|ие|ая|ое|ов|ам|ки|ка|ый|и|ы|а|я|у|ь)$/,''):k);
  let found=[];
  if(num&&digits.length>0&&digits.length<10)found=records.filter(d=>d.r[0].startsWith(digits))
@@ -221,12 +240,22 @@ if(!book){reset();$('warn').textContent='Не удалось загрузить 
 search.addEventListener('input',find);search.addEventListener('keydown',e=>{
  if(e.key==='Escape')clearList();
  if(!options.length)return;
- if(e.key==='Enter'){e.preventDefault();if(picked>=0||options.length===1)fill(options[Math.max(picked,0)]);else $('math').textContent='Выберите подходящий вариант из списка.'}
+ if(e.key==='Enter'){e.preventDefault();if(picked>=0||(options.length===1&&modelHelp.hidden))fill(options[Math.max(picked,0)]);else $('math').textContent='Выберите подходящий вариант из списка.'}
  if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();picked=(picked+(e.key==='ArrowDown'?1:-1)+options.length)%options.length;list.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('chosen',i===picked);b.setAttribute('aria-selected',i===picked?'true':'false')});search.setAttribute('aria-activedescendant','choice'+picked);$('choice'+picked).scrollIntoView({block:'nearest'})}
 });
 document.querySelectorAll('[data-code]').forEach(b=>b.addEventListener('click',()=>{let r=rowMap.get(b.dataset.code);if(r){fill(r);money.focus({preventScroll:true})}}));
 [money,qty].forEach(el=>el.addEventListener('input',()=>compute()));
-form.addEventListener('submit',event=>{event.preventDefault();if(!current&&options.length===1)fill(options[0]);compute(true);if(innerWidth<801)$('answer').scrollIntoView({block:'nearest'})});
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ if(!current&&!modelHelp.hidden){
+  $('math').textContent='Уточните название товара или выберите подходящий вариант из списка.';
+  search.focus();
+  return;
+ }
+ if(!current&&options.length===1)fill(options[0]);
+ compute(true);
+ if(innerWidth<801)$('answer').scrollIntoView({block:'nearest'});
+});
 const query=new URLSearchParams(location.search).get('code'),preset=query||document.body.dataset.preset;
 if(preset&&rowMap.has(preset))fill(rowMap.get(preset));else if(query){reset();search.value=query.slice(0,52);find()}else reset();
 
