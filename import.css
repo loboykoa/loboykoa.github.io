@@ -68,3 +68,69 @@
 #duty>#morecode:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:3px}
 #modelHelp a{display:inline-block;color:#ffb29a;font-weight:600;padding:6px 0;text-underline-offset:3px;text-decoration:underline}
 #modelHelp a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* Инструменты на главной */
+@media(min-width:1400px){.hero{padding-block:56px 70px}}
+.hero .heroCopy{padding:0}
+.hero .action{margin-top:24px}
+.heroTools{display:grid;grid-template-columns:1.07fr 1fr;gap:12px;margin-top:22px;width:96%;max-width:548px}
+.heroTools a{display:flex;align-items:center;gap:12px;padding:13px 16px;min-height:52px;line-height:1.28;font-size:16px;font-weight:650;letter-spacing:-.2px;text-decoration:none;background:var(--white);color:var(--ink);border:1px solid #b8c5c3;border-radius:10px}
+.heroTools a svg{flex:none;color:var(--green)}
+.heroTools a span span{display:block}
+.heroTools a:hover,.heroTools a:focus-visible{border-color:var(--green);background:#edf6f0;color:#104f47}
+@media(min-width:801px) and (max-width:1180px){
+  .heroTools{grid-template-columns:1fr;gap:9px;margin-top:16px}
+  .heroTools a span span{display:inline}
+  .heroTools a{padding:10px 14px;font-size:15px;min-height:48px}
+  .heroTools a svg{width:23px;height:23px}
+}
+@media(min-width:801px) and (max-height:700px){
+  .hero{padding:22px 0 25px;min-height:0}
+  .hero h1{margin:15px 0 18px;font-size:clamp(44px,5vw,68px)}
+  .hero .action{margin-top:18px}
+  .heroTools{margin-top:16px}
+  .head{padding:14px 0}
+}
+@media(max-width:800px){
+  .heroTools{width:100%;max-width:552px;margin-top:16px}
+  .hero .action{margin-top:20px}
+}
+@media(max-width:580px){
+  .heroTools{grid-template-columns:1fr;gap:9px;margin-top:12px}
+  .heroTools a span span{display:inline}
+  .heroTools a{gap:10px;padding:11px 14px;min-height:49px;font-size:15px}
+  .heroTools a svg{width:23px;height:23px}
+  .hero .action .btn{width:100%}
+}
+@media(max-width:359px){
+  .heroTools a{padding:10px 8px;gap:7px;font-size:14px}
+  .heroTools a svg{width:20px;height:20px}
+}
+@media(max-width:800px) and (max-height:620px){
+  .head{padding:10px 0}
+  .hero{padding-top:16px}
+  .hero h1{font-size:clamp(30px,9.7vw,46px);margin:12px 0}
+  .hero .lede{line-height:1.36}
+  .hero .action{margin-top:14px}
+  .heroTools{margin-top:9px;gap:8px}
+}
+@media(min-width:550px) and (max-height:575px){
+  .head{padding:9px 0}
+  .hero{display:block;padding:15px 0 24px}
+  .hero .heroCopy{display:grid;grid-template-columns:minmax(0,1fr) minmax(248px,43%);column-gap:4%}
+  .hero h1{font-size:clamp(26px,5vw,45px);margin:9px 0 12px;white-space:normal}
+  .hero .lede{width:100%;font-size:15px;line-height:1.35}
+  .heroActions{grid-area:1/2/4;align-self:center}
+  .hero .action{margin-top:0}
+  .hero .action .btn{width:100%;padding:12px}
+  .heroTools{grid-template-columns:1fr;width:100%;margin-top:8px;gap:8px}
+  .heroTools a{min-height:46px;padding:9px 11px;font-size:15px}
+  .heroTools a span span{display:inline}
+  .heroTools a svg{width:21px;height:21px}
+  .ship{width:65%;margin:10px auto 0;max-width:475px}
+}
+@media(min-width:1100px) and (max-height:575px){
+  .hero{display:grid;grid-template-columns:68% 32%;gap:0}
+  .hero h1{font-size:3.5vw}
+  .ship{width:100%;margin:0}
+}
