@@ -134,3 +134,46 @@
   .hero h1{font-size:3.5vw}
   .ship{width:100%;margin:0}
 }
+
+/* Оба расчёта в первом экране. Размеры ссылок не зависят от загрузки картинок. */
+.heroTools a{position:relative;gap:11px;padding:12px 12px 12px 15px;border-radius:12px}
+#home-duty{background:#e0f1ed;border-color:#a4cec4}
+#home-wb{background:#ffecd9;border-color:#ecc29f}
+#home-wb svg{color:#a32e1f}
+.heroTools a::after{content:"";display:block;width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-left:auto;flex:none;margin-right:4px}
+#home-duty:is(:hover,:focus-visible){background:#c5eae0;border-color:#236659}
+#home-wb:is(:hover,:focus-visible){background:#ffdcbc;border-color:#97361f;color:#642215}
+.toolIntro{position:relative}
+.dutyArt{position:absolute;right:1%;top:-12px;width:24%;height:auto;pointer-events:none}
+.toolIntro>h1,.toolIntro>h2,.toolIntro .toolLead{max-width:74%}
+.toolIntro .toolLead{width:min(800px,74%)}
+.mini .fromCalc{margin:24px 0 0;padding:16px 20px;border-left:4px solid var(--green);background:#e6f2ed;color:var(--ink);max-width:780px;font-size:17px}
+.mini .fromCalc a{color:#0f584f;font-weight:700}
+@media(max-width:1110px){
+ .heroTools a::after{display:none}
+ .dutyArt{width:24%;top:4%}
+}
+@media(max-width:945px){
+ .toolIntro .toolLead{max-width:800px;width:auto}
+ .dutyArt{width:20%;top:-5px}
+}
+@media(max-width:740px){
+ .heroTools a{padding:10px 14px;gap:10px}
+ .heroTools a::after{display:block}
+ .dutyArt{width:25%;right:0;top:8%}
+ .toolIntro>h1,.toolIntro>h2{font-size:clamp(26px,5.7vw,34px);text-wrap:balance;max-width:73%}
+}
+@media(max-width:520px){
+ .toolIntro .eyebrow{font-size:10px;letter-spacing:1px}
+ .toolIntro>h1,.toolIntro>h2{font-size:clamp(25px,6.7vw,31px);line-height:1.12;text-wrap:initial;max-width:73%}
+ .dutyArt{width:26%;top:33px;right:0}
+ .mini .fromCalc{font-size:16px;padding:12px}
+}
+@media(max-width:374px){
+ .heroTools a{padding:9px 8px;gap:7px}
+ .heroTools a::after{display:none}
+ .toolIntro>h1,.toolIntro>h2{max-width:76%;font-size:24px}
+ .dutyArt{width:23%;top:35px}
+}
+@media(max-height:540px) and (orientation:landscape){.heroTools a{padding:9px 10px}.heroTools a::after{display:none}}
+@media print{.dutyArt{display:none}}

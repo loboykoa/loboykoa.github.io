@@ -7,6 +7,22 @@ const book=window.BOOK, root=document.body.dataset.root||'';
 const directoryIndex=location.protocol==='file:'?'index.html':'';
 const task=$('task'),transfer=$('transfer');
 // Встроенная форма получает строки напрямую. Из справочника в адрес уходит только один код.
+// После примеров посетитель может продолжить с выбранным товаром или начать без кода.
+const purchase=task?null:document.querySelector('section.mini > a.btn[href$="#request"]');
+const purchaseLabel=purchase?.textContent;
+const purchaseNote=document.createElement('p'),newOrder=document.createElement('p');
+if(purchase){
+ purchaseNote.id='purchaseNote';
+ purchaseNote.style.overflowWrap='anywhere';
+ const link=document.createElement('a');
+ link.className='textLink';
+ link.href=root+directoryIndex+'#request';
+ link.textContent='Описать закупку без кода ↗';
+ newOrder.append(link);
+ purchaseNote.hidden=newOrder.hidden=true;
+ purchase.before(purchaseNote);
+ purchase.after(newOrder);
+}
 const transferHint=document.createElement('p');
 if(transfer){
  const group=document.createElement('div');
@@ -134,6 +150,23 @@ function syncTransfer(){
    :current
    ?'В форме будут название и код товара '+(active+1)+'. Добавьте остальные товары и укажите количество каждого.'
    :'Код не выбран. В заявке перечислите все товары и укажите количество по каждой позиции.';
+ }
+ if(purchase){
+   const code=single&&current?current[0]:'';
+   const empty=root+directoryIndex+'#request';
+   purchase.href=code?transfer.href:empty;
+   purchase.textContent=code?'Обсудить этот товар ↗':purchaseLabel;
+   newOrder.hidden=!code;
+   purchaseNote.hidden=single&&!code;
+   if(code){
+     const name=title(current);
+     const label=name.length>90?name.slice(0,87).trimEnd()+'…':name;
+     purchaseNote.textContent='В форму перейдут «'+label+'» и код '+codeText(code).replace(/ /g,'\u00a0')+'.'+
+       (parse(qty.value,true)?' Количество укажите заново.':'');
+   }else purchaseNote.textContent=single?'':'Форма откроется пустой. Перечислите все товары и укажите количество каждого.';
+   const ids=[$('returnCheck'),purchaseNote].filter(n=>n&&!n.hidden).map(n=>n.id);
+   if(ids.length)purchase.setAttribute('aria-describedby',ids.join(' '));
+   else purchase.removeAttribute('aria-describedby');
  }
  const descriptions=[$('returnCheck'),transferHint].filter(el=>el&&!el.hidden).map(el=>el.id);
  if(descriptions.length)transfer.setAttribute('aria-describedby',descriptions.join(' '));

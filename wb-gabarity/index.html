@@ -8,6 +8,11 @@
 <link rel="canonical" href="https://loboykoa.github.io/wb-gabarity/">
 <title>Проверка штрафа WB за габариты упаковки · Александр Лобойко</title>
 <meta name="description" content="Сравните размеры в карточке и замере Wildberries. Бесплатно рассчитайте коэффициент и сверьте возможное удержание за габариты. Подготовьте вопрос в поддержку WB.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Проверка штрафа WB за габариты упаковки">
+<meta property="og:description" content="Сравните карточку со складским замером. Проверьте расчёт и подготовьте вопрос в поддержку Wildberries.">
+<meta property="og:url" content="https://loboykoa.github.io/wb-gabarity/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Проверка штрафа WB за габариты упаковки","url":"https://loboykoa.github.io/wb-gabarity/","description":"Сравнение габаритов одной упакованной единицы в карточке Wildberries и замере склада. Предварительная оценка удержания и подготовка запроса в поддержку.","inLanguage":"ru","isAccessibleForFree":true,"operatingSystem":"Any","applicationCategory":"BusinessApplication","author":{"@type":"Person","name":"Александр Лобойко","url":"https://loboykoa.github.io/"}}</script>
 <style>
 :root{--ink:#102d3d;--navy:#0d293a;--paper:#faf7ee;--red:#bc3020;--muted:#455966;--line:#d9d9cf;--green:#14645a;--white:#fffef9;--teal:#86e3cc;--gold:#ffd28a}
 *{box-sizing:border-box}
@@ -94,6 +99,15 @@ footer p+p{margin-top:6px}
 @media(max-width:365px){header>a:last-child{font-size:13px}h1{font-size:26px}.brand{font-size:15px}.brand small{font-size:12px}.grid>section{padding:13px}.three{gap:6px}.three label,button.link{font-size:14px}legend{font-size:15px}.brand svg{width:30px;height:30px}}
 .wbHelp{display:flex;column-gap:24px;row-gap:4px;align-items:center;flex-wrap:wrap;margin:10px 0 16px}.wbHelp a{padding:5px 0;line-height:1.36;font-size:16px;font-weight:650;max-width:100%;overflow-wrap:anywhere}.wbHelp #disputeGuide{color:#00565c}.wbHelp #packFirst{font-size:15px}.lead{margin-bottom:6px}
 @media print{.wbHelp,header,button,.copyline,#empty,#jump,#packNext{display:none!important}body{background:white}.grid{display:block}#report{background:white;border:1px solid var(--line)}#report *{color:#102d3d!important}details{break-inside:avoid}textarea{height:25em}}
+#empty #measureArt{display:block;width:min(100%,312px);height:auto;margin:-10px auto 8px}
+#measureArt [data-focus]{color:#fff}
+#measureArt [data-focus] path{stroke-width:4}
+#measureArt [data-focus] text{text-decoration:underline;font-weight:750}
+.fields label:focus-within{color:#9c261a;font-weight:650}
+.checkDuty{padding:16px 20px;margin:18px 0;font-size:16px;background:#e2f1eb;border-left:4px solid var(--green)}
+.checkDuty a{color:#0f584f;font-weight:700}
+@media(max-width:780px){#empty #measureArt{width:min(238px,84%);margin:-6px auto 4px}#empty{text-align:center}}
+@media print{.checkDuty{display:none}}
 </style></head>
 <body>
 <header>
@@ -117,9 +131,26 @@ footer p+p{margin-top:6px}
 </section>
 <section id="report" aria-label="Предварительный расчёт" aria-live="polite" aria-atomic="true">
 <div id="empty">
-<svg viewBox="0 0 125 90" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" aria-hidden="true">
-<path d="M19 25 62 6l43 19-43 20z" fill="#234e61" stroke="#b4d6e2"/><path d="M19 25v37l43 21 43-21V25L62 45zM62 45v38M40 16l44 19.5V48" stroke="#b4d6e2"/>
-<path d="M12 26v34M8 26h8M8 60h8M71 87l41-20M71 83v6M112 63v7M73 4l39 17M73 1v6M112 17v7" stroke="#ff896e"/></svg>
+<svg aria-hidden="true" id="measureArt" viewBox="0 0 328 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="m58 120 116 44 115-48-117-39Z" fill="#13394b"/>
+<g stroke-width="1.5" stroke-linejoin="round" stroke="#142f3d">
+<path d="M79 51 149 20l101 37-70 33Z" fill="#ffd59e"/>
+<path d="m79 51 101 39v61L79 111Z" fill="#efa863"/>
+<path d="m180 90 70-33v62l-70 32Z" fill="#c76b3f"/>
+<path d="m79 51 101 39 70-33" stroke="#ffeca7" stroke-width="2.5"/>
+<path d="m109 38 15-7 101 38-15 7z" fill="#f65a35" stroke="none"/>
+
+<path d="m210 76 15-7v18l-3 4-5-1-3 4-4-1z" fill="#a33121" stroke="none"/>
+<path d="m79 51 70-31 101 37" fill="none"/>
+<g transform="matrix(1 .39 0 1 94 72)" stroke="none"><rect width="36" height="26" rx="2" fill="#fffae7"/><path d="M5 5h13" stroke="#133549" stroke-width="2"/><path d="M5 11v10m3-10v10m2-10v10m4-10v10m5-10v10m3-10v10m6-10v10m3-10v10" stroke="#133549" stroke-width="1.6"/></g>
+<path d="M225 114v-13m-4 6 4-7 4 4m5 6V97m-4 6 4-7 4 4m-19 20 20-9" stroke="#713522" stroke-width="2"/>
+</g>
+<g stroke-width="1.8" stroke-linecap="round" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="650" text-anchor="middle">
+<g data-axis="0" color="#80e4cc"><path d="m75 122 100 40m-102-35 4-10m96 50 4-10" stroke="currentColor"/><text transform="translate(117 156) rotate(21)" fill="currentColor">Длина</text></g>
+<g data-axis="1" color="#ffd288"><path d="m188 159 68-31m-70 26 5 10m63-41 5 10" stroke="currentColor"/><text transform="translate(231 158) rotate(-24)" fill="currentColor">Ширина</text></g>
+<g data-axis="2" color="#ff9981"><path d="M263 57v63m-5-63h10m-10 63h10" stroke="currentColor"/><text transform="translate(283 88) rotate(-90)" fill="currentColor">Высота</text></g>
+</g>
+</svg>
 <h2 id="waiting">Введите шесть размеров</h2><p id="emptyInfo">Покажем коэффициент. Удержание зависит и от даты заказа.</p>
 </div>
 <div id="result" hidden>
@@ -190,6 +221,7 @@ footer p+p{margin-top:6px}
 <div class="copyline"><button id="copyCn">Скопировать на китайском</button><span id="copiedCn" role="status"></span></div>
 
 </div></details>
+<p class="checkDuty">Планируете ввоз новой партии? <a href="../tnved/">Оценить пошлину, НДС и таможенный сбор по коду ТН ВЭД →</a></p>
 <p class="closing">Готовите новую закупку в Китае? Укажите товар, размер партии и город доставки. Александр обсудит с вами закупку, проверку упаковки на фабрике и ввоз до вашего склада с документами. <a href="https://loboykoa.github.io/#request" target="_blank" rel="noopener">Обсудить новую закупку ↗</a></p>
 </div></main>
 <footer>
@@ -200,6 +232,13 @@ footer p+p{margin-top:6px}
 'use strict';
 const $ = id=>document.getElementById(id);
 const fields = Array.from({length:6},(_,i)=>$('d'+i));
+// Схема показывает направление замера, не копирует значения из полей.
+const axes=Array.from(document.querySelectorAll('#measureArt [data-axis]'));
+fields.forEach((field,i)=>{
+ const axis=axes[i%3];
+ field.addEventListener('focus',()=>axis.setAttribute('data-focus',''));
+ field.addEventListener('blur',()=>axis.removeAttribute('data-focus'));
+});
 let demo=false, data=null, saved=[], copyEpoch=0;
 function decimal(str,d=3,w=5){
   const t=str.trim().replace(',','.');
