@@ -55,9 +55,8 @@
 @keyframes travel-stage{0%,100%{color:#af361b;background:#f7ece6}36%,73%{color:white;background:#b8351b}}
 @keyframes travel-line{0%{transform:scaleX(0)}65%,100%{transform:scaleX(1)}100%{opacity:0}}
 @media(prefers-reduced-motion:no-preference){
- .traveled li .routeArt span{animation:travel-stage 1.1s var(--delay,0s) ease-out 1}
- .traveled li:nth-child(2){--delay:.75s}.traveled li:nth-child(3){--delay:1.5s}
- .traveled li:not(:last-child) .routeArt::before{animation:travel-line 1s calc(.25s + var(--delay,0s)) ease-out 1}
+ .traveled li.passed .routeArt span{animation:travel-stage 1.1s var(--delay,0s) ease-out 1}
+ .traveled li.passed:not(:last-child) .routeArt::before{animation:travel-line 1s calc(.25s + var(--delay,0s)) ease-out 1}
 }
 .faqArea{padding:clamp(35px,4.7vw,70px) 0}
 .faqArea h2{font-size:clamp(27px,3vw,44px);margin:12px 0 25px}
