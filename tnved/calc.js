@@ -68,6 +68,19 @@ function syncProductDetails(){
 // Меняем адрес только на главной, открытой с кодом. reset и fill могут идти подряд.
 const cameWithCode=!!task&&new URLSearchParams(location.search).has('code');
 let syncPending=false,localFallback=false;
+const requestLinks=task?[...document.querySelectorAll('a[href="#request"]')]:[];
+const hint=$('taskHint');
+const repeatOrder=task&&new URLSearchParams(location.search).get('utm_content')==='plan_fact';
+function syncTaskHint(){
+ if(!hint)return;
+ hint.hidden=!!task.value.trim();
+ const ids=(task.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!=='taskHint');
+ if(!hint.hidden)ids.unshift('taskHint');
+ task.setAttribute('aria-describedby',ids.join(' '));
+ if(repeatOrder&&!hint.hidden)hint.textContent='Например, «Повторите закупку 500 рюкзаков у той же фабрики с доставкой в Волгоград и документами. До оплаты сверьте образец и количество штук в коробе. Когда партия будет на складе?»';
+}
+if(task){syncTaskHint();task.addEventListener('input',syncTaskHint)}
+
 function syncHomepageLink(){
  syncPending=false;
  const single=lines.length===1;
@@ -83,7 +96,7 @@ function syncHomepageLink(){
  }
  // Если браузер не дал заменить адрес, новая вкладка всё равно получает актуальную ссылку.
  url.hash='request';
- transfer.setAttribute('href',localFallback?url.href:'#request');
+ for(const link of requestLinks)link.setAttribute('href',localFallback?url.href:'#request');
  transferHint.hidden=single&&(!current||!cameWithCode);
  if(transferHint.hidden){
   transfer.removeAttribute('aria-describedby');
@@ -388,13 +401,14 @@ function prefill(){
  const name=title(current).slice(0,220);
  task.value='Товар — '+name+'. Предварительный код ТН ВЭД '+codeText(current[0])+'. '+(parse(qty.value,true)?'Количество — '+qty.value.trim()+' шт. ':'')+'Город и срок получения — ';
 }
-if(transfer&&task)transfer.addEventListener('click',event=>{
+for(const link of requestLinks)link.addEventListener('click',event=>{
  if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
- prefill();
+ if(link===transfer){prefill();syncTaskHint()}
  const section=$('request');
  if(localFallback){event.preventDefault();section.scrollIntoView({block:'start'})}
  if(changedOrder.hidden||!matchMedia('(max-width: 760px)').matches){
-  task.focus({preventScroll:true});return;
+  if(link===transfer)task.focus({preventScroll:true});
+  return;
  }
  // Сохраняем ручной текст. На узком экране сначала показываем предупреждение без вызова клавиатуры.
  changedOrder.tabIndex=-1;
@@ -405,5 +419,5 @@ if(transfer&&task)transfer.addEventListener('click',event=>{
   if(start+108>(window.visualViewport?.height||innerHeight))changedOrder.scrollIntoView({block:'center'});
  });
 });
-if(task&&current&&location.hash==='#request')prefill();
+if(task&&current&&location.hash==='#request'){prefill();syncTaskHint()}
 })();
