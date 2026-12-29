@@ -24,12 +24,42 @@
 <span id="copyResult" role="status"></span>
 <p>Например, «2 捆，每捆 12 个，另有 6 个留在工厂» означает, что отгружают две пачки по 12 пустых коробок, ещё шесть остаются на фабрике. В эту поставку войдут <strong>24 запасные коробки</strong>. Уточните их вес и стоимость отдельно. Для выбора кода проверьте назначение упаковки.</p></details>
 <script>
-document.getElementById('copyFactory').addEventListener('click', async function(){
+(()=>{
+ const panel=document.getElementById('box-count');
  const out=document.getElementById('copyResult');
  const source=document.getElementById('factoryText');
- try{await navigator.clipboard.writeText(source.textContent);out.textContent='Китайский текст скопирован.'}
- catch{const range=document.createRange();range.selectNodeContents(source);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);out.textContent='Выберите «Копировать» для выделенного текста.'}
-});
+ const openQuestion=()=>{if(location.hash==='#box-count')panel.open=true};
+ openQuestion();
+ window.addEventListener('hashchange',openQuestion);
+ let manual=false, attempt=0;
+ function reset(){manual=false;out.textContent='';attempt++}
+ panel.addEventListener('toggle',()=>{if(!panel.open)reset()});
+ document.addEventListener('selectionchange',()=>{
+   if(!manual)return;
+   const selection=window.getSelection();
+   if(selection&&!selection.isCollapsed&&selection.containsNode(source,true))return;
+   reset();
+ });
+ document.getElementById('copyFactory').addEventListener('click',async()=>{
+   reset();
+   const current=attempt;
+   try{
+     await navigator.clipboard.writeText(source.textContent);
+     if(current===attempt&&panel.open)out.textContent='Китайский текст скопирован.';
+   }catch{
+     if(current!==attempt||!panel.open)return;
+     const selection=window.getSelection();
+     if(selection){
+       const range=document.createRange();
+       range.selectNodeContents(source);
+       selection.removeAllRanges();
+       selection.addRange(range);
+     }
+     manual=Boolean(selection&&!selection.isCollapsed&&selection.containsNode(source,true));
+     out.textContent=manual?'Выберите «Копировать» для выделенного текста.':'Выделите китайский текст и выберите «Копировать».';
+   }
+ });
+})();
 </script>
 <details class="packageCheck" id="box-weight"><summary>Что попросить у фабрики для проверки экосбора?</summary><p>Уточните материал и вес одного пустого короба. В упаковочном листе попросите отдельно указать количество пустых коробок и количество коробок с продукцией. Проверьте, что один и тот же картон не учтён дважды.</p><p>Сохраните эти данные для проверки обязанностей по утилизации. <a href="https://www.consultant.ru/document/cons_doc_LAW_466690/d8909c5ecad583995ad95adfe18c4a314488cb35/" target="_blank" rel="noopener">Перечень для картонной тары ↗</a>. Экосбор не входит в сумму таможенных платежей в калькуляторе.</p></details></article>
 
