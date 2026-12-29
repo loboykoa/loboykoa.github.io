@@ -396,7 +396,7 @@ form.addEventListener('submit',event=>{
 });
 const query=new URLSearchParams(location.search).get('code'),preset=query||document.body.dataset.preset;
 // Ввод и ручная очистка во время загрузки важнее исходной карточки.
-if(search.value||search.dataset.typed){find()}else if(preset&&rowMap.has(preset))fill(rowMap.get(preset));else if(query){reset();search.value=query.slice(0,52);find()}else reset();
+if(search.value||search.dataset.typed){find();if(!current&&document.activeElement!==search)clearList()}else if(preset&&rowMap.has(preset))fill(rowMap.get(preset));else if(query){reset();search.value=query.slice(0,52);find()}else reset();
 
 function prefill(){
  if(!task)return;
