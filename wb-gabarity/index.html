@@ -279,7 +279,23 @@ function deltaText(a,b){
   return (up?'Прирост объёма — ':'Объём меньше на ')+shown+'%';
 }
 function collapse(id,hide){const el=$(id);if(hide)el.open=false;el.hidden=hide}
+function syncDutyLink(){
+  const link=document.querySelector('.checkDuty a[href$="/tnved/"]');
+  if(!link)return;
+  const dims=demo?saved:fields.map(el=>el.value);
+  const keep=dims.some(v=>v.trim()) || $('why').selectedIndex>0 ||
+    ['rate','qty','paid'].some(id=>$(id).value.trim());
+  if(keep===(link.target==='_blank'))return;
+  if(keep){
+    link.target='_blank';link.rel='noopener';
+    link.textContent='Оценить пошлину, НДС и таможенный сбор по коду ТН ВЭД (в новой вкладке) ↗';
+  }else{
+    link.removeAttribute('target');link.removeAttribute('rel');
+    link.textContent='Оценить пошлину, НДС и таможенный сбор по коду ТН ВЭД →';
+  }
+}
 function showMoney(){
+  syncDutyLink();
   $('fees').replaceChildren();
   if(!data||!data.k||demo)return;
   const rate=decimal($('rate').value,2,8), paidStr=$('paid').value.trim(), paid=decimal(paidStr,2,14), count=$('qty').value.trim();
@@ -388,7 +404,7 @@ fields.forEach(el=>el.addEventListener('input',()=>{
   render()
 }));
 ['rate','qty','paid'].forEach(id=>$(id).addEventListener('input',()=>{if($('rate').value.trim() && $('qty').value.trim())$('changed').hidden=true;showMoney()}));
-$('why').onchange=updateDraft;
+$('why').onchange=()=>{updateDraft();syncDutyLink()};
 $('jump').onclick=e=>{
   e.preventDefault();const el=$(data?.k?'money':'support');
   el.open=true;el.querySelector('summary').focus({preventScroll:true});el.scrollIntoView({block:'start'});

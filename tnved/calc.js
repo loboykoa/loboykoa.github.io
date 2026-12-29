@@ -397,8 +397,24 @@ function renderDeclaration(rows){
  hint.textContent='Предварительно, до вычета НДС. Товар, услуги и дополнительные меры не включены.';
  return d
 }
+function syncPackageLink(){
+ const link=document.querySelector('.fromCalc a[href$="/wb-gabarity/"]');
+ if(!link)return;
+ const d=lines[active];
+ const keep=lines.length>1 || !!(d.q.trim() && (!d.code || d.code!==preset)) ||
+   [d.money,d.qty,d.amount].some(v=>v.trim()) || d.vat!=='22' ||
+   d.excise==='yes' || $('feeMode').value!=='normal';
+ if(keep===(link.target==='_blank'))return;
+ if(keep){
+   link.target='_blank';link.rel='noopener';
+   link.textContent='Сравнить габариты с замером склада WB (в новой вкладке) ↗';
+ }else{
+   link.removeAttribute('target');link.removeAttribute('rel');
+   link.textContent='Сравнить габариты с замером склада WB →';
+ }
+}
 function compute(show=false){
- remember();itemTabs();checkDraft();
+ remember();itemTabs();checkDraft();syncPackageLink();
  const rows=lines.map(item),r=rows[active],d=renderDeclaration(rows);
  $('exciseBox').hidden=$('excise').value!=='yes';
  $('taxHelp').textContent=$('vat').value==='10'?'10% применяйте только при подтверждённом праве на эту ставку. Сверьте код, назначение и необходимые документы.':$('vat').value==='free'?'Освобождение от ввозного НДС нужно подтвердить. Само по себе применение УСН такого права не даёт.':'Ставку НДС и наличие акциза проверьте по документам на товар. Код сам по себе не подтверждает льготу.';
