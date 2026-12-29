@@ -71,17 +71,26 @@ let syncPending=false,localFallback=false;
 const requestLinks=task?[...document.querySelectorAll('a[href="#request"]')]:[];
 const hint=$('taskHint');
 const repeatOrder=task&&new URLSearchParams(location.search).get('utm_content')==='plan_fact';
+const basicHint=hint?.textContent;
 function syncTaskHint(){
  if(!hint)return;
  hint.hidden=!!task.value.trim();
  const ids=(task.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!=='taskHint');
  if(!hint.hidden)ids.unshift('taskHint');
  task.setAttribute('aria-describedby',ids.join(' '));
- if(repeatOrder&&!hint.hidden)hint.textContent='Например, «Повторите закупку 500 рюкзаков у той же фабрики с доставкой в Волгоград и документами. До оплаты сверьте образец и количество штук в коробе. Когда партия будет на складе?»';
+ if(hint.hidden)return;
+ // Не подменяем выбранный товар примером из рекламной ссылки.
+ if(current||lines.length>1){
+  hint.textContent=repeatOrder
+   ?'Укажите количество и город. Что повторить по образцу прошлой партии, а что согласовать с фабрикой до оплаты?'
+   :'Укажите количество по каждому товару, город и желаемую дату получения. Что проверить на фабрике до отправки?';
+ }else if(repeatOrder)hint.textContent='Например, «Повторите закупку 500 рюкзаков у той же фабрики с доставкой в Волгоград и документами. До оплаты сверьте образец и количество штук в коробе. Когда партия будет на складе?»';
+ else hint.textContent=basicHint;
 }
-if(task){syncTaskHint();task.addEventListener('input',syncTaskHint)}
+if(task)task.addEventListener('input',syncTaskHint);
 
 function syncHomepageLink(){
+ syncTaskHint();
  syncPending=false;
  const single=lines.length===1;
  const code=single&&current?current[0]:'';
@@ -118,16 +127,16 @@ function syncTransfer(){
  transfer.href=root+directoryIndex+param+'#request';
  const single=lines.length===1;
  transferHint.hidden=single&&(!current||!parse(qty.value,true));
- if(transferHint.hidden){
-  transfer.removeAttribute('aria-describedby');
- }else{
+ if(!transferHint.hidden){
   transferHint.textContent=single
    ?'В форму перейдут название и код товара. Укажите количество заново.'
    :current
    ?'В форме будут название и код товара '+(active+1)+'. Добавьте остальные товары и укажите количество каждого.'
    :'Код не выбран. В заявке перечислите все товары и укажите количество по каждой позиции.';
-  transfer.setAttribute('aria-describedby',transferHint.id);
  }
+ const descriptions=[$('returnCheck'),transferHint].filter(el=>el&&!el.hidden).map(el=>el.id);
+ if(descriptions.length)transfer.setAttribute('aria-describedby',descriptions.join(' '));
+ else transfer.removeAttribute('aria-describedby');
 }
 const numberFormat=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}),fmt=n=>numberFormat.format(n);
 const codeText=s=>s.slice(0,4)+' '+s.slice(4,6)+' '+s.slice(6,9)+' '+s.slice(9);
@@ -419,5 +428,25 @@ for(const link of requestLinks)link.addEventListener('click',event=>{
   if(start+108>(window.visualViewport?.height||innerHeight))changedOrder.scrollIntoView({block:'center'});
  });
 });
-if(task&&current&&location.hash==='#request'){prefill();syncTaskHint()}
+if(task){
+ if(current&&location.hash==='#request')prefill();
+ syncTaskHint();
+}
+if(transfer&&!task){
+ // Возврат с полной загрузкой не гарантирует восстановления строк расчёта.
+ const notice=document.createElement('p');
+ notice.id='returnCheck';
+ notice.className='contextHelp';
+ notice.setAttribute('role','status');
+ notice.hidden=true;
+ transferHint.before(notice);
+ window.addEventListener('pageshow',e=>{
+  if(e.persisted)return;
+  const kind=window.performance?.getEntriesByType?.('navigation')?.[0]?.type;
+  if(kind!=='back_forward'&&kind!=='reload')return;
+  notice.textContent='Страница загрузилась заново. Если вы добавляли товары, сверьте список и количество по каждой позиции.';
+  notice.hidden=false;
+  syncTransfer();
+ });
+}
 })();

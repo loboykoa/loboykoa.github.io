@@ -39,6 +39,16 @@ if(live){
   window.ym(113824831,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',accurateTrackBounce:true,trackLinks:true});
 }
 const event=k=>{if(live&&typeof window.ym==='function')window.ym(113824831,'reachGoal',k)};
+// Переход из карточки прямо к ответу. Не прокручиваем заново при восстановлении страницы.
+function boxAnchor(){
+ const box=location.hash==='#box-check'?id('box-check'):null;
+ if(!box){document.documentElement.style.removeProperty('scroll-behavior');return}
+ document.documentElement.style.scrollBehavior='auto';
+ const details=box.closest('details');
+ if(details)details.open=true;
+}
+boxAnchor();
+window.addEventListener('hashchange',boxAnchor);
 const form=id('reqForm'),msg=id('task');
 if(!form)return;
 const status=id('reqErr'),copyBtn=id('copyBtn');
@@ -64,8 +74,17 @@ form.addEventListener('submit',async e=>{
    copyBtn.textContent=initialLabel;
    status.textContent='Текст скопирован. Откройте Telegram и вставьте его в чат с @loboyko_china.';
  }catch{
+   msg.after(status);
+   status.textContent=hasCopy
+    ?'В буфере может остаться прежний текст. Скопируйте выделенное вручную и сверьте количество перед отправкой.'
+    :'Скопируйте выделенный текст вручную и вставьте его в чат с @loboyko_china.';
    msg.focus();msg.select();
-   status.textContent='Скопируйте выделенный текст вручную и вставьте его в чат с @loboyko_china.';
+   requestAnimationFrame(()=>{
+    if(document.activeElement!==msg)return;
+    const rect=status.getBoundingClientRect(),view=window.visualViewport;
+    const top=view?.offsetTop||0;
+    if(rect.top<top||rect.bottom>top+(view?.height||innerHeight))status.scrollIntoView({block:'nearest'});
+   });
  }finally{copyBtn.disabled=false}
 });
 // Событие фиксирует нажатие на ссылку, получение сообщения проверяется в переписке.
