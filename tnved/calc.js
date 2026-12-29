@@ -8,7 +8,7 @@ const directoryIndex=location.protocol==='file:'?'index.html':'';
 const task=$('task'),transfer=$('transfer');
 // Встроенная форма получает строки напрямую. Из справочника в адрес уходит только один код.
 const transferHint=document.createElement('p');
-if(transfer&&!task){
+if(transfer){
  const group=document.createElement('div');
  group.className='transferGroup';
  transferHint.id='transferHint';
@@ -65,8 +65,41 @@ function syncProductDetails(){
  }
  syncTransfer();
 }
+// Меняем адрес только на главной, открытой с кодом. reset и fill могут идти подряд.
+const cameWithCode=!!task&&new URLSearchParams(location.search).has('code');
+let syncPending=false,localFallback=false;
+function syncHomepageLink(){
+ syncPending=false;
+ const single=lines.length===1;
+ const code=single&&current?current[0]:'';
+ const url=new URL(location.href);
+ const values=url.searchParams.getAll('code');
+ localFallback=false;
+ if(cameWithCode&&(values.length!==(code?1:0)||code&&values[0]!==code)){
+  if(code)url.searchParams.set('code',code);
+  else url.searchParams.delete('code');
+  try{history.replaceState(history.state,'',url.href)}
+  catch{localFallback=true}
+ }
+ // Если браузер не дал заменить адрес, новая вкладка всё равно получает актуальную ссылку.
+ url.hash='request';
+ transfer.setAttribute('href',localFallback?url.href:'#request');
+ transferHint.hidden=single&&(!current||!cameWithCode);
+ if(transferHint.hidden){
+  transfer.removeAttribute('aria-describedby');
+ }else{
+  transferHint.textContent=single
+   ?'В новой вкладке откроется только выбранный товар. Количество укажите заново.'
+   :'Чтобы перенести все товары, откройте заявку в этой вкладке.';
+  transfer.setAttribute('aria-describedby',transferHint.id);
+ }
+}
 function syncTransfer(){
- if(!transfer||task)return;
+ if(!transfer)return;
+ if(task){
+  if(!syncPending){syncPending=true;queueMicrotask(syncHomepageLink)}
+  return;
+ }
  // В адрес попадает только текущий код справочника, в том числе при открытии в новой вкладке.
  const param=current?'?code='+current[0]:'';
  transfer.href=root+directoryIndex+param+'#request';
@@ -308,7 +341,7 @@ function find(){
  if(input==='набор ручных инструментов')found=found.filter(d=>keys.every(k=>d.own.includes(k)));
  options=found.slice(0,18).map(d=>d.r);list.hidden=false;search.setAttribute('aria-expanded','true');
  if(!options.length){const p=document.createElement('p');p.textContent=num?'Такого кода в срезе нет. Проверьте цифры или введите первые четыре.':'Ничего не найдено. Попробуйте материал, назначение или код.';list.append(p);return}
- options.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.id='choice'+i;b.setAttribute('role','option');const c=document.createElement('b'),n=document.createElement('span'),sub=document.createElement('small');c.textContent=codeText(r[0]);n.textContent=title(r);sub.textContent=(book.parents[r[0].slice(0,4)]||book.groups[r[0].slice(0,2)][1]).slice(0,110);n.append(sub);b.append(c,n);b.onclick=()=>fill(r);list.append(b)});
+ options.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.id='choice'+i;b.tabIndex=-1;b.setAttribute('role','option');const c=document.createElement('b'),n=document.createElement('span'),sub=document.createElement('small');c.textContent=codeText(r[0]);n.textContent=title(r);sub.textContent=(book.parents[r[0].slice(0,4)]||book.groups[r[0].slice(0,2)][1]).slice(0,110);n.append(sub);b.append(c,n);b.onclick=()=>fill(r);list.append(b)});
  if(found.length>options.length){const p=document.createElement('p');p.textContent='Показаны первые '+options.length+' из '+found.length+'. Уточните запрос.';list.append(p)}
 }
 if(!book){reset();$('warn').textContent='Не удалось загрузить справочник. Откройте страницу из полной папки сайта.';search.disabled=true;return}
@@ -324,10 +357,11 @@ function requestPick(){
  search.scrollIntoView({block:'center'});
 }
 search.addEventListener('input',find);search.addEventListener('keydown',e=>{
- if(e.key==='Escape')clearList();
+ if(e.key==='Escape'||e.key==='Tab'){if(e.key==='Escape'&&!list.hidden)e.preventDefault();clearList();return}
+ if(!options.length&&['ArrowDown','ArrowUp'].includes(e.key)&&!current&&search.value.trim())find();
  if(!options.length)return;
  if(e.key==='Enter'){e.preventDefault();if(picked>=0)fill(options[picked]);else requestPick()}
- if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();picked=(picked+(e.key==='ArrowDown'?1:-1)+options.length)%options.length;list.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('chosen',i===picked);b.setAttribute('aria-selected',i===picked?'true':'false')});search.setAttribute('aria-activedescendant','choice'+picked);$('choice'+picked).scrollIntoView({block:'nearest'})}
+ if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();picked=picked<0?(e.key==='ArrowDown'?0:options.length-1):(picked+(e.key==='ArrowDown'?1:-1)+options.length)%options.length;list.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('chosen',i===picked);b.setAttribute('aria-selected',i===picked?'true':'false')});search.setAttribute('aria-activedescendant','choice'+picked);$('choice'+picked).scrollIntoView({block:'nearest'})}
 });
 document.querySelectorAll('[data-code]').forEach(b=>b.addEventListener('click',()=>{let r=rowMap.get(b.dataset.code);if(r){fill(r);money.focus({preventScroll:true})}}));
 money.addEventListener('input',()=>compute());
@@ -354,8 +388,22 @@ function prefill(){
  const name=title(current).slice(0,220);
  task.value='Товар — '+name+'. Предварительный код ТН ВЭД '+codeText(current[0])+'. '+(parse(qty.value,true)?'Количество — '+qty.value.trim()+' шт. ':'')+'Город и срок получения — ';
 }
-if(transfer&&task)transfer.addEventListener('click',()=>{
- prefill();task.focus({preventScroll:true});
+if(transfer&&task)transfer.addEventListener('click',event=>{
+ if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ prefill();
+ const section=$('request');
+ if(localFallback){event.preventDefault();section.scrollIntoView({block:'start'})}
+ if(changedOrder.hidden||!matchMedia('(max-width: 760px)').matches){
+  task.focus({preventScroll:true});return;
+ }
+ // Сохраняем ручной текст. На узком экране сначала показываем предупреждение без вызова клавиатуры.
+ changedOrder.tabIndex=-1;
+ requestAnimationFrame(()=>{
+  if(changedOrder.hidden||(!localFallback&&location.hash!=='#request'))return;
+  changedOrder.focus({preventScroll:true});
+  const start=task.getBoundingClientRect().top-section.getBoundingClientRect().top;
+  if(start+108>(window.visualViewport?.height||innerHeight))changedOrder.scrollIntoView({block:'center'});
+ });
 });
 if(task&&current&&location.hash==='#request')prefill();
 })();
