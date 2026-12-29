@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf7ee">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<link rel="canonical" href="https://loboykoa.github.io/wb-gabarity/">
+<title>Проверка штрафа WB за габариты упаковки · Александр Лобойко</title>
+<meta name="description" content="Сравните размеры в карточке и замере Wildberries. Бесплатно рассчитайте коэффициент и сверьте возможное удержание за габариты. Подготовьте вопрос в поддержку WB.">
+<style>
+:root{--ink:#102d3d;--navy:#0d293a;--paper:#faf7ee;--red:#bc3020;--muted:#455966;--line:#d9d9cf;--green:#14645a;--white:#fffef9;--teal:#86e3cc;--gold:#ffd28a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.47 "Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+main,header,footer{width:min(1020px,91%);margin:auto}
+header,.row,.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:740;line-height:1.2;letter-spacing:-.025em;text-decoration:none;font-size:18px}
+.brand small{display:block;font-weight:500;letter-spacing:0;font-size:13px;color:var(--muted);margin-top:2px}
+header>a:last-child{font-weight:600;font-size:15px}
+a{color:var(--green);text-underline-offset:3px;text-decoration-thickness:1px}
+.brand{color:var(--ink)}
+a:hover,summary:hover,button.link:hover{color:var(--red)}
+h1,h2,h3,p,ol{margin:0}
+h1,h2,h3{font-weight:750;line-height:1.12;letter-spacing:-.032em;text-wrap:balance}
+h1{font-size:clamp(29px,4.8vw,48px);margin:32px 0 10px}
+h2{font-size:23px}h3{font-size:19px}
+.lead{font-size:18px;color:var(--muted);margin-bottom:22px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,a,summary{touch-action:manipulation}
+button,summary,select{cursor:pointer}
+:focus-visible{outline:3px solid #de7b26;outline-offset:3px}
+button{border:none;border-radius:10px;font-weight:650;background:var(--navy);color:white;padding:12px 17px;line-height:1.3}
+button:hover{background:var(--green)}
+button.link{color:var(--green);background:transparent;font-weight:650;text-decoration:underline;text-underline-offset:3px;padding:7px 0;min-height:38px}
+.small,small,footer{font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid>section{min-width:0;border-radius:21px;padding:clamp(18px,2.6vw,30px)}
+.fields{background:var(--white);border:1px solid var(--line)}
+fieldset{margin:0;padding:0;min-width:0;border:0}
+fieldset+fieldset{margin-top:16px}
+legend{padding:0;font-size:17px;font-weight:675}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+label{display:block;color:var(--muted);font-size:14px;font-weight:550}
+input,textarea,select{display:block;width:100%;min-width:0;border:1px solid #8b9ea5;background:white;border-radius:9px;padding:11px 10px;margin-top:4px;font-size:17px;line-height:1.3;font-weight:500;color:var(--ink)}
+input{font-size:18px;font-variant-numeric:tabular-nums}
+input[aria-invalid=true]{border:2px solid var(--red)}
+input::placeholder{color:#70818a}
+.fields .row{margin-top:14px;border-top:1px solid var(--line);padding-top:9px}
+#exampleNote,#problem{font-size:14px;margin-top:7px;color:#8e3f0a}
+#problem{color:#aa271c}
+#report{color:#fff;background:var(--navy);font-variant-numeric:tabular-nums;display:flex;flex-direction:column;justify-content:center}
+#empty{text-align:center;padding:5px 0}
+#empty svg{display:block;margin:0 auto 12px;width:104px;height:auto}
+#empty p{max-width:310px;margin:8px auto 0;color:#d6e4e6}
+#report .caption{color:var(--teal);font-size:14px;font-weight:650}
+#report.pos .caption,#report.pos .delta{color:var(--gold)}
+#answer{font-size:clamp(23px,2.65vw,28px);margin:6px 0 11px;text-wrap:pretty}
+.delta{color:var(--teal);font-weight:650;font-size:17px}
+#bars{margin:16px 0}
+#bars .row{font-size:15px;gap:6px}
+.rail{height:7px;border-radius:6px;background:#325261;margin:5px 0 9px;overflow:hidden}
+.rail div{background:#c8d6df;height:100%;border-radius:inherit}
+#barB{background:var(--teal)}.pos #barB{background:var(--gold)}
+#next{line-height:1.42;color:#e3edf1}
+#report a{color:white;display:inline-block;text-underline-offset:4px;font-weight:650;margin-top:14px}
+aside{margin:14px 0;line-height:1.4;color:var(--muted);font-size:15px}
+aside strong{color:var(--ink)}
+#help{max-width:820px;margin:25px auto 0}
+details{border-top:1px solid #cdcec5;scroll-margin:16px}
+summary{font-size:18px;line-height:1.35;font-weight:680;letter-spacing:-.012em;padding:19px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:15px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--green);font-size:24px;line-height:1;font-weight:500}
+details[open] summary:after{content:'−'}
+.body{padding:0 0 22px}
+.body>*+*{margin-top:12px}
+.body li+li{margin-top:9px}
+ol{padding-left:22px}
+#moneyRow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#paidLabel{grid-column:1/-1}
+#fees{font-variant-numeric:tabular-nums;background:#e6eee6;padding:15px;border-radius:12px}
+#fees strong{font-size:22px;line-height:1.3}
+#fees p+p{margin-top:5px}
+select{font-size:16px;text-overflow:ellipsis;padding:11px 6px}
+textarea{font-size:16px;line-height:1.45;resize:vertical;margin-top:10px}
+.copyline{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.copyline span{color:var(--green);font-weight:600;font-size:15px}
+.cn{background:var(--white);border:1px solid var(--line);padding:13px;border-radius:10px}
+.closing{padding:16px 0 8px;border-top:1px solid var(--line)}
+footer{margin:14px auto 30px;border-top:1px solid var(--line);padding-top:16px}
+footer p+p{margin-top:6px}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:10px}main,header,footer{width:min(92%,550px)}header{padding:11px 0}.brand{font-size:16px;gap:8px}.brand svg{width:35px;height:35px}header>a:last-child{font-size:14px}h1{margin:18px 0 8px;font-size:30px}.lead{font-size:16px;margin-bottom:14px;line-height:1.36}.grid>section{border-radius:15px;padding:16px}.fields .row{margin-top:9px;padding-top:4px}.grid>section.fields{padding-bottom:8px}.three{margin-top:4px;gap:8px}fieldset+fieldset{margin-top:11px}legend{font-size:16px}input{padding:10px 7px;margin-top:2px}#empty{padding:0;text-align:left}#empty svg{display:none}#empty h2{font-size:18px}#empty p{margin:4px 0 0;font-size:15px;max-width:none}#help{margin-top:16px}summary{font-size:17px;padding:16px 0}#bars{margin:11px 0}#next{font-size:15px}#moneyRow{grid-template-columns:1fr;gap:10px}}
+@media(max-width:365px){header>a:last-child{font-size:13px}h1{font-size:26px}.brand{font-size:15px}.brand small{font-size:12px}.grid>section{padding:13px}.three{gap:6px}.three label,button.link{font-size:14px}legend{font-size:15px}.brand svg{width:30px;height:30px}}
+@media print{header,button,.copyline,#empty,#jump{display:none!important}body{background:white}.grid{display:block}#report{background:white;border:1px solid var(--line)}#report *{color:#102d3d!important}details{break-inside:avoid}textarea{height:25em}}
+</style></head>
+<body>
+<header>
+<a class="brand" href="https://loboykoa.github.io/" target="_blank" rel="noopener">
+<svg width="42" height="42" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="11" fill="#ca3726"/><path d="M8 16 22 9l14 7-14 7zM8 16v13l14 7 14-7V16M22 23v13M15 12.5l14 7v6" stroke="#fffef9" stroke-width="2" stroke-linejoin="round"/></svg>
+<span>Китай по-взрослому<small>Александр Лобойко</small></span></a>
+<a href="https://t.me/kitai_po_vzroslomu" target="_blank" rel="noopener">Telegram ↗</a>
+</header>
+<main>
+<h1>Проверка штрафа WB за габариты</h1>
+<p class="lead">Что получает покупатель за одну штуку? Для набора измерьте весь упакованный комплект. Если продаёте предметы отдельно, проверяйте каждый артикул. Транспортный короб сюда не входит.</p>
+<noscript>Чтобы посчитать автоматически, включите JavaScript. Формула и инструкция доступны ниже.</noscript>
+<div class="grid">
+<section class="fields" aria-label="Размеры упаковки">
+<fieldset><legend>В карточке на дату заказа · см</legend><div class="three"><label>Длина<input id="d0" aria-label="В карточке на дату заказа — Длина, см" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="—" class="ym-disable-keys"></label><label>Ширина<input id="d1" aria-label="В карточке на дату заказа — Ширина, см" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="—" class="ym-disable-keys"></label><label>Высота<input id="d2" aria-label="В карточке на дату заказа — Высота, см" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="—" class="ym-disable-keys"></label></div></fieldset>
+<fieldset><legend>В отчёте «Замеры склада» · см</legend><div class="three"><label>Длина<input id="d3" aria-label="В отчёте «Замеры склада» — Длина, см" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="—" class="ym-disable-keys"></label><label>Ширина<input id="d4" aria-label="В отчёте «Замеры склада» — Ширина, см" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="—" class="ym-disable-keys"></label><label>Высота<input id="d5" aria-label="В отчёте «Замеры склада» — Высота, см" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="—" class="ym-disable-keys"></label></div></fieldset>
+<p id="problem" role="status" hidden></p>
+<p id="exampleNote" hidden>Учебный пример. Добавили по 1 см к длине, ширине и высоте.</p>
+<div class="row"><button id="demo" class="link" aria-pressed="false">Показать пример</button><button id="clear" class="link">Очистить</button></div>
+</section>
+<section id="report" aria-label="Предварительный расчёт" aria-live="polite" aria-atomic="true">
+<div id="empty">
+<svg viewBox="0 0 125 90" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" aria-hidden="true">
+<path d="M19 25 62 6l43 19-43 20z" fill="#234e61" stroke="#b4d6e2"/><path d="M19 25v37l43 21 43-21V25L62 45zM62 45v38M40 16l44 19.5V48" stroke="#b4d6e2"/>
+<path d="M12 26v34M8 26h8M8 60h8M71 87l41-20M71 83v6M112 63v7M73 4l39 17M73 1v6M112 17v7" stroke="#ff896e"/></svg>
+<h2 id="waiting">Введите шесть размеров</h2><p id="emptyInfo">Сравним объёмы и покажем расчётный коэффициент. Удержание зависит и от даты заказа.</p>
+</div>
+<div id="result" hidden>
+<p id="kg" class="caption"></p>
+<h2 id="answer"></h2>
+<p class="delta" id="delta"></p>
+<div id="bars">
+<div class="row"><span>Карточка</span><b id="volA"></b></div><div class="rail"><div id="barA"></div></div>
+<div class="row"><span>Склад WB</span><b id="volB"></b></div><div class="rail"><div id="barB"></div></div>
+</div>
+<p id="next"></p><a id="jump" href="#support">Подготовить запрос в WB ↓</a>
+</div></section></div>
+<aside><strong>Где взять замер?</strong> В «Аналитике» откройте «Отчёты» → <a href="https://seller.wildberries.ru/instructions/ru/ru/material/retentions-report" target="_blank" rel="noopener">«Отчёт по удержаниям»</a>. Берите все три размера из одной строки без округления. Сам штраф ищите в «Занижении габаритов».</aside>
+
+<div id="help">
+<details id="money" hidden><summary>Сверить сумму штрафа в рублях</summary>
+<div class="body">
+<p>Сверьте в отчёте WB, действовал ли этот коэффициент в день заказа. Считайте вместе только единицы с одинаковыми тарифом и коэффициентом, которые покупатель получил или от которых отказался после доставки. Без подтверждения дат это только оценка.</p>
+<div id="moneyRow">
+<label>Тариф доставки WB за единицу, ₽<input id="rate" inputmode="decimal" autocomplete="off" maxlength="15" class="ym-disable-keys"></label>
+<label>Количество единиц, шт.<input id="qty" inputmode="numeric" maxlength="10" autocomplete="off" class="ym-disable-keys"></label>
+<label id="paidLabel">Удержали за габариты, ₽ · необязательно<input id="paid" inputmode="decimal" maxlength="20" autocomplete="off" class="ym-disable-keys"></label>
+</div>
+<p id="changed" hidden><strong>Размеры изменились.</strong> Поля суммы очищены. Заново сверьте тариф, количество и удержание для этих заказов.</p>
+<div id="fees" role="status"></div>
+<p class="small">Нужен тариф по фактическим размерам. Если его нет в отчёте, запросите у WB. Не включайте логистику за весь период, хранение и другие штрафы. Возвраты и отдельные условия договора сверьте самостоятельно.</p>
+</div></details>
+
+<details id="support"><summary>Подготовить обращение в WB</summary>
+<div class="body">
+<p>Выберите в поддержке WB тему о штрафах за габариты. Перед отправкой заполните места в квадратных скобках. Страница только готовит текст.</p>
+<p id="noDraft">Заполните оба ряда размеров выше. Здесь появится текст обращения с вашим расчётом.</p>
+<div id="draft" hidden>
+<label>Что хотите проверить?
+<select id="why"><option>Из чего сложился штраф</option><option>Не видны цифры на фото</option><option>Фото расходится с отчётом</option><option>На фото другой товар?</option></select></label>
+<textarea id="ask" class="ym-disable-keys" rows="8" readonly aria-label="Текст запроса в поддержку" spellcheck="false"></textarea>
+</div>
+<p id="urgent" hidden>Если результат на фото не виден или расходится с отчётом, на запрос переобмера есть <strong>7 дней после размещения отчёта</strong> по <a target="_blank" rel="noopener" href="https://static-basket-02.wb.ru/vol20/offers/prd/product/latest.pdf#page=62">п. 13.3.5 оферты</a>.</p>
+<div class="copyline" id="askLine" hidden><button id="copy">Скопировать обращение</button><span id="copied" role="status"></span></div>
+<p class="small">Вставьте текст в поддержку, замените поля в скобках и приложите XLSX по удержаниям, фото и историю карточки. Сохраните номер обращения. Автоматической отправки нет.</p>
+</div></details>
+
+<details id="photo"><summary>Проверка фото и 7 дней на запрос переобмера</summary>
+<div class="body"><p>Если результат на снимке отсутствует, не читается или расходится с отчётом, по <a href="https://static-basket-02.wb.ru/vol20/offers/prd/product/latest.pdf#page=62" target="_blank" rel="noopener">п. 13.3.5 оферты WB</a> на запрос дополнительного обмера есть <strong>7 дней после размещения отчёта</strong>.</p>
+<ol><li>Сохраните снимки WB и дату публикации отчёта. Проверьте, совпадает ли ноль рулетки с краем упаковки. Укажите, что расходится с отчётом. Опишите, что именно не видно на фотографии и как это мешает сверить размер.</li>
+<li>Снимите маркировку и все три стороны. Покажите начало шкалы и дальний край вместе. Измеряйте с выступами. Мягкий пакет не сжимайте и не подворачивайте.</li>
+<li>Для переобмера нужен товар на складе. Если товара на складе нет, сразу уточните в поддержке, как его передать. Перед съёмкой откройте <a href="https://seller.wildberries.ru/instructions/ru/ru/material/item-dimensions-measuring" target="_blank" rel="noopener">инструкцию WB</a>.</li></ol>
+<p class="small">Этот срок касается запроса переобмера. Для замечаний к отчёту о продажах и досудебной претензии действуют отдельные правила.</p>
+</div></details>
+
+<details id="rules"><summary>Как считается штраф</summary>
+<div class="body">
+<p>Перемножьте длину, ширину и высоту в сантиметрах. Разделите на 1 000, чтобы получить литры. Сравнивайте объёмы без округления.</p>
+<ol><li>Объём по WB до 2 л включительно или прирост не более 10% — коэффициент габаритов равен 0.</li>
+<li>Если объём по WB больше 2 л и прирост выше 10% до 50% включительно — коэффициент 5. Выше 50% — 10.</li>
+<li>При положительном коэффициенте умножьте на него тариф доставки по фактическим размерам. За одну единицу получается от 100 до 10 000 ₽. Затем посчитайте сумму за все подходящие единицы.</li></ol>
+<p>При нескольких обмерах артикула WB берёт наибольшее значение. Проверьте период действия коэффициента в отчёте. Обычный срок — 30 календарных дней. При исправлении карточки коэффициент пересчитают на следующий день. За прежний заказ начисление может прийти позже.</p>
+<p><a href="https://static-basket-02.wb.ru/vol20/offers/prd/product/latest.pdf#page=63" target="_blank" rel="noopener">Оферта WB, пункты 13.3.4–13.3.9 ↗</a></p>
+</div></details>
+
+<details id="factory"><summary>Запросить замеры у фабрики в Китае</summary>
+<div class="body">
+<p>Попросите фото готовой упаковки до отгрузки. Для новой карточки WB округляйте каждую сторону вверх до целого сантиметра. Если на своём складе добавите пакет, вкладыш или защиту, повторите замер перед сдачей в WB.</p>
+<p>Измерьте по одной единице каждого варианта в окончательной упаковке, включая выступы. Если фабрика собирает набор для продажи, измерьте один целый набор в розничной упаковке. Размеры отдельного предмета или транспортного короба с несколькими наборами не подходят. Пакет не сжимайте. Укажите длину, ширину и высоту в сантиметрах. Пришлите фото каждой стороны, чтобы были видны ноль шкалы, дальний край упаковки и артикул. Спасибо!</p>
+<p class="cn" id="chinese" lang="zh-Hans">请每个款式各取一件已完成最终包装的商品，按包装最外侧的点测量长、宽、高，包括凸出的部分。如按套销售且由贵厂组套，请测量一整套商品的零售包装，不要测量单件或装有多套的运输外箱。请勿挤压包装袋。请用厘米记录尺寸，每个方向各拍一张照片，确保能看清尺子的零刻度、包装另一端对应的刻度和货号。谢谢！</p>
+<div class="copyline"><button id="copyCn">Скопировать на китайском</button><span id="copiedCn" role="status"></span></div>
+
+</div></details>
+<p class="closing">Планируете следующую партию? Александру можно поручить закупку и ввоз от согласования упаковки с фабрикой до получения товара с документами. <a href="https://loboykoa.github.io/#request" target="_blank" rel="noopener">Обсудить закупку целиком ↗</a></p>
+</div></main>
+<footer>
+<p><strong>WB · Россия</strong> · Проверено 29.12.2026 по <a href="https://static-basket-02.wb.ru/vol20/offers/prd/product/latest.pdf#page=62" target="_blank" rel="noopener">пунктам 13.3.4–13.3.9 оферты WB</a>. Сверьте редакцию для вашего заказа. Документ по ссылке обновляется.</p>
+<p>Независимая предварительная проверка. Для веса, карточки без размеров и нескольких грузовых мест нужна отдельная сверка. Размеры и суммы остаются в браузере.</p>
+</footer>
+<script>
+'use strict';
+const $ = id=>document.getElementById(id);
+const fields = Array.from({length:6},(_,i)=>$('d'+i));
+let demo=false, data=null, saved=[], copyEpoch=0;
+function decimal(str,d=3,w=5){
+  const t=str.trim().replace(',','.');
+  if(!new RegExp('^\\d{1,'+w+'}(?:\\.\\d{1,'+d+'})?$').test(t))return null;
+  const [int,frac='']=t.split('.');
+  return BigInt(int+frac.padEnd(d,'0'));
+}
+function side(s){
+  const n=decimal(s);
+  return n && n<=10000000n?n:null;
+}
+function calc(vals){
+  const x=vals.map(side);
+  if(x.length!==6||x.some(n=>!n))return null;
+  const a=x[0]*x[1]*x[2], b=x[3]*x[4]*x[5], tiny=b<=2000000000000n;
+  const k=tiny||10n*b<=11n*a?0:2n*b<=3n*a?5:10;
+  return {a,b,k,tiny};
+}
+function quota(k,r,n){
+  if(!k)return 0n;
+  const raw=BigInt(k)*r;
+  return BigInt(n)*(raw<10000n?10000n:raw>1000000n?1000000n:raw)
+}
+const num=(n,p=3)=>n.toLocaleString('ru-RU',{maximumFractionDigits:p});
+function rub(c){const tail=String(c%100n).padStart(2,'0');return num(c/100n)+(tail==='00'?'':','+tail)+' ₽'}
+function litres(n){
+  const frac=(n%1000000000000n).toString().padStart(12,'0').replace(/0+$/,'');
+  return num(n/1000000000000n)+(frac?','+frac:'')+' л';
+}
+function deltaText(a,b){
+  if(b===a)return 'Объёмы совпадают';
+  const up=b>a,d=up?b-a:a-b, raw=Number(d)*100/Number(a);
+  const rounded=Number(raw.toFixed(2));
+  let shown=num(rounded,2);
+  if(!rounded)shown='менее 0,01';
+  else if(up && (rounded===10||rounded===50)&&100n*d!==BigInt(rounded)*a)
+    shown=(100n*d>BigInt(rounded)*a?'чуть больше ':'чуть меньше ')+shown;
+  return (up?'Прирост объёма — ':'Объём меньше на ')+shown+'%';
+}
+function collapse(id,hide){const el=$(id);if(hide)el.open=false;el.hidden=hide}
+function showMoney(){
+  $('fees').replaceChildren();
+  if(!data||!data.k||demo)return;
+  const rate=decimal($('rate').value,2,8), paidStr=$('paid').value.trim(), paid=decimal(paidStr,2,14), count=$('qty').value.trim();
+  if(!rate||!/^[1-9]\d{0,8}$/.test(count)||(paidStr&&paid===null)){
+    $('fees').textContent='Введите тариф больше нуля и количество в штуках. Суммы укажите без пробелов, до двух знаков после запятой.';return
+  }
+  const one=quota(data.k,rate,1),total=one*BigInt(count);
+  const line=document.createElement('strong');line.textContent='Предварительно · '+rub(one)+' × '+num(Number(count))+' шт. = '+rub(total);
+  $('fees').append(line);
+  const note=document.createElement('p');
+  note.textContent=rub(rate)+' × '+data.k+' за единицу.'+(one===rate*BigInt(data.k)?'':one===10000n?' Применён минимум 100 ₽.':' Применён предел 10 000 ₽.');
+  $('fees').append(note);
+  if(paid!==null){
+    const diff=document.createElement('p');
+    diff.textContent=paid===total?'Удержанная сумма совпадает с расчётом.':(paid>total?'Введённая сумма выше расчётной на '+rub(paid-total)+'.':'Введённая сумма ниже расчётной на '+rub(total-paid)+'.')+' Сверьте даты и строки отчёта.';
+    $('fees').append(diff)
+  }
+}
+function clearDraft(){
+  copyEpoch++;$('copied').textContent='';$('ask').value='';
+}
+function updateDraft(){
+  clearDraft();
+  const ok=!!data&&!demo;
+  $('draft').hidden=$('askLine').hidden=!ok;
+  $('copy').disabled=!ok;
+  $('urgent').hidden=!ok||![1,2].includes($('why').selectedIndex);
+  $('noDraft').hidden=ok;
+  if(!ok){
+    $('noDraft').textContent=demo?'Это пример. Вернитесь к своим размерам, чтобы подготовить обращение.':'Заполните оба ряда размеров выше. Здесь появится текст с вашим расчётом.';return;
+  }
+  const why=$('why').selectedIndex;
+  const t=[
+    'Прошу указать исходный замер, период действия коэффициента, тариф доставки и расчёт по каждому спорному заказу.',
+    'На фото [номер] не видно [какой результат]. Прошу провести дополнительный обмер по п. 13.3.5 оферты.',
+    'На фото [номер] указано [значение], в отчёте [значение]. Прошу провести дополнительный обмер по п. 13.3.5 оферты.',
+    'На фото упаковка отличается от нашей [укажите конкретное отличие]. Прошу проверить, к какому товару относится замер, и уточнить порядок повторного обмера.'
+  ][why];
+  const vals=fields.map(el=>el.value.trim().replace('.',','));
+  $('ask').value='Здравствуйте! Прошу проверить удержание за габариты по артикулу [номер]. Заказ [номер и дата]. Отчёт [номер и дата публикации], замер [дата и склад].\n\nВ карточке на дату заказа '+vals.slice(0,3).join(' × ')+' см, в отчёте WB '+vals.slice(3).join(' × ')+' см. По этим данным у меня получился коэффициент габаритов '+data.k+'. '+t+(why?'\nОстаток или следующая поставка [укажите данные либо уточните порядок для FBS].':'')+'\n\nЕсли обнаружится ошибка, прошу пересчитать сумму и указать, в каком отчёте появится корректировка. Прилагаю [список файлов].';
+}
+function render(){
+  const vals=fields.map(el=>el.value.trim());
+  const invalid=vals.map(v=>!!v&&!side(v)),bad=invalid.some(Boolean),filled=vals.filter(Boolean).length;
+  fields.forEach((el,i)=>el.setAttribute('aria-invalid',String(invalid[i])));
+  $('problem').hidden=!bad;
+  $('problem').textContent=bad?'Проверьте выделенные размеры. Нужны значения от 0,001 до 10 000 см, до трёх знаков после запятой.':'';
+  data=calc(vals);updateDraft();showMoney();
+  collapse('money',!data||!data.k||demo);
+  $('result').hidden=!data;$('empty').hidden=!!data;
+  $('report').classList.toggle('pos',!!data?.k);
+  if(!data){
+    $('waiting').textContent=bad?'Проверьте размеры':filled?'Заполнено '+filled+' из 6 полей':'Введите шесть размеров';
+    $('emptyInfo').textContent=bad?'Если в карточке размеров нет, эта формула не подходит.':'Сравним объёмы и покажем расчётный коэффициент. Удержание зависит и от даты заказа.';
+    return;
+  }
+  const {a,b,k,tiny}=data;
+  $('kg').textContent=(demo?'Пример · ':'')+'Коэффициент габаритов · '+k;
+  $('answer').textContent=k?'По этим размерам возможен штраф':'Для этих объёмов коэффициент нулевой';
+  $('delta').textContent=deltaText(a,b);
+  $('volA').textContent=litres(a);$('volB').textContent=litres(b);
+  const max=Number(a>b?a:b);
+  $('barA').style.width=Number(a)/max*100+'%';$('barB').style.width=Number(b)/max*100+'%';
+  $('next').textContent=demo?'Сильнее всего изменилась высота. С 5 до 6 см — это уже плюс 20%.':
+    k?'Проверьте фото и даты. Если ошиблись в карточке, сохраните прежние значения и исправьте их.':
+    (tiny?'Объём по WB не превышает 2 л. ':b>a?'Прирост не превышает 10%. ':'Склад не зафиксировал больший объём. ')+'Если деньги удержали, проверьте, какой замер действовал в день заказа и за что списали деньги.';
+  $('jump').hidden=demo;
+  $('jump').textContent=k?'Сверить сумму штрафа ↓':'Запросить расчёт у WB ↓';
+  $('jump').href=k?'#money':'#support';
+}
+function toggleDemo(){
+  if(!demo)saved=fields.map(el=>el.value);
+  demo=!demo;
+  fields.forEach((el,i)=>{el.readOnly=demo;el.value=demo?['30','20','5','31','21','6'][i]:saved[i]});
+  $('exampleNote').hidden=!demo;$('demo').setAttribute('aria-pressed',String(demo));
+  $('demo').textContent=demo?'Вернуться к своим размерам':'Показать пример';$('clear').hidden=demo;
+  render();
+}
+$('demo').onclick=toggleDemo;
+$('clear').onclick=()=>{
+  if(demo)return;
+  fields.forEach(el=>el.value='');saved=[];
+  ['rate','qty','paid'].forEach(id=>$(id).value='');
+  $('why').selectedIndex=0;$('support').open=false;$('changed').hidden=true;
+  render();fields[0].focus();
+};
+fields.forEach(el=>el.addEventListener('input',()=>{
+  const money=['rate','qty','paid'];
+  if(money.some(id=>$(id).value!=='')){
+    money.forEach(id=>$(id).value='');
+    $('changed').hidden=false;
+  }
+  render()
+}));
+['rate','qty','paid'].forEach(id=>$(id).addEventListener('input',()=>{if($('rate').value.trim() && $('qty').value.trim())$('changed').hidden=true;showMoney()}));
+$('why').onchange=updateDraft;
+$('jump').onclick=e=>{
+  e.preventDefault();const el=$(data?.k?'money':'support');
+  el.open=true;el.querySelector('summary').focus({preventScroll:true});el.scrollIntoView({block:'start'});
+};
+async function copyText(id,feedback){
+  const el=$(id),isDraft=id==='ask',v=isDraft?el.value:el.textContent;
+  if(!v||(isDraft&&(demo||!data)))return;
+  const stamp=copyEpoch;
+  $(feedback).textContent='';
+  try{
+    await navigator.clipboard.writeText(v);
+    if(isDraft&&stamp!==copyEpoch)return;
+    $(feedback).textContent=isDraft?'Скопировано. Заполните скобки перед отправкой.':'Текст скопирован.';
+  }catch{
+    if(isDraft&&stamp!==copyEpoch)return;
+    if(isDraft){el.focus();el.select()}else{const r=document.createRange();r.selectNodeContents(el);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r)}
+    $(feedback).textContent='Копирование не удалось. Скопируйте выделенный текст вручную, иначе в буфере может остаться старый текст.';
+    $(feedback).scrollIntoView({block:'nearest'});
+  }
+}
+$('copy').onclick=()=>copyText('ask','copied');
+$('copyCn').onclick=()=>copyText('chinese','copiedCn');
+render();
+</script></body></html>
