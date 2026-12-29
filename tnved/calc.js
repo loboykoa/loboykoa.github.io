@@ -65,7 +65,8 @@ function syncProductDetails(){
  }
  syncTransfer();
 }
-// Меняем адрес только на главной, открытой с кодом. reset и fill могут идти подряд.
+// Вход с кодом. Обновляем адрес после reset и fill, когда выбор уже окончательный.
+let directoryNotice=null;
 const cameWithCode=!!task&&new URLSearchParams(location.search).has('code');
 let syncPending=false,localFallback=false;
 const requestLinks=task?[...document.querySelectorAll('a[href="#request"]')]:[];
@@ -89,20 +90,21 @@ function syncTaskHint(){
 }
 if(task)task.addEventListener('input',syncTaskHint);
 
-function syncHomepageLink(){
- syncTaskHint();
+function syncCodeAddress(){
+ if(task)syncTaskHint();
  syncPending=false;
  const single=lines.length===1;
  const code=single&&current?current[0]:'';
  const url=new URL(location.href);
  const values=url.searchParams.getAll('code');
  localFallback=false;
- if(cameWithCode&&(values.length!==(code?1:0)||code&&values[0]!==code)){
+ if((cameWithCode||directoryNotice)&&(values.length!==(code?1:0)||code&&values[0]!==code)){
   if(code)url.searchParams.set('code',code);
   else url.searchParams.delete('code');
   try{history.replaceState(history.state,'',url.href)}
   catch{localFallback=true}
  }
+ if(directoryNotice){directoryNotice.hidden=!localFallback;return}
  // Если браузер не дал заменить адрес, новая вкладка всё равно получает актуальную ссылку.
  url.hash='request';
  for(const link of requestLinks)link.setAttribute('href',localFallback?url.href:'#request');
@@ -118,10 +120,8 @@ function syncHomepageLink(){
 }
 function syncTransfer(){
  if(!transfer)return;
- if(task){
-  if(!syncPending){syncPending=true;queueMicrotask(syncHomepageLink)}
-  return;
- }
+ if((task||directoryNotice)&&!syncPending){syncPending=true;queueMicrotask(syncCodeAddress)}
+ if(task)return;
  // В адрес попадает только текущий код справочника, в том числе при открытии в новой вкладке.
  const param=current?'?code='+current[0]:'';
  transfer.href=root+directoryIndex+param+'#request';
@@ -155,7 +155,52 @@ const aliases={'8206000000':'набор ручных инструментов н
 let current=null, options=[], picked=-1;
 const records=book?book.rows.map(r=>({r:r, own:normalize(r[1]+' '+(aliases[r[0]]||'')+' '+(specials[r[0]]?.[0]||'')+' '+((specials[r[0]]||[])[2]||'')),main:normalize(book.parents[r[0].slice(0,4)]||''),group:normalize(book.groups[r[0].slice(0,2)][1])})):[];
 const rowMap=new Map(records.map(d=>[d.r[0],d.r]));
-const title=r=>specials[r[0]]?.[0]||r[1]||'Товарная позиция';
+// Короткие строки ЕЭК читаются вместе с промежуточными заголовками на стр. 4–5 группы 42.
+// Это подсказки к выбору. Расчёт и выбор записи по цифрам не меняются.
+const bagContexts={
+ '4202210000':['Дамские и мужские сумки','из натуральной или композиционной кожи'],
+ '4202221000':['Дамские и мужские сумки','из листов пластмассы'],
+ '4202229000':['Дамские и мужские сумки','из текстильных материалов'],
+ '4202290000':['Дамские и мужские сумки','прочие'],
+ '4202911000':['Дорожные и спортивные сумки, рюкзаки и косметички','из натуральной или композиционной кожи'],
+ '4202921100':['Дорожные и спортивные сумки, рюкзаки и косметички','из листов пластмассы'],
+ '4202929100':['Дорожные и спортивные сумки, рюкзаки и косметички','из текстильных материалов']
+};
+const bagName=code=>{
+ const pair=bagContexts[code];
+ return pair?pair[0]+' · '+(code==='4202290000'?'прочие':'лицевая поверхность '+pair[1]):'';
+};
+const bagHint='Примеры для сверки. Уточните назначение сумки и материал лицевой поверхности.';
+function bagHelp(input,items){
+ if(items.length)return bagHint;
+ if(/подклад|подкладочн/.test(input))return 'Материал подкладки не описывает лицевую поверхность. Что видно снаружи?';
+ if(input.includes('хозяйственн'))return 'Хозяйственные сумки упомянуты в заголовке 4202. Сверьте назначение и материал с полным описанием позиции.';
+ return 'Как используется сумка и из чего сделана её наружная сторона?';
+}
+const bagRows=records.filter(d=>bagContexts[d.r[0]]||/(^| )сумки( |$)/.test(d.own))
+ .map(d=>({...d,terms:normalize(bagName(d.r[0])+' '+d.own)}))
+ .sort((a,b)=>Number(!!bagContexts[b.r[0]])-Number(!!bagContexts[a.r[0]]));
+function bagMatches(input){
+ const noun=/^(?:сумк(?:а|и|у|ой|ами|ах)|сумок)$/;
+ const words=input.split(' ');
+ if(!words.some(w=>noun.test(w))||/\d/.test(input))return null;
+ // Уточнённое назначение важнее пола. Не выкидываем незнакомые признаки.
+ const specific=words.some(w=>/^(спорт|дорожн|школьн|санитарн)/.test(w));
+ const keys=[];
+ for(const w of words){
+  if(noun.test(w)||['из','для','с','и'].includes(w))continue;
+  if(/^(?:женск|дамск|мужск)(?:ая|ие|ой|их|ую|ий)$/.test(w)){
+   if(!specific)keys.push(w.startsWith('муж')?'мужск':'дамск');
+   continue;
+  }
+  if(w==='кожа'||/^кожан(?:ая|ые|ой|ых|ую)$/.test(w)){keys.push('кож');continue}
+  if(/^текстил(?:ь|я|ьн(?:ая|ые|ой|ых|ую))$/.test(w)){keys.push('текстил');continue}
+  if(w==='спорта'){keys.push('спортивн');continue}
+  keys.push(w.length>=6?w.replace(/(ые|ие|ая|ое|ов|ый|ой|ых|ую|ью)$/,''):w);
+ }
+ return bagRows.filter(d=>keys.every(k=>d.terms.includes(k)));
+}
+const title=r=>specials[r[0]]?.[0]||bagName(r[0])||r[1]||'Товарная позиция';
 function clearList(){list.replaceChildren();list.hidden=true;search.setAttribute('aria-expanded','false');search.removeAttribute('aria-activedescendant');picked=-1;options=[]}
 function reset(){current=null;syncProductDetails();$('cid').textContent='Предварительный расчёт';$('rtitle').textContent='Выберите товар в списке';$('rinfo').textContent='Для точной классификации проверьте материал, назначение и комплектность. Десятизначный код можно ввести с пробелами.';$('rate').textContent='—';$('total').textContent='—';$('unit').textContent='';$('warn').textContent='';$('sources').hidden=true;$('math').textContent='';$('rateFlag').textContent='';cardLink.hidden=true;cardLink.removeAttribute('href');$('doc').removeAttribute('href')}
 function fill(r,restoring=false){
@@ -164,7 +209,7 @@ function fill(r,restoring=false){
  let [code,desc,rate,page,foot]=r, pref=code.slice(0,2),parent=book.parents[code.slice(0,4)];
  search.value=codeText(code);$('cid').textContent='ТН ВЭД  ·  '+codeText(code);
  $('rtitle').textContent=title(r);
- $('rinfo').textContent=specials[code]?desc:(parent||book.groups[pref][1]);
+ $('rinfo').textContent=(specials[code]||bagContexts[code])?desc:(parent||book.groups[pref][1]);
  $('rate').textContent=rate==null?'Уточнить':fmt(rate)+' %';$('sources').hidden=false;
  $('doc').href=book.groups[pref][0]+(page?'#page='+page:'');$('doc').textContent='ЕЭК · группа '+pref+(page?', стр. '+page:'');
  $('noteDoc').hidden=!foot;$('noteDoc').textContent=foot?'Сноска '+foot+'С':'';
@@ -356,20 +401,23 @@ function find(){
  // A short model identifier must not match unrelated fragments of two different descriptions.
  if(/^\p{L}{1,3}[-–—]\d[\p{L}\d-]*$/u.test(raw))return;
  const keys=input.split(' ').filter(Boolean).map(k=>k.length>=6?k.replace(/(ые|ие|ая|ое|ов|ам|ки|ка|ый|и|ы|а|я|у|ь)$/,''):k);
+ const bags=num?null:bagMatches(input);
  let found=[];
- if(num&&digits.length>0&&digits.length<10)found=records.filter(d=>d.r[0].startsWith(digits))
+ if(bags){found=bags;chooseHelp.hidden=false;chooseHelp.textContent=bagHelp(input,bags)}
+ else if(num&&digits.length>0&&digits.length<10)found=records.filter(d=>d.r[0].startsWith(digits))
  else if(!num&&input.length>=2)found=records.filter(d=>keys.every(k=>d.own.includes(k)||d.main.includes(k)||d.group.includes(k))).sort((a,b)=>{const value=d=>keys.reduce((p,k)=>p+(d.own.includes(k)?12:d.main.includes(k)?3:0),0)+(specials[d.r[0]]?1:0);return value(b)-value(a)});
  if(!num&&input.length<2)return;
  if(input==='набор ручных инструментов')found=found.filter(d=>keys.every(k=>d.own.includes(k)));
  options=found.slice(0,18).map(d=>d.r);list.hidden=false;search.setAttribute('aria-expanded','true');
- if(!options.length){const p=document.createElement('p');p.textContent=num?'Такого кода в срезе нет. Проверьте цифры или введите первые четыре.':'Ничего не найдено. Попробуйте материал, назначение или код.';list.append(p);return}
- options.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.id='choice'+i;b.tabIndex=-1;b.setAttribute('role','option');const c=document.createElement('b'),n=document.createElement('span'),sub=document.createElement('small');c.textContent=codeText(r[0]);n.textContent=title(r);sub.textContent=(book.parents[r[0].slice(0,4)]||book.groups[r[0].slice(0,2)][1]).slice(0,110);n.append(sub);b.append(c,n);b.onclick=()=>fill(r);list.append(b)});
+ if(!options.length){const p=document.createElement('p');p.textContent=num?'Такого кода в срезе нет. Проверьте цифры или введите первые четыре.':bags?'В подборке точного совпадения нет. Уточните описание или введите проверенный код.':'Ничего не найдено. Попробуйте материал, назначение или код.';list.append(p);return}
+ options.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.id='choice'+i;b.tabIndex=-1;b.setAttribute('role','option');const c=document.createElement('b'),n=document.createElement('span'),sub=document.createElement('small');c.textContent=codeText(r[0]);n.textContent=title(r);sub.textContent=bagContexts[r[0]]?'Сверьте описание в группе 42 ЕЭК, стр. '+r[3]:(book.parents[r[0].slice(0,4)]||book.groups[r[0].slice(0,2)][1]).slice(0,110);n.append(sub);b.append(c,n);b.onclick=()=>fill(r);list.append(b)});
  if(found.length>options.length){const p=document.createElement('p');p.textContent='Показаны первые '+options.length+' из '+found.length+'. Уточните запрос.';list.append(p)}
 }
 if(!book){reset();$('warn').textContent='Не удалось загрузить справочник. Откройте страницу из полной папки сайта.';search.disabled=true;return}
 function requestPick(){
  if(list.hidden&&search.value.trim())find();
- const note=/(^| )набор(ы|а|ов)?( |$)/.test(normalize(search.value))
+ const input=searchTerms(search.value),bags=bagMatches(input);
+ const note=bags?bagHelp(input,bags):/(^| )набор(ы|а|ов)?( |$)/.test(normalize(search.value))
   ?'Код не выбран. Сверьте состав набора и упаковку для продажи с описанием позиции. Если подходящего варианта нет, уточните запрос.'
   :options.length?'Сверьте описание и выберите товар из списка. Если он не подходит, уточните запрос.':'Уточните название товара или введите полный десятизначный код.';
  $('math').textContent=note;
@@ -395,6 +443,18 @@ form.addEventListener('submit',event=>{
  if(innerWidth<801)$('answer').scrollIntoView({block:'nearest'});
 });
 const query=new URLSearchParams(location.search).get('code'),preset=query||document.body.dataset.preset;
+// У справочника синхронизируем только вход по существующему коду.
+// Обычный вход, текстовые подборки и постоянные адреса карточек оставляем как есть.
+if(!task&&!document.body.dataset.preset&&/^\/tnved\/(?:index\.html)?$/.test(location.pathname)
+   &&/^[\s0-9.\-]+$/.test(query||'')&&rowMap.has(query.replace(/\D/g,''))){
+ directoryNotice=document.createElement('p');
+ directoryNotice.id='codeChangeWarning';
+ directoryNotice.className='contextHelp';
+ directoryNotice.setAttribute('role','status');
+ directoryNotice.hidden=true;
+ directoryNotice.textContent='В адресе мог остаться прежний код. Сверьте товар на экране и передайте код отдельно.';
+ list.before(directoryNotice);
+}
 // Ввод и ручная очистка во время загрузки важнее исходной карточки.
 if(search.value||search.dataset.typed){find();if(!current&&document.activeElement!==search)clearList()}else if(preset&&rowMap.has(preset))fill(rowMap.get(preset));else if(query){reset();search.value=query.slice(0,52);find()}else reset();
 
