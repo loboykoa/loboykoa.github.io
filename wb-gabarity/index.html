@@ -92,7 +92,8 @@ footer{margin:14px auto 30px;border-top:1px solid var(--line);padding-top:16px}
 footer p+p{margin-top:6px}
 @media(max-width:780px){.grid{grid-template-columns:1fr;gap:10px}main,header,footer{width:min(92%,550px)}header{padding:11px 0}.brand{font-size:16px;gap:8px}.brand svg{width:35px;height:35px}header>a:last-child{font-size:14px}h1{margin:18px 0 8px;font-size:30px}.lead{font-size:16px;margin-bottom:14px;line-height:1.36}.grid>section{border-radius:15px;padding:16px}.fields .row{margin-top:9px;padding-top:4px}.grid>section.fields{padding-bottom:8px}.three{margin-top:4px;gap:8px}fieldset+fieldset{margin-top:11px}legend{font-size:16px}input{padding:10px 7px;margin-top:2px}#empty{padding:0;text-align:left}#empty svg{display:none}#empty h2{font-size:18px}#empty p{margin:4px 0 0;font-size:15px;max-width:none}#help{margin-top:16px}summary{font-size:17px;padding:16px 0}#bars{margin:11px 0}#next{font-size:15px}#moneyRow{grid-template-columns:1fr;gap:10px}}
 @media(max-width:365px){header>a:last-child{font-size:13px}h1{font-size:26px}.brand{font-size:15px}.brand small{font-size:12px}.grid>section{padding:13px}.three{gap:6px}.three label,button.link{font-size:14px}legend{font-size:15px}.brand svg{width:30px;height:30px}}
-@media print{header,button,.copyline,#empty,#jump,#packNext{display:none!important}body{background:white}.grid{display:block}#report{background:white;border:1px solid var(--line)}#report *{color:#102d3d!important}details{break-inside:avoid}textarea{height:25em}}
+.wbHelp{display:flex;column-gap:24px;row-gap:4px;align-items:center;flex-wrap:wrap;margin:10px 0 16px}.wbHelp a{padding:5px 0;line-height:1.36;font-size:16px;font-weight:650;max-width:100%;overflow-wrap:anywhere}.wbHelp #disputeGuide{color:#00565c}.wbHelp #packFirst{font-size:15px}.lead{margin-bottom:6px}
+@media print{.wbHelp,header,button,.copyline,#empty,#jump,#packNext{display:none!important}body{background:white}.grid{display:block}#report{background:white;border:1px solid var(--line)}#report *{color:#102d3d!important}details{break-inside:avoid}textarea{height:25em}}
 </style></head>
 <body>
 <header>
@@ -103,7 +104,8 @@ footer p+p{margin-top:6px}
 </header>
 <main>
 <h1>Проверка штрафа WB за габариты</h1>
-<p class="lead">Что получает покупатель за одну штуку? Для набора измерьте весь упакованный комплект. Если продаёте предметы отдельно, проверяйте каждый артикул. Транспортный короб сюда не входит.</p>
+<p class="lead">Измерьте один товар в упаковке. Набор измерьте целиком. Транспортный короб с партией не учитывайте.</p>
+<nav class="wbHelp" aria-label="Помощь продавцу"><a id="disputeGuide" href="/wb-gabarity/spor/">Как снять размеры и оспорить удержание на WB или Ozon →</a><a id="packFirst" href="#factory">Письмо фабрике на китайском ↓</a></nav>
 <noscript>Чтобы посчитать автоматически, включите JavaScript. Формула и инструкция доступны ниже.</noscript>
 <div class="grid">
 <section class="fields" aria-label="Размеры упаковки">
@@ -373,7 +375,7 @@ $('copy').onclick=()=>copyText('ask','copied');
 function openFactory(){
   if(location.hash==='#factory')$('factory').open=true;
 }
-$('packJump').addEventListener('click',e=>{
+for(const link of [$('packFirst'),$('packJump')])link.addEventListener('click',e=>{
   if(!e.defaultPrevented&&!e.button&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)$('factory').open=true;
 });
 window.addEventListener('hashchange',openFactory);
