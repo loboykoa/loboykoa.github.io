@@ -404,6 +404,16 @@ function syncPackageLink(){
  const keep=lines.length>1 || !!(d.q.trim() && (!d.code || d.code!==preset)) ||
    [d.money,d.qty,d.amount].some(v=>v.trim()) || d.vat!=='22' ||
    d.excise==='yes' || $('feeMode').value!=='normal';
+ // Переход к пояснению не должен закрывать расчёт.
+ const cards=[cardLink,...document.querySelectorAll('.samples a[href*="/tnved/"]')];
+ for (const a of cards) {
+   if(!a||a.hidden||!a.hasAttribute('href'))continue;
+   const label=a.textContent.replace(/(?: \(в новой вкладке\))?(?: ↗)?$/,'');
+   const text=label+(keep?' (в новой вкладке) ↗':a===cardLink?'':' ↗');
+   if(a.textContent!==text)a.textContent=text;
+   if(keep){a.target='_blank';a.rel='noopener'}
+   else {a.removeAttribute('target');a.removeAttribute('rel')}
+ }
  if(keep===(link.target==='_blank'))return;
  if(keep){
    link.target='_blank';link.rel='noopener';
