@@ -4,6 +4,7 @@
 <meta name="theme-color" content="#ffffff"><link rel="icon" type="image/svg+xml" href="img/mark.svg"><link rel="stylesheet" href="import.css?v=2912j">
 <link rel="stylesheet" href="port.css?v=2912n">
 <script src="factory.js?v=2912n" defer></script>
+<link rel="stylesheet" href="calculator-home.css?v=2912o">
 <link rel="canonical" href="https://loboykoa.github.io/">
 <meta property="og:title" content="Импорт из Китая под ключ — Александр Лобойко | Аутсорсинг ВЭД"><meta property="og:description" content="Александр Лобойко. Аутсорсинг ВЭД от проверки фабрики до поставки с документами. Калькулятор таможенных платежей, проверка габаритов WB и вопросы фабрике на китайском."><meta property="og:image" content="https://loboykoa.github.io/img/alexander.png">
 <script>(()=>{const mark=e=>{if(e.target.id==='q')e.target.dataset.typed='1'};document.addEventListener('input',mark,true);document.addEventListener('DOMContentLoaded',()=>document.removeEventListener('input',mark,true),{once:true})})();</script>
@@ -90,7 +91,7 @@
 </div>
 </section>
 
-<section class="tool" id="calculator"><div class="wrap">
+<section class="tool dutyHome" id="calculator"><div class="wrap">
 <div class="toolIntro"><svg class="dutyArt" aria-hidden="true" viewBox="0 0 312 152" xmlns="http://www.w3.org/2000/svg" fill="none">
 <circle cx="182" cy="72" r="64" fill="#ff5b3c"/>
 <g fill="#ffc56a"><path d="M64 57h79l-13-4h-12a9 9 0 0 0-17-2q-10-4-14 3H72z"/><path d="M207 40h63l-11-3h-7q-7-12-16-2h-15z"/></g>
@@ -112,9 +113,9 @@
 <circle cx="223" cy="82" r="29" stroke="#7bbfbc" stroke-width="3"/>
 <g stroke="#10665c" stroke-width="5"><path d="m214 93 18-22"/><circle cx="213" cy="73" r="4"/><circle cx="233" cy="91" r="4"/></g></g>
 </svg>
-<div class="eyebrow">Справочник ЕАЭС · ввоз в Россию</div>
+<div class="eyebrow">Калькулятор ТН ВЭД</div>
 <h2>Пошлина, НДС и таможенный сбор</h2>
-<p class="toolLead">Для коммерческого ввоза в Россию из-за пределов ЕАЭС. Найдите товар по коду ТН ВЭД или названию и введите его таможенную стоимость в рублях.</p>
+<p class="toolLead">Для коммерческого ввоза в Россию из-за пределов ЕАЭС.</p>
 </div>
 <div class="toolGrid">
 <form id="duty" class="ym-hide-content" autocomplete="off">
@@ -124,7 +125,7 @@
 <p id="bookWait" class="contextHelp" role="status">Справочник загружается. Уже можно вводить название товара.</p>
 <noscript><p class="contextHelp" id="bookNoScript">Для поиска и расчёта включите JavaScript. Если это невозможно, укажите товар и количество в обращении вручную.</p></noscript>
 <div class="suggest" id="matches" role="listbox" aria-label="Найденные товары" hidden></div>
-<div class="examples"><span>Примеры</span><button type="button" data-code="4819100000">Гофрокоробки</button><button type="button" data-code="8507600000">Литий-ионные аккумуляторы</button><button type="button" data-code="3923100000">Пластиковые ящики</button></div>
+<div class="examples" role="group" aria-label="Примеры товаров"><span>Примеры</span><button type="button" data-code="4819100000">Гофрокоробки</button><button type="button" data-code="8507600000">Литий-ионные аккумуляторы</button><button type="button" data-code="3923100000">Пластиковые ящики</button></div>
 <div class="numberline"><div><label for="price">Таможенная стоимость, ₽</label><input class="ym-disable-keys" inputmode="decimal" id="price" placeholder="500 000" maxlength="20"></div><div><label for="qty">Количество, шт.</label><input class="ym-disable-keys" inputmode="numeric" id="qty" placeholder="По желанию" maxlength="12"></div></div>
 <div class="taxInputs">
 <div><label for="vat">Ввозной НДС</label><select id="vat" class="ym-disable-keys" aria-describedby="taxHelp">
