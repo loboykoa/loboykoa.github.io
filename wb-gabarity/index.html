@@ -92,7 +92,7 @@ footer{margin:14px auto 30px;border-top:1px solid var(--line);padding-top:16px}
 footer p+p{margin-top:6px}
 @media(max-width:780px){.grid{grid-template-columns:1fr;gap:10px}main,header,footer{width:min(92%,550px)}header{padding:11px 0}.brand{font-size:16px;gap:8px}.brand svg{width:35px;height:35px}header>a:last-child{font-size:14px}h1{margin:18px 0 8px;font-size:30px}.lead{font-size:16px;margin-bottom:14px;line-height:1.36}.grid>section{border-radius:15px;padding:16px}.fields .row{margin-top:9px;padding-top:4px}.grid>section.fields{padding-bottom:8px}.three{margin-top:4px;gap:8px}fieldset+fieldset{margin-top:11px}legend{font-size:16px}input{padding:10px 7px;margin-top:2px}#empty{padding:0;text-align:left}#empty svg{display:none}#empty h2{font-size:18px}#empty p{margin:4px 0 0;font-size:15px;max-width:none}#help{margin-top:16px}summary{font-size:17px;padding:16px 0}#bars{margin:11px 0}#next{font-size:15px}#moneyRow{grid-template-columns:1fr;gap:10px}}
 @media(max-width:365px){header>a:last-child{font-size:13px}h1{font-size:26px}.brand{font-size:15px}.brand small{font-size:12px}.grid>section{padding:13px}.three{gap:6px}.three label,button.link{font-size:14px}legend{font-size:15px}.brand svg{width:30px;height:30px}}
-@media print{header,button,.copyline,#empty,#jump{display:none!important}body{background:white}.grid{display:block}#report{background:white;border:1px solid var(--line)}#report *{color:#102d3d!important}details{break-inside:avoid}textarea{height:25em}}
+@media print{header,button,.copyline,#empty,#jump,#packNext{display:none!important}body{background:white}.grid{display:block}#report{background:white;border:1px solid var(--line)}#report *{color:#102d3d!important}details{break-inside:avoid}textarea{height:25em}}
 </style></head>
 <body>
 <header>
@@ -118,7 +118,7 @@ footer p+p{margin-top:6px}
 <svg viewBox="0 0 125 90" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" aria-hidden="true">
 <path d="M19 25 62 6l43 19-43 20z" fill="#234e61" stroke="#b4d6e2"/><path d="M19 25v37l43 21 43-21V25L62 45zM62 45v38M40 16l44 19.5V48" stroke="#b4d6e2"/>
 <path d="M12 26v34M8 26h8M8 60h8M71 87l41-20M71 83v6M112 63v7M73 4l39 17M73 1v6M112 17v7" stroke="#ff896e"/></svg>
-<h2 id="waiting">Введите шесть размеров</h2><p id="emptyInfo">Сравним объёмы и покажем расчётный коэффициент. Удержание зависит и от даты заказа.</p>
+<h2 id="waiting">Введите шесть размеров</h2><p id="emptyInfo">Покажем коэффициент. Удержание зависит и от даты заказа.</p>
 </div>
 <div id="result" hidden>
 <p id="kg" class="caption"></p>
@@ -129,8 +129,9 @@ footer p+p{margin-top:6px}
 <div class="row"><span>Склад WB</span><b id="volB"></b></div><div class="rail"><div id="barB"></div></div>
 </div>
 <p id="next"></p><a id="jump" href="#support">Подготовить запрос в WB ↓</a>
+<p id="packNext" hidden><a id="packJump" href="#factory">Если дело в упаковке, сравните два варианта до заказа ↓</a></p>
 </div></section></div>
-<aside><strong>Где взять замер?</strong> В «Аналитике» откройте «Отчёты» → <a href="https://seller.wildberries.ru/instructions/ru/ru/material/retentions-report" target="_blank" rel="noopener">«Отчёт по удержаниям»</a>. Берите все три размера из одной строки без округления. Сам штраф ищите в «Занижении габаритов».</aside>
+<aside><strong>Где взять замер?</strong> Аналитика → Отчёты → <a href="https://seller.wildberries.ru/instructions/ru/ru/material/retentions-report" target="_blank" rel="noopener">«Отчёт по удержаниям»</a>. Три размера без округления — из одной строки «Замеров склада». Штраф — «Габариты упаковки» → «Занижение габаритов».</aside>
 
 <div id="help">
 <details id="money" hidden><summary>Сверить сумму штрафа в рублях</summary>
@@ -180,9 +181,10 @@ footer p+p{margin-top:6px}
 
 <details id="factory"><summary>Запросить замеры у фабрики в Китае</summary>
 <div class="body">
+<p><strong>Как изменить упаковку до заказа?</strong> Попросите фабрику показать две упаковки одного товара с замерами трёх сторон. Проверьте защиту в обоих вариантах. Если упаковываете сами, сравните их у себя. До запуска партии согласуйте упаковку и сохраните фото образца с размерами.</p>
 <p>Попросите фото готовой упаковки до отгрузки. Для новой карточки WB округляйте каждую сторону вверх до целого сантиметра. Если на своём складе добавите пакет, вкладыш или защиту, повторите замер перед сдачей в WB.</p>
-<p>Измерьте по одной единице каждого варианта в окончательной упаковке, включая выступы. Если фабрика собирает набор для продажи, измерьте один целый набор в розничной упаковке. Размеры отдельного предмета или транспортного короба с несколькими наборами не подходят. Пакет не сжимайте. Укажите длину, ширину и высоту в сантиметрах. Пришлите фото каждой стороны, чтобы были видны ноль шкалы, дальний край упаковки и артикул. Спасибо!</p>
-<p class="cn" id="chinese" lang="zh-Hans">请每个款式各取一件已完成最终包装的商品，按包装最外侧的点测量长、宽、高，包括凸出的部分。如按套销售且由贵厂组套，请测量一整套商品的零售包装，不要测量单件或装有多套的运输外箱。请勿挤压包装袋。请用厘米记录尺寸，每个方向各拍一张照片，确保能看清尺子的零刻度、包装另一端对应的刻度和货号。谢谢！</p>
+<p>Измерьте по одной единице каждого варианта в окончательной упаковке, включая выступы. Если у одного артикула две упаковки, измерьте каждую и пометьте серии фото буквами A и B. Если фабрика собирает набор для продажи, измерьте один целый набор в розничной упаковке. Размеры отдельного предмета или транспортного короба с несколькими наборами не подходят. Пакет не сжимайте. Укажите длину, ширину и высоту в сантиметрах. Пришлите фото каждой стороны, чтобы были видны ноль шкалы, дальний край упаковки и артикул. Спасибо!</p>
+<p class="cn" id="chinese" lang="zh-Hans">请每个款式各取一件已完成最终包装的商品，按包装最外侧的点测量长、宽、高，包括凸出的部分。如果同一货号有两种包装方案，请分别测量并拍照，在每组照片上注明方案 A 或 B。如按套销售且由贵厂组套，请测量一整套商品的零售包装，不要测量单件或装有多套的运输外箱。请勿挤压包装袋。请用厘米记录尺寸，每个方向各拍一张照片，确保能看清尺子的零刻度、包装另一端对应的刻度和货号。谢谢！</p>
 <div class="copyline"><button id="copyCn">Скопировать на китайском</button><span id="copiedCn" role="status"></span></div>
 
 </div></details>
@@ -284,13 +286,26 @@ function render(){
   fields.forEach((el,i)=>el.setAttribute('aria-invalid',String(invalid[i])));
   $('problem').hidden=!bad;
   $('problem').textContent=bad?'Проверьте выделенные размеры. Нужны значения от 0,001 до 10 000 см, до трёх знаков после запятой.':'';
+  const gaps=fields.filter((el,i)=>!vals[i]||invalid[i]);
+  const gap=gaps.length===1?gaps[0]:null;
+  for(const el of fields){
+    if(el===gap)el.setAttribute('aria-describedby','emptyInfo');
+    else if(el.getAttribute('aria-describedby')==='emptyInfo')el.removeAttribute('aria-describedby');
+  }
   data=calc(vals);updateDraft();showMoney();
+  $('packNext').hidden=demo||!data||data.b<=data.a;
   collapse('money',!data||!data.k||demo);
   $('result').hidden=!data;$('empty').hidden=!!data;
   $('report').classList.toggle('pos',!!data?.k);
   if(!data){
     $('waiting').textContent=bad?'Проверьте размеры':filled?'Заполнено '+filled+' из 6 полей':'Введите шесть размеров';
-    $('emptyInfo').textContent=bad?'Если в карточке размеров нет, эта формула не подходит.':'Сравним объёмы и покажем расчётный коэффициент. Удержание зависит и от даты заказа.';
+    const info=$('emptyInfo');
+    if(gap){
+      const sideName=gap.labels[0].textContent.trim();
+      info.textContent=sideName+(fields.indexOf(gap)<3
+        ?' в карточке. Сверьте размер на дату заказа. Если тогда размеров не было, эта формула не подходит.'
+        :' по WB. Откройте «Отчёт по удержаниям» → «Замеры склада». Возьмите три размера из одной строки.');
+    }else info.textContent=bad?'Проверьте отмеченные поля. Не заменяйте неизвестные размеры нулём.':'Покажем коэффициент. Удержание зависит и от даты заказа.';
     return;
   }
   const {a,b,k,tiny}=data;
@@ -354,6 +369,15 @@ async function copyText(id,feedback){
   }
 }
 $('copy').onclick=()=>copyText('ask','copied');
+// Раскрываем блок при прямом входе и повторном нажатии, даже если якорь не изменился.
+function openFactory(){
+  if(location.hash==='#factory')$('factory').open=true;
+}
+$('packJump').addEventListener('click',e=>{
+  if(!e.defaultPrevented&&!e.button&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)$('factory').open=true;
+});
+window.addEventListener('hashchange',openFactory);
+openFactory();
 $('copyCn').onclick=()=>copyText('chinese','copiedCn');
 render();
 </script></body></html>
