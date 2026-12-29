@@ -12,14 +12,13 @@ if(location.protocol==='file:'){
     }
   }
 }
-const showComparison=()=>{
-  if(location.hash==='#compare'){
-    const panel=document.querySelector('#compare details');
-    if(panel)panel.open=true;
-  }
-};
-showComparison();
-window.addEventListener('hashchange',showComparison);
+function openBuyerQuestion(){
+  const panel=location.hash==='#compare'?document.querySelector('#compare details')
+    :location.hash==='#cargo-import'?id('cargo-import'):null;
+  if(panel)panel.open=true;
+}
+openBuyerQuestion();
+window.addEventListener('hashchange',openBuyerQuestion);
 if(live){
   // В открытой ленте t.me/s разделители меток иногда экранируются несколько раз.
   const query=location.search;

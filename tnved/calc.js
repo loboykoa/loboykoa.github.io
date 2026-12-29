@@ -76,8 +76,9 @@ const basicHint=hint?.textContent;
 function syncTaskHint(){
  if(!hint)return;
  hint.hidden=!!task.value.trim();
- const ids=(task.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!=='taskHint');
- if(!hint.hidden)ids.unshift('taskHint');
+ const ids=(task.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!=='taskHint'&&id!=='taskBasics');
+ const intro=hint.hidden?'taskBasics':'taskHint';
+ if($(intro))ids.splice(ids[0]==='changedOrder'?1:0,0,intro);
  task.setAttribute('aria-describedby',ids.join(' '));
  if(hint.hidden)return;
  // Не подменяем выбранный товар примером из рекламной ссылки.
