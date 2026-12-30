@@ -561,6 +561,19 @@ function syncPackageLink(){
      toWB.textContent='Габариты WB';
    }
  }
+ // На главной тот же переход есть среди инструментов и в ответе про коробки.
+ if(task)for(const a of document.querySelectorAll('#home-wb,details a[href$="/wb-gabarity/"]')){
+   if(keepWB===(a.target==='_blank'))continue;
+   const label=a.querySelector('strong')||a;
+   const suffix=' (в новой вкладке) ↗';
+   if(keepWB){
+     a.target='_blank';a.rel='noopener';
+     label.textContent+=suffix;
+   }else{
+     a.removeAttribute('target');a.removeAttribute('rel');
+     if(label.textContent.endsWith(suffix))label.textContent=label.textContent.slice(0,-suffix.length);
+   }
+ }
  // Переход к пояснению не должен закрывать расчёт.
  const cards=task?[cardLink]:[cardLink,...document.querySelectorAll('.samples a[href*="/tnved/"]')];
  for (const a of cards) {

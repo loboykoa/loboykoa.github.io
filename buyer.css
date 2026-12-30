@@ -158,3 +158,17 @@
  .ownerCases summary small{font-size:14px}
 }
 @media(max-width:360px){#author{grid-template-columns:65px minmax(0,1fr);column-gap:12px}}
+/* Поставки оборудования для производства */
+.portCopy p a{color:inherit;text-decoration-line:underline;text-decoration-color:#ffb079;text-underline-offset:.19em}
+.portCopy p a:hover,.portCopy p a:focus-visible{color:#ffd8bb}
+#management,#equipment{scroll-margin-top:32px}
+#equipment{position:relative;margin-top:clamp(24px,2.3vw,34px);padding:clamp(18px,1.8vw,27px);background:#f1f6f5;border-radius:12px;color:#12354a;outline-offset:4px}
+#equipment .eyebrow{color:#0d6358;font-size:12px;line-height:1.36;letter-spacing:1.3px}
+#equipment h3{margin:7px 0 10px;font-size:clamp(22px,1.9vw,28px);line-height:1.16;letter-spacing:-.025em}
+#equipment p{margin:8px 0 0;font-size:clamp(16px,1.16vw,18px);line-height:1.46;text-wrap:pretty;color:#334e5e}
+#equipment .textLink{display:inline-block;margin-top:14px;max-width:100%;line-height:1.4;color:#07584e;border-color:#79b2a9;text-wrap:balance}
+#equipment .textLink:focus-visible,.portCopy p a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(max-width:440px){
+ #equipment{padding:17px 16px}
+ #equipment .textLink{font-size:16px}
+}
