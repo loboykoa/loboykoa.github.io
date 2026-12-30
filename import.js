@@ -48,12 +48,63 @@ function boxAnchor(){
 }
 boxAnchor();
 window.addEventListener('hashchange',boxAnchor);
+// В заявке — лишь добровольная отметка выпуска. Не переносим текст адреса, UTM, поля и идентификаторы людей.
+function publicationHint(){
+ const p=new URLSearchParams(location.search.replace(/&(?:amp;)+(?=utm_)/g,'&'));
+ const one=k=>p.getAll(k).length===1?p.get(k):'';
+ const old=one('via');
+ const valid=v=>v==='wbmp189'||v==='wbmp189d'||/^p20\d{2}(0[1-9]|1[012])(0[1-9]|[12]\d|3[01])_\d\d[dw]$/.test(v);
+ if(p.has('via'))return valid(old)?old:'';
+ const kind=one('utm_content');
+ if(one('utm_campaign')!=='ved'||!['referral','social'].includes(one('utm_medium'))||
+    !one('utm_source')||!['duty','dimensions'].includes(kind))return '';
+ const key=one('utm_term');
+ if(!p.has('utm_term')&&one('utm_source')==='wildberries_chat_mp'&&one('utm_medium')==='referral')
+   return kind==='duty'?'wbmp189d':'wbmp189';
+ return valid(key+(kind==='duty'?'d':'w'))?key+(kind==='duty'?'d':'w'):'';
+}
+const issue=publicationHint();
+if(issue && location.pathname.startsWith('/tnved/')){
+ // Собираем заново только внутренние адреса заказа при изменении кода товара.
+ const promote=el=>{
+   if(!el||!el.matches('a[href]'))return;
+   const u=new URL(el.href,location.href);
+   if(u.origin!==location.origin||u.hash!=='#request'||u.pathname!=='/'||u.searchParams.has('via'))return;
+   u.searchParams.set('via',issue);
+   el.href=u.href;
+ };
+ document.querySelectorAll('a[href]').forEach(promote);
+ new MutationObserver(events=>{
+   for(const e of events){
+     if(e.type==='attributes'){promote(e.target);continue;}
+     for(const node of e.addedNodes){
+       if(node.nodeType!==1)continue;
+       promote(node);node.querySelectorAll('a[href]').forEach(promote);
+     }
+   }
+ }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['href']});
+}
 const form=id('reqForm'),msg=id('task');
 if(!form)return;
 const status=id('reqErr'),copyBtn=id('copyBtn');
 const initialLabel=copyBtn.textContent;
 // Помним только факт копирования. Не читаем буфер и не храним старую заявку.
 let hasCopy=false;
+const sourceOpt=document.createElement('input');
+sourceOpt.type='checkbox';
+sourceOpt.id='mentionSource';
+sourceOpt.autocomplete='off';
+if(issue){
+ const row=document.createElement('label'),caption=document.createElement('span');
+ row.className='choice';
+ caption.textContent='Добавить в копию строку «Код публикации '+issue+'». Это поможет понять, где вы нас нашли.';
+ row.append(sourceOpt,caption);
+ const consent=id('consent');
+ if(consent && consent.closest('label'))consent.closest('label').before(row);
+ sourceOpt.addEventListener('change',markEdited);
+}
+const optionalSource=()=>issue && sourceOpt.checked?'\nКод публикации '+issue:'';
+
 function markEdited(){
  if(!hasCopy){status.textContent='';return}
  copyBtn.textContent='1. Скопировать заново';
@@ -78,11 +129,12 @@ form.addEventListener('submit',async e=>{
  if(!form.reportValidity())return;
  const description=msg.value.trim();
  if(!description){msg.focus();status.textContent='Укажите товар и опишите задачу.';return}
+ const sourceSuffix=optionalSource();
  copyBtn.disabled=true;
  try{
-   await navigator.clipboard.writeText('Александр, здравствуйте!\n'+description);
+   await navigator.clipboard.writeText('Александр, здравствуйте!\n'+description+sourceSuffix);
    hasCopy=true;
-   if(msg.value.trim()!==description){markEdited();return}
+   if(msg.value.trim()!==description||sourceSuffix!==optionalSource()){markEdited();return}
    guardDraft(false);
    copyBtn.textContent=initialLabel;
    status.textContent='Текст скопирован. Откройте Telegram и вставьте его в чат с @loboyko_china.';
