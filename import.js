@@ -23,7 +23,10 @@ if(live){
   // В открытой ленте t.me/s разделители меток иногда экранируются несколько раз.
   const query=location.search;
   if (/(?:^\?|&)utm_source=telegram(?:&|$)/.test(query)) {
-    const fixed=query.replace(/&(?:amp;)+(?=utm_(?:medium|campaign|content|term)=)/g,'&');
+    // Если есть оба варианта метки, оставляем исходное имя и значение.
+    const plain=new URLSearchParams(query);
+    const fixed=query.replace(/&(?:amp;)+(utm_(?:medium|campaign|content|term))=([^&]*)/g,
+      (_,key,value)=>plain.has(key)?'':'&'+key+'='+value);
     if (fixed!==query) {
       try { history.replaceState(history.state,'',fixed+location.hash); }
       catch { /* Запрет на изменение адреса не мешает работе справочника. */ }
@@ -65,11 +68,16 @@ function publicationHint(){
 }
 const issue=publicationHint();
 if(issue && location.pathname.startsWith('/tnved/')){
- // Собираем заново только внутренние адреса заказа при изменении кода товара.
+ // Сохраняем выбранный вход и при уточнении товара в справочнике.
  const promote=el=>{
    if(!el||!el.matches('a[href]'))return;
    const u=new URL(el.href,location.href);
-   if(u.origin!==location.origin||u.hash!=='#request'||u.pathname!=='/'||u.searchParams.has('via'))return;
+   if(u.origin!==location.origin||u.searchParams.has('via'))return;
+   const order=u.pathname==='/'&&u.hash==='#request';
+   const guide=!u.search&&!u.hash&&[
+     '/tnved/','/tnved/4819100000/','/tnved/3923100000/','/tnved/8507600000/'
+   ].includes(u.pathname);
+   if(!order&&!guide)return;
    u.searchParams.set('via',issue);
    el.href=u.href;
  };
@@ -143,6 +151,9 @@ form.addEventListener('submit',async e=>{
    status.textContent=hasCopy
     ?'В буфере может остаться прежний текст. Скопируйте выделенное вручную и сверьте количество перед отправкой.'
     :'Скопируйте выделенный текст вручную и вставьте его в чат с @loboyko_china.';
+   if(issue && sourceOpt.checked){
+     status.textContent+=' Выделен только ваш текст. Если хотите, после вставки добавьте отдельной строкой «Код публикации '+issue+'».';
+   }
    msg.focus();msg.select();
    requestAnimationFrame(()=>{
     if(document.activeElement!==msg)return;
