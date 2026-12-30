@@ -3,7 +3,7 @@
 <title>Импорт из Китая под ключ — Александр Лобойко | Аутсорсинг ВЭД</title><meta name="description" content="Александр Лобойко. Аутсорсинг ВЭД от проверки фабрики до поставки с документами. Калькулятор таможенных платежей, проверка габаритов WB и вопросы фабрике на китайском.">
 <meta name="theme-color" content="#ffffff"><link rel="icon" type="image/svg+xml" href="img/mark.svg"><link rel="stylesheet" href="import.css?v=2912j">
 <link rel="stylesheet" href="port.css?v=2912n">
-<script src="factory.js?v=2912n" defer></script>
+<script src="factory.js?v=3012f" defer></script>
 <link rel="stylesheet" href="calculator-home.css?v=2912o">
 <link rel="stylesheet" href="buyer.css?v=2912q">
 <link rel="canonical" href="https://loboykoa.github.io/">
@@ -11,10 +11,10 @@
 <script>(()=>{const mark=e=>{if(e.target.id==='q')e.target.dataset.typed='1'};document.addEventListener('input',mark,true);document.addEventListener('DOMContentLoaded',()=>document.removeEventListener('input',mark,true),{once:true})})();</script>
 <meta property="og:url" content="https://loboykoa.github.io/"><meta property="og:locale" content="ru_RU"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://loboykoa.github.io/#person","name":"Александр Лобойко","url":"https://loboykoa.github.io/","image":"https://loboykoa.github.io/img/alexander.png","sameAs":["https://t.me/kitai_po_vzroslomu","https://t.me/loboyko_china"]},{"@type":"WebPage","url":"https://loboykoa.github.io/","headline":"Импорт из Китая под ключ — Александр Лобойко | Аутсорсинг ВЭД","inLanguage":"ru","dateModified":"2026-12-29","author":{"@id":"https://loboykoa.github.io/#person"}},{"@type":"Service","name":"Аутсорсинг ВЭД — поставки из Китая под ключ","provider":{"@id":"https://loboykoa.github.io/#person"},"url":"https://loboykoa.github.io/","areaServed":"Россия"}]}</script>
-<script src="import.js?v=2912i" defer></script>
+<script src="import.js?v=3012f" defer></script>
 <noscript><style>#bookWait{display:none!important}</style></noscript>
-<script src="buyer.js?v=3012c" defer></script>
-<script src="tnved/book.js" defer></script><script src="tnved/payments.js?v=2712a" defer></script><script src="tnved/calc.js?v=3012e" defer></script>
+<script src="buyer.js?v=3012f" defer></script>
+<script src="tnved/book.js" defer></script><script src="tnved/payments.js?v=2712a" defer></script><script src="tnved/calc.js?v=3012f" defer></script>
 </head>
 <body id="top" data-root="" data-preset="">
 <header class="wrap head"><a class="brand" href="./"><img alt="" width="46" height="46" src="img/mark.svg"><span>Китай по-взрослому<small>Александр Лобойко</small></span></a>
@@ -81,7 +81,11 @@
         <button type="button" aria-controls="againOrder" aria-pressed="false">Повторяю заказ</button>
       </div>
       <div class="routeAnswer" id="findFactory"><h3>Ищу фабрику</h3><p>Достаточно описания товара, количества и города. Подберу поставщиков, сравню условия на одну и ту же партию и уточню, как получить образец.</p><a class="textLink" data-topic="search" href="#request">Обсудить поиск и закупку <span aria-hidden="true">→</span></a></div>
-      <div class="routeAnswer" id="haveQuote"><h3>Есть предложение</h3><p>Можно работать с вашей фабрикой. Сверю, что входит в цену, как упакуют товар и когда его отдадут. Покажу, какие расходы до вашего склада ещё нужно учесть.</p><a class="textLink" data-topic="offer" href="#request">Обсудить закупку у моей фабрики <span aria-hidden="true">→</span></a></div>
+      <div class="routeAnswer" id="haveQuote" tabindex="-1" style="scroll-margin-top:9rem;outline-offset:6px;outline-color:#007675;border-radius:4px">
+        <h3>Есть предложение</h3>
+        <p>Сверю с вашей фабрикой состав заказа, упаковку и срок готовности партии.</p>
+        <p style="margin-top:.5em"><strong>Что вы хотите поручить мне?</strong> Если уже платили фабрике, уточните, за что — за образец, пробную или основную партию.</p>
+        <a class="textLink" data-topic="offer" href="#request">Обсудить закупку и ввоз <span aria-hidden="true">→</span></a></div>
       <div class="routeAnswer" id="againOrder"><h3>Повторяю заказ</h3><p>Укажите, что оставить по образцу и что изменить. Сверю с фабрикой количество по моделям, упаковку и готовность партии с учётом даты, к которой нужен товар.</p><a class="textLink" data-topic="again" href="#request">Обсудить повторную поставку <span aria-hidden="true">→</span></a></div>
     </div>
     <ol class="delivery" id="how" aria-label="Как я веду поставку">
@@ -222,6 +226,7 @@
 <details id="cargo-import"><summary>Как перейти с карго на белый импорт из Китая под ключ?</summary>
 <p>Начните с одного товара из следующей партии. До аванса укажите, из чего сделан товар, сколько штук нужно и в какой город их доставить. Если есть ссылка на товар, добавьте её. Если собираете набор из товаров разных фабрик, укажите, где его упакуют.</p>
 <p>Разберём, кто купит товар у фабрики, кто его ввезёт, что проверить до отгрузки и какие документы вы получите вместе с партией.</p>
+<p><a href="#haveQuote">Образец уже оплачен. Что уточнить перед заказом партии?</a></p>
 <p><a href="#request">Обсудить закупку целиком</a></p></details>
 <details>
 <summary>Образец коробки подошёл. Как проверить партию до отгрузки?</summary>
@@ -242,7 +247,7 @@
 <div id="contacts">
   <div class="eyebrow">Закупка и ввоз под ключ</div>
   <h2 id="orderHeading">Обсудим поставку?</h2>
-  <p id="taskBasics">Укажите товар, количество и город доставки. Если важен срок, добавьте дату получения.</p>
+  <p id="taskBasics">Укажите товар, город и количество по каждому варианту. Если разбивки ещё нет, достаточно общего количества. Добавьте срок, если он важен.</p>
   <p id="taskFactory">Я уточню, что проверить у фабрики до оплаты и как посчитать всю поставку до вашего склада.</p>
   <p class="altContact"><a href="https://t.me/loboyko_china" target="_blank" rel="noopener noreferrer">Личный чат ↗</a><a href="#phone" class="nophone-link">Заказать звонок ↓</a></p>
 </div>
@@ -250,7 +255,7 @@
 <label class="field requestLabel" for="task">Сообщение Александру</label>
 <p class="requestHint" id="taskHint">Можно начать без ссылки на фабрику и кода ТН ВЭД.</p>
 <p id="topicExample" class="requestHint" hidden></p>
-<textarea required id="task" class="ym-disable-keys" aria-describedby="taskHint taskFactory taskHelp topicExample" rows="4" style="field-sizing:content;min-height:calc(5.6em + 32px);max-height:calc(16.8em + 32px)" placeholder="Что купить, сколько и куда привезти"></textarea>
+<textarea required id="task" class="ym-disable-keys" aria-describedby="taskBasics taskHint taskFactory taskHelp topicExample" rows="4" style="field-sizing:content;min-height:calc(5.6em + 32px);max-height:calc(16.8em + 32px)" placeholder="Что купить, сколько и куда привезти"></textarea>
 <label class="choice"><input type="checkbox" required id="consent"><span>Согласен на обработку персональных данных по <a href="https://loboykoa.github.io/policy.html" target="_blank" rel="noopener">политике конфиденциальности</a></span></label>
 <p class="fine" id="taskHelp">Не указывайте личные данные и реквизиты. Скопируйте текст. Откройте чат в Telegram, вставьте сообщение и отправьте его сами.</p>
 <div class="requestActions">

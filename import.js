@@ -59,7 +59,20 @@ function markEdited(){
  copyBtn.textContent='1. Скопировать заново';
  status.textContent='Вы изменили заявку. Скопируйте её заново и замените прежний текст в Telegram.';
 }
-msg.addEventListener('input',markEdited);
+// Только после ручной правки. Текст не сохраняем и не передаём.
+function warnDraft(e){
+ e.preventDefault();
+ e.returnValue=true;
+}
+function guardDraft(on){
+ if(on)window.addEventListener('beforeunload',warnDraft);
+ else window.removeEventListener('beforeunload',warnDraft);
+}
+if(msg.value.trim())guardDraft(true);
+msg.addEventListener('input',()=>{
+ guardDraft(!!msg.value.trim());
+ markEdited();
+});
 form.addEventListener('submit',async e=>{
  e.preventDefault();
  if(!form.reportValidity())return;
@@ -70,6 +83,7 @@ form.addEventListener('submit',async e=>{
    await navigator.clipboard.writeText('Александр, здравствуйте!\n'+description);
    hasCopy=true;
    if(msg.value.trim()!==description){markEdited();return}
+   guardDraft(false);
    copyBtn.textContent=initialLabel;
    status.textContent='Текст скопирован. Откройте Telegram и вставьте его в чат с @loboyko_china.';
  }catch{

@@ -221,6 +221,8 @@ function syncTaskHint(){
  const ids=(task.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!=='taskHint'&&id!=='taskBasics');
  const intro=hint.hidden?'taskBasics':'taskHint';
  if($(intro))ids.splice(ids[0]==='changedOrder'?1:0,0,intro);
+ // В пустом сообщении без выбранного товара общая подсказка нужна ещё до ввода.
+ if(!hint.hidden&&!current&&lines.length===1&&!repeatOrder&&$('taskBasics'))ids.splice(ids.indexOf('taskHint'),0,'taskBasics');
  task.setAttribute('aria-describedby',ids.join(' '));
  if(hint.hidden)return;
  // Не подменяем выбранный товар примером из рекламной ссылки.
@@ -401,6 +403,7 @@ const blank=()=>({code:'',q:'',money:'',qty:'',vat:'22',excise:'no',amount:''});
 const lines=[blank()];
 let active=0;
 // Сравниваем только состав заявки в текущей вкладке. Ручное описание остаётся у читателя.
+let editedDraft=!!task?.value.trim();
 let draftItems=null;
 const changedOrder=document.createElement('p');
 if(task){
@@ -413,6 +416,8 @@ if(task){
   if(!task.value.trim())draftItems=null;
   else if(draftItems===null)draftItems=itemKey();
   checkDraft();
+  const filled=!!task.value.trim();
+  if(editedDraft!==filled){editedDraft=filled;syncPackageLink()}
  });
 }
 function itemKey(){
@@ -525,13 +530,13 @@ function renderDeclaration(rows){
 }
 function syncPackageLink(){
  const link=document.querySelector('.fromCalc a[href$="/wb-gabarity/"]');
- if(!link)return;
+ if(!link&&!task)return;
  const d=lines[active];
- const keep=lines.length>1 || !!(d.q.trim() && (!d.code || d.code!==preset)) ||
+ const keep=task?editedDraft:lines.length>1 || !!(d.q.trim() && (!d.code || d.code!==preset)) ||
    [d.money,d.qty,d.amount].some(v=>v.trim()) || d.vat!=='22' ||
    d.excise==='yes' || $('feeMode').value!=='normal';
  // Переход к пояснению не должен закрывать расчёт.
- const cards=[cardLink,...document.querySelectorAll('.samples a[href*="/tnved/"]')];
+ const cards=task?[cardLink]:[cardLink,...document.querySelectorAll('.samples a[href*="/tnved/"]')];
  for (const a of cards) {
    if(!a||a.hidden||!a.hasAttribute('href'))continue;
    const label=a.textContent.replace(/(?: \(в новой вкладке\))?(?: ↗)?$/,'');
@@ -540,7 +545,7 @@ function syncPackageLink(){
    if(keep){a.target='_blank';a.rel='noopener'}
    else {a.removeAttribute('target');a.removeAttribute('rel')}
  }
- if(keep===(link.target==='_blank'))return;
+ if(!link||keep===(link.target==='_blank'))return;
  if(keep){
    link.target='_blank';link.rel='noopener';
    link.textContent='Сравнить габариты с замером склада WB (в новой вкладке) ↗';
