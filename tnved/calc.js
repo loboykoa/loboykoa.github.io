@@ -150,6 +150,44 @@ chooseHelp.className='contextHelp';
 chooseHelp.hidden=true;
 chooseHelp.setAttribute('role','status');
 list.before(chooseHelp);
+// Если по названию нет вариантов, сообщение и выход к закупке находятся вне списка.
+const emptyNote=document.createElement('div'),emptyNext=document.createElement('div');
+const noChoiceLink=document.createElement('a');
+emptyNote.id='noChoiceStatus';
+emptyNote.style.cssText='font-size:15px;line-height:1.35';
+emptyNote.setAttribute('role','status');
+emptyNote.setAttribute('aria-atomic','true');
+emptyNext.hidden=true;
+emptyNext.className='contextHelp';
+emptyNext.style.marginTop='0';
+noChoiceLink.id='noChoiceLink';
+noChoiceLink.className='textLink';
+noChoiceLink.style.cssText='display:inline-flex;align-items:center;min-height:44px';
+noChoiceLink.setAttribute('href',task?'#request':root+directoryIndex+'#request');
+noChoiceLink.textContent='Описать закупку без кода';
+emptyNext.append(noChoiceLink);
+if(!task){
+ noChoiceLink.target='_blank';
+ noChoiceLink.rel='noopener';
+ noChoiceLink.textContent+=' ↗';
+ const note=document.createElement('span');
+ note.id='noChoiceHint';
+ note.textContent='В новой вкладке откроется пустая форма.';
+ noChoiceLink.setAttribute('aria-describedby',note.id);
+ emptyNext.append(document.createElement('br'),note);
+}
+list.before(emptyNote,emptyNext);
+let noHit='';
+function advise(text=''){
+ noHit=text;
+ // Не повторять одно и то же сообщение при вводе каждой буквы.
+ queueMicrotask(()=>{
+  if(noHit!==text||emptyNote.textContent===text)return;
+  emptyNote.textContent=text;
+  emptyNote.style.paddingTop=text?'12px':'';
+  emptyNext.hidden=!text;
+ });
+}
 function showModelHelp(show){
  modelHelp.hidden=!show;
  const ids=(search.getAttribute('aria-describedby')||'').split(/\s+/).filter(v=>v&&v!==modelHelp.id);
@@ -324,7 +362,7 @@ function bagMatches(input){
 }
 const title=r=>specials[r[0]]?.[0]||bagName(r[0])||r[1]||'Товарная позиция';
 function clearList(){list.replaceChildren();list.hidden=true;search.setAttribute('aria-expanded','false');search.removeAttribute('aria-activedescendant');picked=-1;options=[]}
-function reset(){current=null;syncProductDetails();$('cid').textContent='Предварительный расчёт';$('rtitle').textContent='Выберите товар в списке';$('rinfo').textContent='Для точной классификации проверьте материал, назначение и комплектность. Десятизначный код можно ввести с пробелами.';$('rate').textContent='—';$('total').textContent='—';$('unit').textContent='';$('warn').textContent='';$('sources').hidden=true;$('math').textContent='';$('rateFlag').textContent='';cardLink.hidden=true;cardLink.removeAttribute('href');$('doc').removeAttribute('href')}
+function reset(){advise();current=null;syncProductDetails();$('cid').textContent='Предварительный расчёт';$('rtitle').textContent='Выберите товар в списке';$('rinfo').textContent='Для точной классификации проверьте материал, назначение и комплектность. Десятизначный код можно ввести с пробелами.';$('rate').textContent='—';$('total').textContent='—';$('unit').textContent='';$('warn').textContent='';$('sources').hidden=true;$('math').textContent='';$('rateFlag').textContent='';cardLink.hidden=true;cardLink.removeAttribute('href');$('doc').removeAttribute('href')}
 function fill(r,restoring=false){
  reset();clearList();current=r;syncProductDetails();
  if(!restoring)onProduct(r[0]);
@@ -556,6 +594,13 @@ function find(){
  else if(!num&&input.length>=2)found=records.filter(d=>keys.every(k=>d.own.includes(k)||d.main.includes(k)||d.group.includes(k))).sort((a,b)=>{const value=d=>keys.reduce((p,k)=>p+(d.own.includes(k)?12:d.main.includes(k)?3:0),0)+(specials[d.r[0]]?1:0);return value(b)-value(a)});
  if(!num&&input.length<2)return;
  if(input==='набор ручных инструментов')found=found.filter(d=>keys.every(k=>d.own.includes(k)));
+ if(!found.length&&!num&&!bags&&modelHelp.hidden){
+  $('rtitle').textContent='Код не выбран';
+  advise(input.includes('органайзер')
+   ?'Совпадений нет. Уточните материал органайзера и что в нём будут хранить.'
+   :'Совпадений нет. Попробуйте другое название. Для подбора кода укажите материал и назначение товара.');
+  return;
+ }
  options=found.slice(0,18).map(d=>d.r);list.hidden=false;search.setAttribute('aria-expanded','true');
  if(!options.length){const p=document.createElement('p');p.textContent=num?'Такого кода в срезе нет. Проверьте цифры или введите первые четыре.':bags?'В подборке точного совпадения нет. Уточните описание или введите проверенный код.':'Ничего не найдено. Попробуйте материал, назначение или код.';list.append(p);return}
  options.forEach((r,i)=>{const b=document.createElement('button');b.type='button';b.id='choice'+i;b.tabIndex=-1;b.setAttribute('role','option');const c=document.createElement('b'),n=document.createElement('span'),sub=document.createElement('small');c.textContent=codeText(r[0]);n.textContent=title(r);sub.textContent=bagContexts[r[0]]?'Сверьте описание в группе 42 ЕЭК, стр. '+r[3]:(book.parents[r[0].slice(0,4)]||book.groups[r[0].slice(0,2)][1]).slice(0,110);n.append(sub);b.append(c,n);b.onclick=()=>fill(r);list.append(b)});
@@ -564,6 +609,7 @@ function find(){
 if(!book){reset();$('warn').textContent='Не удалось загрузить справочник. Откройте страницу из полной папки сайта.';search.disabled=true;return}
 function requestPick(){
  if(list.hidden&&search.value.trim())find();
+ if(noHit){search.focus({preventScroll:true});search.scrollIntoView({block:'center'});return}
  const input=searchTerms(search.value),bags=bagMatches(input);
  const note=bags?bagHelp(input,bags):/(^| )набор(ы|а|ов)?( |$)/.test(normalize(search.value))
   ?'Код не выбран. Сверьте состав набора и упаковку для продажи с описанием позиции. Если подходящего варианта нет, уточните запрос.'
