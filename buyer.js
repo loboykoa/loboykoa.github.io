@@ -72,7 +72,14 @@
  task.addEventListener('input',()=>{
    if(!sample.hidden){sample.hidden=true;sample.textContent='';$('reqForm').classList.remove('topicSelected')}
  });
- if(entrance&&location.hash==='#request'&&!query.has('code'))contextual(entrance);
+ if(entrance&&location.hash==='#request'&&!query.has('code')){
+   contextual(entrance);
+   // При первом открытии из WB покажем форму, пока загружается справочник.
+   const direct=performance.getEntriesByType('navigation')[0]?.type==='navigate';
+   if(direct&&scrollY===0&&document.activeElement===document.body){
+     $('request')?.scrollIntoView({block:'start',behavior:'instant'});
+   }
+ }
  const timeline=$('how');
  if(timeline && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion:reduce)').matches){
    // При чтении с телефона последний номер может появиться на экране позже первых.
