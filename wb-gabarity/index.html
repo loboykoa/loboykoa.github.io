@@ -376,6 +376,16 @@ header>a:last-child{font-size:12px;max-width:86px}
 </footer>
 <script>
 'use strict';
+// Учитываем только второй шаг из конкретного материала. Ввод остаётся на странице.
+(function wbNextStep(){
+ const params = new URLSearchParams(location.search.replace(/&(?:amp;)+(?=utm_)/g,'&'));
+ const match={utm_source:'wildberries_chat_mp',utm_medium:'referral',utm_campaign:'ved',utm_content:'dimensions'};
+ if (!Object.entries(match).every(([k,v])=>params.getAll(k).length===1 && params.get(k)===v)) return;
+ const toForm=document.querySelector('#supply a[href*="entry=wb"]');
+ const toDuty=document.querySelector('.checkDuty a');
+ if(toForm) toForm.href='https://loboykoa.github.io/?entry=wb&via=wbmp189#request';
+ if(toDuty) toDuty.setAttribute('href','../tnved/?via=wbmp189');
+})();
 const $ = id=>document.getElementById(id);
 const fields = Array.from({length:6},(_,i)=>$('d'+i));
 // Схема показывает направление замера, не копирует значения из полей.
@@ -426,7 +436,7 @@ function deltaText(a,b){
 }
 function collapse(id,hide){const el=$(id);if(hide)el.open=false;el.hidden=hide}
 function syncDutyLink(){
-  const link=document.querySelector('.checkDuty a[href$="/tnved/"]');
+  const link=document.querySelector('.checkDuty a');
   if(!link)return;
   const dims=demo?saved:fields.map(el=>el.value);
   const keep=dims.some(v=>v.trim()) || $('why').selectedIndex>0 ||
