@@ -1,11 +1,99 @@
 'use strict';
-(()=>{
+(function startCalculator(keepDraft=false){
 const $=s=>document.getElementById(s);
-$('bookWait')?.remove();
 const search=$('q'), list=$('matches'), money=$('price'), qty=$('qty'), form=$('duty');
 const book=window.BOOK, root=document.body.dataset.root||'';
 const directoryIndex=location.protocol==='file:'?'index.html':'';
 const task=$('task'),transfer=$('transfer');
+if(!book&&$('bookWait')&&document.currentScript){
+ const src=new URL('book.js',document.currentScript.src).href;
+ const note=$('bookWait'),message=document.createElement('span');
+ const other=task&&new URLSearchParams(location.search).has('code')?document.createElement('p'):null;
+ const controls=[...form.querySelectorAll('button:enabled')],retry=[];
+ const links=task?[...document.querySelectorAll('a[href="#request"]')]:[];
+ const label=transfer.textContent,plain=document.createElement('a');
+ const mark=()=>{search.dataset.typed='1'};
+ const stop=e=>e.preventDefault();
+ let busy=false,manual=!!task?.value;
+ const edited=()=>{manual=true};
+ const noCode=new URL(root+directoryIndex+'#request',location.href);
+ if(task){
+  const here=new URL(location.href);
+  here.searchParams.delete('code');
+  noCode.href=here.href;
+  noCode.hash='request';
+ }
+ function describe(e){
+  if(e.currentTarget.target==='_blank'||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  manual=true;
+  // Убираем прежний код при явном переходе. Обычная ссылка сохраняет подсказку выбранной задачи.
+  if(location.search!==noCode.search){
+   try{history.replaceState(history.state,'',noCode.pathname+noCode.search+location.hash)}
+   catch{e.preventDefault();$('request').scrollIntoView({block:'start'})}
+  }
+ }
+ function button(target){
+  const b=document.createElement('button');
+  b.type='button';
+  b.className='rowLink';
+  b.style.minHeight='44px';
+  b.textContent='Повторить загрузку';
+  b.addEventListener('click',()=>loadBook(b,target));
+  retry.push(b);
+  return b;
+ }
+ function pending(active){
+  busy=active;
+  for(const b of retry){
+   b.setAttribute('aria-disabled',String(active));
+   b.textContent=active?'Загружаем…':'Повторить загрузку';
+  }
+ }
+ function loadBook(button,target){
+  if(busy)return;
+  pending(true);
+  const s=document.createElement('script');
+  s.src=src;
+  s.onload=s.onerror=()=>{
+   s.remove();
+   if(!window.BOOK){
+    message.textContent='Справочник снова не загрузился. Попробуйте позже или опишите закупку без кода.';
+    if(other)other.firstChild.textContent='Повторная загрузка не удалась. Опишите партию вручную или попробуйте позже. ';
+    pending(false);
+    return;
+   }
+   if(document.activeElement===button)target.focus({preventScroll:true});
+   controls.forEach(b=>b.disabled=false);
+   form.removeEventListener('submit',stop);
+   search.removeEventListener('input',mark);
+   task?.removeEventListener('input',edited);
+   for(const a of links){a.setAttribute('href','#request');a.removeEventListener('click',describe)}
+   transfer.textContent=label;
+   other?.remove();
+   startCalculator(manual);
+  };
+  document.head.append(s);
+ }
+ form.addEventListener('submit',stop);
+ controls.forEach(b=>b.disabled=true);
+ search.addEventListener('input',mark);
+ task?.addEventListener('input',edited);
+ transfer.textContent=plain.textContent='Описать закупку без кода';
+ plain.className='textLink';
+ plain.style.cssText='display:inline-flex;align-items:center;min-height:44px;max-width:100%;';
+ plain.href=noCode.href;
+ if(task)for(const a of [...links,plain]){a.href=noCode.href;a.addEventListener('click',describe)}
+ message.textContent='Справочник не загрузился. Расчёт пока недоступен.';
+ note.replaceChildren(message,document.createElement('br'),button(search),' ',plain);
+ if(other){
+  other.className='contextHelp';
+  other.setAttribute('role','status');
+  other.append('Справочник не загрузился. Товар по коду не добавлен. Опишите партию вручную или повторите загрузку. ',button(task));
+  task.before(other);
+ }
+ return;
+}
+$('bookWait')?.remove();
 // Встроенная форма получает строки напрямую. Из справочника в адрес уходит только один код.
 // После примеров посетитель может продолжить с выбранным товаром или начать без кода.
 const purchase=task?null:document.querySelector('section.mini > a.btn[href$="#request"]');
@@ -549,7 +637,7 @@ for(const link of requestLinks)link.addEventListener('click',event=>{
  });
 });
 if(task){
- if(current&&location.hash==='#request')prefill();
+ if(current&&!keepDraft&&location.hash==='#request')prefill();
  syncTaskHint();
 }
 if(transfer&&!task){
