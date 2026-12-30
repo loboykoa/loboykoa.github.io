@@ -215,7 +215,39 @@ const requestLinks=task?[...document.querySelectorAll('a[href="#request"]')]:[];
 const hint=$('taskHint');
 const repeatOrder=task&&new URLSearchParams(location.search).get('utm_content')==='plan_fact';
 const basicHint=hint?.textContent;
+const originalOrderLabel=transfer?.textContent;
+const manualOrderLabel=noChoiceLink.textContent;
+const hasOrderItems=()=>lines.length>1&&lines.some(d=>d.code);
+function describeOrderLink(){
+ if(!task||!transfer)return;
+ const multi=lines.length>1, filled=!!task.value.trim();
+ let label=originalOrderLabel, manual=manualOrderLabel, text='';
+ if(multi){
+  label=filled?'Сверить состав заявки ↘':'Обсудить закупку партии ↘';
+  if(filled){
+   manual='Вернуться к описанию закупки';
+   text='В форме уже есть текст. Сверьте количества и допишите недостающие товары вручную.';
+  }else if(!hasOrderItems()){
+   text='Коды не выбраны. В пустой форме перечислите товары и количество каждого.';
+  }else{
+   manual='Заполнить форму без переноса списка';
+   text=lines.some(d=>!d.code)
+    ?'Откройте форму в этой вкладке. Вместо слова «уточнить» впишите название каждого товара без кода.'
+    :'Чтобы перенести все товары, откройте заявку в этой вкладке.';
+  }
+ }else if(current&&cameWithCode){
+  text='В новой вкладке откроется только выбранный товар. Количество укажите заново.';
+ }
+ if(localFallback)text=('В адресе мог остаться прежний код. Сверьтесь с расчётом. '+text).trim();
+ if(transfer.textContent!==label)transfer.textContent=label;
+ if(noChoiceLink.textContent!==manual)noChoiceLink.textContent=manual;
+ if(transferHint.textContent!==text)transferHint.textContent=text;
+ transferHint.hidden=!text;
+ if(text)transfer.setAttribute('aria-describedby',transferHint.id);
+ else transfer.removeAttribute('aria-describedby');
+}
 function syncTaskHint(){
+ describeOrderLink();
  if(!hint)return;
  hint.hidden=!!task.value.trim();
  const ids=(task.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!=='taskHint'&&id!=='taskBasics');
@@ -236,7 +268,6 @@ function syncTaskHint(){
 if(task)task.addEventListener('input',syncTaskHint);
 
 function syncCodeAddress(){
- if(task)syncTaskHint();
  syncPending=false;
  const single=lines.length===1;
  const code=single&&current?current[0]:'';
@@ -253,15 +284,7 @@ function syncCodeAddress(){
  // Если браузер не дал заменить адрес, новая вкладка всё равно получает актуальную ссылку.
  url.hash='request';
  for(const link of requestLinks)link.setAttribute('href',localFallback?url.href:'#request');
- transferHint.hidden=single&&(!current||!cameWithCode);
- if(transferHint.hidden){
-  transfer.removeAttribute('aria-describedby');
- }else{
-  transferHint.textContent=single
-   ?'В новой вкладке откроется только выбранный товар. Количество укажите заново.'
-   :'Чтобы перенести все товары, откройте заявку в этой вкладке.';
-  transfer.setAttribute('aria-describedby',transferHint.id);
- }
+ if(task)syncTaskHint();
 }
 // Несколько строк можно перенести целиком только на главной, где форма на той же странице.
 const menuOrder=task?null:document.querySelector('#mobileLinks a[href*="#request"]');
@@ -699,7 +722,8 @@ if(search.value||search.dataset.typed){find();if(!current&&document.activeElemen
 function prefill(){
  if(!task)return;
  if(task.value.trim()){checkDraft();return}
- if(!current)return;
+ // В смешанном списке переносим выбранные позиции независимо от активной строки.
+ if(!current&&!hasOrderItems())return;
  draftItems=itemKey();
  checkDraft();
  if(lines.length>1){
