@@ -379,12 +379,17 @@ header>a:last-child{font-size:12px;max-width:86px}
 // Учитываем только второй шаг из конкретного материала. Ввод остаётся на странице.
 (function wbNextStep(){
  const params = new URLSearchParams(location.search.replace(/&(?:amp;)+(?=utm_)/g,'&'));
- const match={utm_source:'wildberries_chat_mp',utm_medium:'referral',utm_campaign:'ved',utm_content:'dimensions'};
- if (!Object.entries(match).every(([k,v])=>params.getAll(k).length===1 && params.get(k)===v)) return;
+ const one=k=>params.getAll(k).length===1?params.get(k):'';
+ if(one('utm_content')!=='dimensions'||one('utm_campaign')!=='ved'||!one('utm_source')||
+    !['referral','social'].includes(one('utm_medium')))return;
+ const key=one('utm_term');
+ const tag=!params.has('utm_term')&&one('utm_source')==='wildberries_chat_mp'&&one('utm_medium')==='referral'
+    ?'wbmp189':/^p20\d{2}(0[1-9]|1[012])(0[1-9]|[12]\d|3[01])_\d\d$/.test(key)?key+'w':'';
+ if(!tag)return;
  const toForm=document.querySelector('#supply a[href*="entry=wb"]');
  const toDuty=document.querySelector('.checkDuty a');
- if(toForm) toForm.href='https://loboykoa.github.io/?entry=wb&via=wbmp189#request';
- if(toDuty) toDuty.setAttribute('href','../tnved/?via=wbmp189');
+ if(toForm) toForm.href='https://loboykoa.github.io/?entry=wb&via='+tag+'#request';
+ if(toDuty) toDuty.setAttribute('href','../tnved/?via='+tag);
 })();
 const $ = id=>document.getElementById(id);
 const fields = Array.from({length:6},(_,i)=>$('d'+i));
