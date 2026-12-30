@@ -532,9 +532,22 @@ function syncPackageLink(){
  const link=document.querySelector('.fromCalc a[href$="/wb-gabarity/"]');
  if(!link&&!task)return;
  const d=lines[active];
- const keep=task?editedDraft:lines.length>1 || !!(d.q.trim() && (!d.code || d.code!==preset)) ||
+ const changedCalc=lines.length>1 || !!(d.q.trim() && (!d.code || d.code!==preset)) ||
    [d.money,d.qty,d.amount].some(v=>v.trim()) || d.vat!=='22' ||
    d.excise==='yes' || $('feeMode').value!=='normal';
+ const keep=task?editedDraft:changedCalc;
+ // В меню сохраним текущий расчёт или отредактированное описание закупки.
+ const toWB=document.querySelector('#mobileLinks a[href$="wb-gabarity/"]');
+ const keepWB=changedCalc||editedDraft;
+ if(toWB&&keepWB!==(toWB.target==='_blank')){
+   if(keepWB){
+     toWB.target='_blank';toWB.rel='noopener';
+     toWB.textContent='Габариты WB (в новой вкладке) ↗';
+   }else{
+     toWB.removeAttribute('target');toWB.removeAttribute('rel');
+     toWB.textContent='Габариты WB';
+   }
+ }
  // Переход к пояснению не должен закрывать расчёт.
  const cards=task?[cardLink]:[cardLink,...document.querySelectorAll('.samples a[href*="/tnved/"]')];
  for (const a of cards) {

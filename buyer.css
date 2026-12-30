@@ -132,3 +132,29 @@
 @media(max-width:800px){.dutyHome .toolIntro h1{font-size:clamp(25px,5.2vw,32px)}.tool .transferGroup .noteLink{margin-top:8px}.tool .priceNext{font-size:15px}}
 @media(max-width:510px){.dutyHome .toolIntro h1{font-size:clamp(24px,6.5vw,29px)}}
 @media(max-width:359px){.dutyHome .toolIntro h1{font-size:23px}}
+
+/* Опыт Александра. Оба рассказа доступны и без скриптов. */
+#author{scroll-margin-top:32px;grid-template-columns:clamp(110px,10vw,146px) minmax(0,1fr);gap:20px 24px}
+#author h2{margin-top:7px}
+#author .ownerBio p{margin:12px 0 0}
+.ownerCases{grid-column:1/-1;border-top:1px solid #c3d2d4;min-width:0}
+.ownerCases details{border-bottom:1px solid #c3d2d4}
+.ownerCases summary{display:flex;align-items:center;justify-content:space-between;gap:15px;cursor:pointer;list-style:none;padding:15px 0;color:#12354a;font-size:clamp(17px,1.28vw,19px);font-weight:700;line-height:1.25;letter-spacing:-.015em;text-wrap:pretty}
+.ownerCases summary::-webkit-details-marker{display:none}
+.ownerCases summary::after{content:"";flex:none;box-sizing:border-box;width:10px;height:10px;border:solid #ae361c;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-5px 6px 0 0}
+.ownerCases details[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.ownerCases summary small{display:block;font-weight:450;font-size:15px;line-height:1.35;color:#435f70;letter-spacing:0;margin-top:4px}
+.ownerCases summary:hover,.ownerCases details[open] summary{color:#a3301b}
+.ownerCases summary:focus-visible,.ownerCases a:focus-visible{outline:3px solid #14645a;outline-offset:3px}
+#author .ownerCases p{font-size:16px;margin:0 0 10px}
+.ownerCases .authorLink{display:inline-block;padding:5px 0 16px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1100px){#author{grid-template-columns:90px minmax(0,1fr);gap:16px}}
+@media(max-width:900px){#author{grid-template-columns:112px minmax(0,1fr)}}
+@media(max-width:740px){
+ #author{grid-template-columns:80px minmax(0,1fr);gap:9px 14px}
+ #author h2{margin:0}
+ #author .ownerBio p{margin:4px 0 6px}
+ .ownerCases summary{font-size:16px;padding:13px 0}
+ .ownerCases summary small{font-size:14px}
+}
+@media(max-width:360px){#author{grid-template-columns:65px minmax(0,1fr);column-gap:12px}}
