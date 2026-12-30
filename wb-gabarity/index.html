@@ -249,7 +249,7 @@ header>a:last-child{font-size:12px;max-width:86px}
 <p id="problem" role="status" hidden><span id="sideNames"></span> <span id="sideFormat">Введите число от 0,001 до 10000 без пробелов и «см», например 5,5. До трёх знаков после запятой.</span></p>
 <p id="exampleNote" hidden>Учебный пример. Добавили по 1 см к длине, ширине и высоте.</p>
 <div class="row"><button id="demo" class="link" aria-pressed="false">Показать пример</button><a href="#report" aria-label="К итогу сверки габаритов" class="resultNav" id="resultNav" hidden>К итогу ↓</a><button id="clear" class="link">Очистить</button></div>
-<p hidden class="autoCalc" id="autoCalc"><span id="allSizes">После шестого размера появится расчёт.</span><span id="noWarehouse" hidden>Нет замера WB? Оставьте поля склада пустыми. <a id="factoryBefore" href="#factory">Что спросить у фабрики до закупки</a></span></p>
+<p hidden class="autoCalc" id="autoCalc"><span id="allSizes"><span id="wbSource">Во второй ряд введите замеры WB из одной строки отчёта. Если есть только фото от фабрики, оставьте этот ряд пустым.</span> После шестого размера появится расчёт.</span><span id="noWarehouse" hidden>Нет замера WB? Оставьте поля склада пустыми. <a id="factoryBefore" href="#factory">Что спросить у фабрики до закупки</a></span></p>
 </section>
 <section id="report" tabindex="-1" aria-label="Предварительный расчёт" aria-live="polite" aria-atomic="true">
 <div id="empty">
@@ -528,8 +528,9 @@ function render(){
   const onlyCard=!bad&&filled===3&&vals.slice(3).every(v=>!v);
   $('noWarehouse').hidden=!onlyCard;
   $('allSizes').hidden=onlyCard;
+  const reportHint=onlyCard?'noWarehouse':!bad&&filled<5?'wbSource':'';
   for(const el of fields){
-    const help=[el.getAttribute('aria-invalid')==='true'?'sideFormat':'',el===gap?'emptyInfo':'',onlyCard&&fields.indexOf(el)>=3?'noWarehouse':''].filter(Boolean).join(' ');
+    const help=[el.getAttribute('aria-invalid')==='true'?'sideFormat':'',el===gap?'emptyInfo':'',fields.indexOf(el)>=3?reportHint:''].filter(Boolean).join(' ');
     if(help)el.setAttribute('aria-describedby',help);
     else el.removeAttribute('aria-describedby');
   }
