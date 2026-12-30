@@ -263,6 +263,18 @@ function syncCodeAddress(){
   transfer.setAttribute('aria-describedby',transferHint.id);
  }
 }
+// Несколько строк можно перенести целиком только на главной, где форма на той же странице.
+const menuOrder=task?null:document.querySelector('#mobileLinks a[href*="#request"]');
+const transferLabel=transfer?.textContent,menuLabel=menuOrder?.textContent;
+function keepOrderLines(keep){
+ for(const a of [transfer,purchase,menuOrder]){
+  if(!a||keep===(a.target==='_blank'))continue;
+  if(keep){a.target='_blank';a.rel='noopener'}
+  else{a.removeAttribute('target');a.removeAttribute('rel')}
+  if(a===transfer)a.textContent=keep?'Обсудить закупку (новая вкладка) ↗':transferLabel;
+  if(a===menuOrder)a.textContent=keep?'Пустая форма закупки (новая вкладка) ↗':menuLabel;
+ }
+}
 function syncTransfer(){
  if(!transfer)return;
  if((task||directoryNotice)&&!syncPending){syncPending=true;queueMicrotask(syncCodeAddress)}
@@ -271,19 +283,20 @@ function syncTransfer(){
  const param=current?'?code='+current[0]:'';
  transfer.href=root+directoryIndex+param+'#request';
  const single=lines.length===1;
+ keepOrderLines(!single);
  transferHint.hidden=single&&(!current||!parse(qty.value,true));
  if(!transferHint.hidden){
   transferHint.textContent=single
    ?'В форму перейдут название и код товара. Укажите количество заново.'
    :current
-   ?'В форме будут название и код товара '+(active+1)+'. Добавьте остальные товары и укажите количество каждого.'
-   :'Код не выбран. В заявке перечислите все товары и укажите количество по каждой позиции.';
+   ?'Расчёт останется здесь. В форму перейдут название и код товара '+(active+1)+'. Допишите остальные товары и количество каждого.'
+   :'Расчёт останется здесь. Форма откроется пустой. Перечислите товары и укажите количество каждого.';
  }
  if(purchase){
    const code=single&&current?current[0]:'';
    const empty=root+directoryIndex+'#request';
    purchase.href=code?transfer.href:empty;
-   purchase.textContent=code?'Обсудить этот товар ↗':purchaseLabel;
+   purchase.textContent=!single?'Описать закупку (новая вкладка) ↗':code?'Обсудить этот товар ↗':purchaseLabel;
    newOrder.hidden=!code;
    purchaseNote.hidden=single&&!code;
    if(code){
@@ -291,7 +304,7 @@ function syncTransfer(){
      const label=name.length>90?name.slice(0,87).trimEnd()+'…':name;
      purchaseNote.textContent='В форму перейдут «'+label+'» и код '+codeText(code).replace(/ /g,'\u00a0')+'.'+
        (parse(qty.value,true)?' Количество укажите заново.':'');
-   }else purchaseNote.textContent=single?'':'Форма откроется пустой. Перечислите все товары и укажите количество каждого.';
+   }else purchaseNote.textContent=single?'':'Расчёт останется здесь. В пустой форме перечислите товары и укажите количество каждого.';
    const ids=[$('returnCheck'),purchaseNote].filter(n=>n&&!n.hidden).map(n=>n.id);
    if(ids.length)purchase.setAttribute('aria-describedby',ids.join(' '));
    else purchase.removeAttribute('aria-describedby');
