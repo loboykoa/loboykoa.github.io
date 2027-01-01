@@ -73,6 +73,11 @@
    sample.hidden=!sample.textContent;
    $('reqForm').classList.toggle('topicSelected',!sample.hidden);
  };
+ const scenario=query.get('scenario');
+ if(location.hash==='#request'&&!query.has('code')&&!entrance&&['equipment','pack','date','offer','search'].includes(scenario)){
+   contextual(scenario);
+   if(document.referrer.startsWith(location.origin+'/'))signal('ved_request_'+scenario);
+ }
  const factory=document.querySelector('.factoryNext');
  function updatePrompt(){
    const tab=document.querySelector('.factoryChoices button[aria-selected="true"]');
