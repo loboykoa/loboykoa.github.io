@@ -59,21 +59,41 @@
  }
  const list=id('takeC');
  if(list){
-   const rows=all('label',list);
-   const report=()=>{
-     const missing=rows.filter(x=>!x.querySelector('input').checked).length;
-     id('tallyC').textContent=missing?'Осталось проверить '+missing+' из '+rows.length:'Вы отметили все пункты. Сверьте ответы со спецификацией.';
-   };
-   list.addEventListener('change',report);report();
-   const dl=id('downloadC');dl.hidden=false;
+   const dl=id('downloadC'), print=id('printC'), tally=id('tallyC');
+   const hint=list.closest('section')?.querySelector('.checkActions + .mutedC');
+   const normalTitle=dl.textContent, normalHint=hint?.textContent;
+   function setText(node,text){
+     if(node && node.textContent!==text)node.textContent=text;
+   }
+   function report(){
+     const rows=all('label',list).filter(row=>row.querySelector('input[type="checkbox"]'));
+     const total=rows.length;
+     const marked=rows.filter(row=>row.querySelector('input[type="checkbox"]').checked).length;
+     dl.hidden=print.hidden=!total;
+     if(!total){
+       setText(tally,'Список вопросов недоступен. Обновите страницу.');
+       setText(hint,'Скачать или распечатать лист можно, когда появятся вопросы.');
+     }else{
+       setText(tally,marked===total?'Вы отметили все пункты. Сверьте ответы со спецификацией.':
+         'Осталось проверить '+(total-marked)+' из '+total);
+       setText(dl,marked?normalTitle:'Скачать бланк CSV ↓');
+       setText(hint,marked?normalHint:
+         'Если скачивали лист с отметками, поищите «proverka-fabriki» в загрузках.');
+     }
+     return {rows,marked};
+   }
+   list.addEventListener('change',report);
+   report();
+   window.addEventListener('pageshow',()=>requestAnimationFrame(report));
    dl.addEventListener('click',()=>{
+     const {rows,marked}=report();
+     if(!rows.length)return;
      const data=[['Вопрос для сверки','Статус по вашей отметке','Ответ фабрики','Строка в спецификации'],...rows.map(r=>[r.textContent.trim(),r.querySelector('input').checked?'Проверено':'Уточнить','',''])];
      const csv=data.map(r=>r.map(x=>'"'+x.replace(/"/g,'""')+'"').join(';')).join('\r\n');
      const url=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
-     const a=document.createElement('a');a.href=url;a.download='proverka-fabriki.csv';
+     const a=document.createElement('a');a.href=url;a.download=marked?'proverka-fabriki.csv':'blank-proverki.csv';
      document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
    });
-   const print=id('printC');print.hidden=false;
-   print.addEventListener('click',()=>window.print());
+   print.addEventListener('click',()=>{if(report().rows.length)window.print()});
  }
 })();
