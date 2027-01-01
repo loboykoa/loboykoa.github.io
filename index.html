@@ -6,6 +6,8 @@
 <script src="factory.js?v=3012f" defer></script>
 <link rel="stylesheet" href="calculator-home.css?v=2912o">
 <link rel="stylesheet" href="buyer.css?v=3012m">
+<link rel="stylesheet" href="first.css?v=0101a">
+<script src="package-check.js?v=0101a" defer></script>
 <link rel="canonical" href="https://loboykoa.github.io/">
 <meta property="og:title" content="Импорт из Китая под ключ — Александр Лобойко | Аутсорсинг ВЭД"><meta property="og:description" content="Александр Лобойко. Закупка товаров и оборудования в Китае под ключ. От проверки фабрики до поставки с документами. Калькулятор таможенных платежей, проверка габаритов WB и вопросы фабрике на китайском."><meta property="og:image" content="https://loboykoa.github.io/img/alexander.png">
 <script>(()=>{const mark=e=>{if(e.target.id==='q')e.target.dataset.typed='1'};document.addEventListener('input',mark,true);document.addEventListener('DOMContentLoaded',()=>document.removeEventListener('input',mark,true),{once:true})})();</script>
@@ -25,26 +27,36 @@
 <a href="#calculator">К расчёту платежей</a>
 <a href="wb-gabarity/">Габариты WB</a>
 <a href="#factory">Письмо фабрике</a>
+<a href="#box-game">Задача про коробку</a>
+<a href="#services">С чего начать?</a>
 <a href="#questions">Вопросы о закупке</a>
-<a href="#request">Обсудить поставку</a>
+<a href="#request">Обсудить закупку</a>
 <a href="https://t.me/kitai_po_vzroslomu" target="_blank" rel="noopener">Канал в Telegram ↗</a>
 <a href="#phone">Заказать звонок</a>
 </nav></header>
 <main>
-<section class="port" id="value" aria-labelledby="offer">
-  <picture>
-    <source media="(max-width: 680px)" srcset="img/port-1120.webp">
-    <img src="img/port-1984.webp" alt="" width="1983" height="793" fetchpriority="high">
-  </picture>
-  <div class="wrap portCopy">
-    <div class="tradeRoute">Китай <svg aria-hidden="true" viewBox="0 0 62 12" width="56" height="12" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="4" cy="6" r="2.8"/><path d="M7 6h52m-5-5 5 5-5 5"/></svg> Россия</div>
+<section class="firstPort" id="value" aria-labelledby="offer">
+ <div class="wrap">
+  <div class="firstWords">
+    <div class="firstLine">Китай <svg width="64" height="10" aria-hidden="true" viewBox="0 0 64 10" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="4" cy="5" r="3"/><path d="M7 5h54m-4-4 5 4-5 4"/></svg> Россия</div>
     <h1 id="offer">Импорт из Китая<br><em>под ключ</em></h1>
-    <p>Закупаю товары для селлеров и&nbsp;оптовиков, а&nbsp;также <a href="#equipment">оборудование для производства</a>. До&nbsp;аванса рассчитаю стоимость поставки до&nbsp;вашего склада. Организую ввоз с&nbsp;документами.</p>
-    <div class="portActions">
-      <a class="btn" href="#request">Обсудить поставку <span class="arrow" aria-hidden="true">↗</span></a>
-      <a class="morePort" href="#service">Как я работаю <span aria-hidden="true">↓</span></a>
+    <p>Веду закупку товаров и&nbsp;<a href="#equipment">оборудования</a> от&nbsp;выбора фабрики до&nbsp;приёмки с&nbsp;документами. До&nbsp;аванса покажу, во&nbsp;сколько обойдутся партия и&nbsp;одна единица с&nbsp;доставкой до&nbsp;вашего склада.</p>
+    <div class="firstActions">
+      <a class="btn" href="#request">Обсудить закупку <span aria-hidden="true">↗</span></a>
+      <a class="startHere" href="#services">С чего начать? <span aria-hidden="true">↓</span></a>
     </div>
   </div>
+  <div class="firstPicture">
+    <picture>
+      <source media="(max-width: 720px)" srcset="img/port-1120.webp">
+      <img src="img/port-1984.webp" alt="" width="1983" height="793" fetchpriority="high">
+    </picture>
+    <a href="#author" class="firstOwner">
+      <img src="img/alexander-940.webp" alt="" width="68" height="68">
+      <span><strong>Александр Лобойко</strong><small>Мой опыт в закупках <span aria-hidden="true">↗</span></small></span>
+    </a>
+  </div>
+ </div>
 </section>
 <nav class="desk" id="tools" aria-label="Бесплатные инструменты для импортёра">
   <div class="wrap">
@@ -62,6 +74,68 @@
     </a>
   </div>
 </nav>
+
+<section id="box-game" class="packGame wrap" aria-labelledby="fitTitle">
+  <div class="packIntro">
+    <div class="eyebrow">Закупка на практике · 30 секунд</div>
+    <h2 id="fitTitle">А коробка подойдёт?</h2>
+    <p>Фабрика предлагает коробку длиной 300&nbsp;мм снаружи. Внутрь нужно уложить деталь длиной 295&nbsp;мм вдоль этой стороны. Что ответите?</p>
+    <div class="packChoices" role="group" aria-label="Выберите один ответ" hidden>
+      <button type="button" data-fit="fits" aria-pressed="false" aria-controls="packReveal">Да, есть 5 мм запаса</button>
+      <button type="button" data-fit="short" aria-pressed="false" aria-controls="packReveal">Точно не войдёт</button>
+      <button type="button" data-fit="inside" aria-pressed="false" aria-controls="packReveal">А сколько внутри?</button>
+    </div>
+  </div>
+  <div class="packFigure" aria-hidden="true">
+    <svg viewBox="0 0 400 217" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="packGrid" width="23" height="23" patternUnits="userSpaceOnUse">
+          <path d="M0 23V0H23" stroke="#a6cbca" stroke-width=".9"/>
+        </pattern>
+        <marker id="dimEnd" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L9 4.5 0 9Z" fill="#123d48"/>
+        </marker>
+      </defs>
+      <rect width="400" height="217" rx="14" fill="#e0f0ec"/>
+      <rect width="400" height="217" rx="14" fill="url(#packGrid)"/>
+      <g stroke-linejoin="round" stroke="#613d24" stroke-width="1.7">
+        <path d="M43 95L73 65H357L326 95Z" fill="#ddb079"/>
+        <path d="M43 95H326L357 65V145L326 175H43Z" fill="#bd7745"/>
+        <path d="M43 95H326V175H43Z" fill="#f1c48e"/>
+        <path d="M43 95L52 102H318L326 95ZM52 102V167L43 175M318 102V167L326 175M52 167H318" fill="#f9ddb4"/>
+        <path d="M52 102H318V167H52Z" fill="#d59a62"/>
+      </g>
+      <g fill="#123d48" font-size="16" font-weight="650" text-anchor="middle">
+        <path d="M73 60V24M357 60V24M52 167V201M318 167V201" stroke="#123d48" stroke-width="1.4"/>
+        <path d="M76 34H354M55 194H315" marker-start="url(#dimEnd)" marker-end="url(#dimEnd)" stroke="#123d48" stroke-width="1.5"/>
+        <rect x="162" y="18" width="106" height="30" rx="7" fill="#fff"/><text x="215" y="38">300 мм</text>
+        <rect x="95" y="179" width="178" height="30" rx="7" fill="#fff"/><text x="184" y="199" id="packDim">Внутри — ?</text>
+        <g stroke="#083a47" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M46 117L54 110H332L324 117Z" fill="#75cdc0"/>
+          <path d="M324 117L332 110V148L324 155Z" fill="#164958"/>
+          <rect x="46" y="117" width="278" height="38" rx="4" fill="#116966"/>
+          <g fill="#b7e6de"><circle cx="63" cy="136" r="5"/><circle cx="307" cy="136" r="5"/></g>
+        </g>
+        <text x="185" y="141" fill="#fff">Деталь 295 мм</text>
+      </g>
+    </svg>
+    <small>Схема для примера, без соблюдения масштаба</small>
+  </div>
+  <div class="packResult" id="packReveal" hidden>
+    <p id="packVerdict" role="status" aria-live="polite" aria-atomic="true"></p>
+    <p>Допустим, внутри коробки 292&nbsp;мм. Тогда детали длиной 295&nbsp;мм не хватит <strong>3&nbsp;мм</strong> ещё до установки защитного вкладыша.</p>
+    <div class="packMessage">
+      <h3>Спросите у фабрики до заказа партии</h3>
+      <p>Измерьте, пожалуйста, коробку изнутри и снимите на видео, помещается ли изделие вместе с защитным вкладышем.</p>
+      <p lang="zh-Hans" id="packChinese">请测量纸箱的内部尺寸，并拍视频展示放入防护内衬后产品能否装下。</p>
+      <button id="copyPack" type="button">Скопировать на китайском</button>
+      <span role="status" id="packCopied"></span>
+    </div>
+    <a href="#box-check">Как проверить партию до&nbsp;отгрузки&nbsp;→</a>
+    <a class="packDiscuss" href="#request" data-topic="pack">Обсудить закупку с проверкой упаковки&nbsp;→</a>
+  </div>
+  <noscript><p>Нужны внутренние размеры. При внутренней длине 292 мм деталь не войдёт. <a href="#questions">Как проверить партию до отгрузки</a></p></noscript>
+</section>
 
 <section class="sourcing" id="service" aria-labelledby="services">
   <div class="wrap">
@@ -99,7 +173,7 @@
         <button type="button" aria-controls="haveQuote" aria-pressed="false">Есть предложение</button>
         <button type="button" aria-controls="againOrder" aria-pressed="false">Повторяю заказ</button>
       </div>
-      <div class="routeAnswer" id="findFactory"><h3>Ищу фабрику</h3><p>Достаточно описания товара, количества и города. Подберу поставщиков, сравню условия на одну и ту же партию и уточню, как получить образец.</p><a class="textLink" data-topic="search" href="#request">Обсудить поиск и закупку <span aria-hidden="true">→</span></a></div>
+      <div class="routeAnswer" id="findFactory"><h3>Ищу фабрику</h3><p>Укажите товар, количество и город приёмки. Подберу поставщиков, сравню условия на одну и ту же партию и уточню, как получить образец.</p><a class="textLink" data-topic="search" href="#request">Обсудить поиск и закупку <span aria-hidden="true">→</span></a></div>
       <div class="routeAnswer" id="haveQuote" tabindex="-1" style="scroll-margin-top:9rem;outline-offset:6px;outline-color:#007675;border-radius:4px">
         <h3>Есть предложение</h3>
         <p>Сверю с вашей фабрикой состав заказа, упаковку и срок готовности партии.</p>
@@ -108,9 +182,10 @@
       <div class="routeAnswer" id="againOrder"><h3>Повторяю заказ</h3><p>Укажите, что оставить по образцу и что изменить. Сверю с фабрикой количество по моделям, упаковку и готовность партии с учётом даты, к которой нужен товар.</p><a class="textLink" data-topic="again" href="#request">Обсудить повторную поставку <span aria-hidden="true">→</span></a></div>
       <aside id="equipment" aria-labelledby="equipmentTitle" tabindex="-1">
         <div class="eyebrow">Закупка оборудования</div>
-        <h3 id="equipmentTitle">Что входит в цену линии?</h3>
+        <h3 id="equipmentTitle">Конвейер на фото. Он входит в поставку?</h3>
         <p>Допустим, две фабрики предлагают упаковочную линию. У первой подающий конвейер включён в цену. У второй конвейер виден на фото, но в перечне оборудования его нет.</p>
-        <p>Попрошу вторую фабрику подтвердить состав поставки. Если конвейер нужно заказывать отдельно, уточню цену и срок. До аванса сравню, во сколько обойдётся каждый вариант с одинаковой комплектацией и доставкой до вашего цеха.</p>
+        <p>До аванса уточню состав обеих линий и сравню стоимость одинаковых комплектов с доставкой до цеха.</p>
+        <p class="askLine"><b>Вопрос фабрике</b><br>«Покажите, пожалуйста, строку с подающим конвейером в спецификации. Если его нужно заказать отдельно, укажите стоимость и срок готовности».</p>
         <a href="#request" class="textLink" data-topic="equipment">Обсудить закупку оборудования <span aria-hidden="true">→</span></a>
       </aside>
     </div>
