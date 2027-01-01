@@ -249,7 +249,13 @@ function describeOrderLink(){
 function syncTaskHint(){
  describeOrderLink();
  if(!hint)return;
- hint.hidden=!!task.value.trim();
+ const selected=!!current||hasOrderItems();
+ if(task.hasAttribute('data-has-order-items')!==selected){
+   task.toggleAttribute('data-has-order-items',selected);
+   task.dispatchEvent(new Event('order-items-change'));
+ }
+ const specific=repeatOrder&&!current&&lines.length===1&&task.hasAttribute('data-order-topic');
+ hint.hidden=!!task.value.trim()||specific;
  const ids=(task.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!=='taskHint'&&id!=='taskBasics');
  const intro=hint.hidden?'taskBasics':'taskHint';
  if($(intro))ids.splice(ids[0]==='changedOrder'?1:0,0,intro);
@@ -258,7 +264,11 @@ function syncTaskHint(){
  task.setAttribute('aria-describedby',ids.join(' '));
  if(hint.hidden)return;
  // Не подменяем выбранный товар примером из рекламной ссылки.
- if(current||lines.length>1){
+ if(selected&&task.hasAttribute('data-order-topic')){
+  hint.textContent=lines.length>1
+   ?'Выбор остался в расчёте. Укажите товары, количество каждого и город.'
+   :'Товар остался в расчёте. Укажите название, количество и город.';
+ }else if(current||lines.length>1){
   hint.textContent=repeatOrder
    ?'Укажите количество и город. Что повторить по образцу прошлой партии, а что согласовать с фабрикой до оплаты?'
    :'Укажите количество по каждому товару, город и желаемую дату получения. Что проверить на фабрике до отправки?';
@@ -266,6 +276,7 @@ function syncTaskHint(){
  else hint.textContent=basicHint;
 }
 if(task)task.addEventListener('input',syncTaskHint);
+if(task)task.addEventListener('order-topic-change',syncTaskHint);
 
 function syncCodeAddress(){
  syncPending=false;

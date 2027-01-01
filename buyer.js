@@ -90,6 +90,45 @@
    return button;
  });
  box.before(tips);
+ const showPackingHelp=(()=>{
+   const area=$('taskBasics'),normal=area.textContent;
+   const question='Что купить и куда привезти? Сколько штук или наборов?';
+   const tipsBySource={
+     wb:['Замеры не переносятся. Как упаковать товар?','Нужны 200 наборов по три салфетки в Калуге. Согласуйте с фабрикой общую упаковку набора, закупите и ввезите партию с документами.'],
+     guide:['Кто упакует товар и что проверить до отгрузки?','Для Калуги нужны 600 салфеток в отдельных пакетах. Соберём 200 наборов сами. Проверьте упаковку до отгрузки, организуйте закупку и ввоз с документами.']
+   };
+   const extra=document.createElement('details');
+   extra.id='wbExample';extra.hidden=true;extra.style.margin='0';
+   const title=document.createElement('summary'),note=document.createElement('p'),timingNote=document.createElement('p');
+   title.textContent='Пример сообщения';
+   title.style.cssText='min-height:44px;padding:7px 0;cursor:pointer;color:#155a59;font-weight:650';
+   note.style.marginTop='10px';
+   timingNote.textContent='Если есть варианты, уточните количество каждого. Добавьте срок, если он важен.';
+   extra.append(title,note,timingNote);
+   task.after(extra);
+   const expanded=new Set();
+   let shown='';
+   return value=>{
+     const help=value==='wb'||value==='guide'?tipsBySource[value]:null;
+     if(shown){
+       if(extra.open)expanded.add(shown);
+       else expanded.delete(shown);
+     }
+     shown=help?value:'';
+     extra.hidden=!help;
+     extra.open=!!help&&expanded.has(shown);
+     note.textContent=help?help[1]:'';
+     if(!help){
+       if(area.textContent===question)area.textContent=normal;
+       return;
+     }
+     area.textContent=question;
+     box.textContent=help[0];
+     sample.textContent='';
+     sample.hidden=true;
+     $('reqForm').classList.add('topicSelected');
+   };
+ })();
  const contextual=(value)=>{
    activeTip=value;
    const equipmentTip=value==='equipment'&&!query.has('code');
@@ -103,10 +142,18 @@
    const forPart=equipmentTip&&partTip;
    const hasDraft=!!task.value.trim();
    box.textContent=forPart?'Укажите деталь, количество и город. Если знаете маркировку или модель станка, добавьте её. Чертёж можно обсудить позже.':data?data[0]:initial;
-   sample.textContent=data&&!hasDraft?'Пример. «'+(forPart?'Нужны 12 роликов для конвейера, маркировка R-17. Сверьте размеры с фабрикой, организуйте закупку и ввоз в Тулу с документами.':data[1])+'»':'';
+   sample.textContent=data&&!hasDraft&&!task.hasAttribute('data-has-order-items')?'Пример. «'+(forPart?'Нужны 12 роликов для конвейера, маркировка R-17. Сверьте размеры с фабрикой, организуйте закупку и ввоз в Тулу с документами.':data[1])+'»':'';
    sample.hidden=!sample.textContent;
    $('reqForm').classList.toggle('topicSelected',!sample.hidden);
+   if(task.hasAttribute('data-order-topic')!==!!data){
+     task.toggleAttribute('data-order-topic',!!data);
+     task.dispatchEvent(new Event('order-topic-change'));
+   }
+   showPackingHelp(task.hasAttribute('data-has-order-items')?'':value);
  };
+ task.addEventListener('order-items-change',()=>{
+   if(activeTip)contextual(activeTip);
+ });
  const scenario=query.get('scenario');
  if(location.hash==='#request'&&!query.has('code')&&!entrance&&['equipment','pack','date','offer','search'].includes(scenario)){
    contextual(scenario);
